@@ -1,0 +1,63 @@
+{
+  "timestamp_utc": "2026-12-22T11:13:19.968758+00:00",
+  "label": "baseline",
+  "base_url": "http://ubuntu-gpu.local:8080/v1",
+  "results": {
+    "nemochonk-nano-95b-a7b": {
+      "cold_warmup": {
+        "ttft_s": 9.929,
+        "total_s": 27.83,
+        "out_tokens": 160,
+        "tok_per_s": 8.78,
+        "prompt_tok_per_s": 10.67,
+        "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.648,
+          "total_s": 18.52,
+          "out_tokens": 160,
+          "tok_per_s": 8.8,
+          "prompt_tok_per_s": 9.98,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        },
+        {
+          "ttft_s": 0.541,
+          "total_s": 18.423,
+          "out_tokens": 160,
+          "tok_per_s": 8.84,
+          "prompt_tok_per_s": 9.96,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        },
+        {
+          "ttft_s": 2.517,
+          "total_s": 20.375,
+          "out_tokens": 160,
+          "tok_per_s": 8.84,
+          "prompt_tok_per_s": 9.86,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        }
+      ],
+      "median_tok_per_s": 8.84,
+      "median_prompt_tok_per_s": 9.96,
+      "median_ttft_s": 0.648,
+      "memory": {
+        "vram_used_mib": 4955,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 33.79,
+        "ram_used_mib": 5270,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 42830
+      },
+      "vision": {
+        "ttft_s": 19.238,
+        "total_s": 28.044,
+        "out_tokens": 80,
+        "tok_per_s": 8.86,
+        "prompt_tok_per_s": 5.51,
+        "preview": "I need respond to image question. Should identify red rectangle center roughly where. Should have one short sentence. Should analyze image dimensions 275x144 perhaps rectangle from"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# OS / Python / Editor junk
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Large ISOs & secrets (NEVER commit)
+*.iso
+*.gguf
+wifi.env
+.env
+*.key
+*.pem
+id_ed25519*

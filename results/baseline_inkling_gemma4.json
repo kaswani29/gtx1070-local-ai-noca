@@ -1,0 +1,119 @@
+{
+  "timestamp_utc": "2026-12-22T10:35:56.830337+00:00",
+  "label": "baseline",
+  "base_url": "http://ubuntu-gpu.local:8080/v1",
+  "results": {
+    "inkling-2-mini": {
+      "cold_warmup": {
+        "ttft_s": 102.318,
+        "total_s": 120.145,
+        "out_tokens": 160,
+        "tok_per_s": 8.78,
+        "prompt_tok_per_s": 10.27,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"e"
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.664,
+          "total_s": 18.54,
+          "out_tokens": 160,
+          "tok_per_s": 8.78,
+          "prompt_tok_per_s": 10.96,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"e"
+        },
+        {
+          "ttft_s": 0.624,
+          "total_s": 18.459,
+          "out_tokens": 160,
+          "tok_per_s": 8.8,
+          "prompt_tok_per_s": 10.99,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"e"
+        },
+        {
+          "ttft_s": 0.645,
+          "total_s": 18.464,
+          "out_tokens": 160,
+          "tok_per_s": 8.8,
+          "prompt_tok_per_s": 11.0,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"e"
+        }
+      ],
+      "median_tok_per_s": 8.8,
+      "median_prompt_tok_per_s": 10.99,
+      "median_ttft_s": 0.645,
+      "memory": {
+        "vram_used_mib": 3485,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 59,
+        "gpu_power_w": 32.95,
+        "ram_used_mib": 1829,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 46271
+      },
+      "vision": {
+        "ttft_s": 8.815,
+        "total_s": 17.571,
+        "out_tokens": 80,
+        "tok_per_s": 8.79,
+        "prompt_tok_per_s": 6.88,
+        "preview": "The user wants to know the color rectangle in the center and roughly where its center is. Looking at the image, there's a red rectangle. The image appears to be roughly 376x240 pix"
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "cold_warmup": {
+        "ttft_s": 109.509,
+        "total_s": 118.172,
+        "out_tokens": 160,
+        "tok_per_s": 17.62,
+        "prompt_tok_per_s": 8.5,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc"
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 5.429,
+          "total_s": 14.154,
+          "out_tokens": 160,
+          "tok_per_s": 17.96,
+          "prompt_tok_per_s": 26.22,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc"
+        },
+        {
+          "ttft_s": 5.019,
+          "total_s": 13.749,
+          "out_tokens": 160,
+          "tok_per_s": 17.87,
+          "prompt_tok_per_s": 23.42,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc"
+        },
+        {
+          "ttft_s": 0.406,
+          "total_s": 9.015,
+          "out_tokens": 160,
+          "tok_per_s": 18.06,
+          "prompt_tok_per_s": 26.28,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc"
+        }
+      ],
+      "median_tok_per_s": 17.96,
+      "median_prompt_tok_per_s": 26.22,
+      "median_ttft_s": 5.019,
+      "memory": {
+        "vram_used_mib": 3835,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 63,
+        "gpu_power_w": 33.54,
+        "ram_used_mib": 1814,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 46286
+      },
+      "vision": {
+        "ttft_s": 2.544,
+        "total_s": 6.709,
+        "out_tokens": 80,
+        "tok_per_s": 18.24,
+        "prompt_tok_per_s": 47.99,
+        "preview": "*   Question: \"What color rectangle is in the center of this image, and roughly where is its center?\"     *   Constraint: \"Reply in one short sentence.\"     *   Image content: A wh"
+      }
+    }
+  }
+}

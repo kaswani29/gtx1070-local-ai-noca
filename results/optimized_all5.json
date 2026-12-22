@@ -1,0 +1,324 @@
+{
+  "timestamp_utc": "2026-12-22T11:48:44.554292+00:00",
+  "label": "optimized",
+  "base_url": "http://ubuntu-gpu.local:8080/v1",
+  "results": {
+    "qwen4-35b-a3b": {
+      "cold_warmup": {
+        "ttft_s": 141.882,
+        "total_s": 160.051,
+        "out_tokens": 160,
+        "tok_per_s": 8.74,
+        "prompt_tok_per_s": 9.49,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, ",
+        "draft_n": 151,
+        "draft_accepted": 108,
+        "draft_accept_pct": 71.5
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.234,
+          "total_s": 5.24,
+          "out_tokens": 160,
+          "tok_per_s": 32.09,
+          "prompt_tok_per_s": 26.26,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, ",
+          "draft_n": 151,
+          "draft_accepted": 108,
+          "draft_accept_pct": 71.5
+        },
+        {
+          "ttft_s": 0.206,
+          "total_s": 5.142,
+          "out_tokens": 160,
+          "tok_per_s": 32.19,
+          "prompt_tok_per_s": 21.94,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, ",
+          "draft_n": 151,
+          "draft_accepted": 108,
+          "draft_accept_pct": 71.5
+        },
+        {
+          "ttft_s": 0.307,
+          "total_s": 5.243,
+          "out_tokens": 160,
+          "tok_per_s": 32.2,
+          "prompt_tok_per_s": 21.14,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, ",
+          "draft_n": 151,
+          "draft_accepted": 108,
+          "draft_accept_pct": 71.5
+        }
+      ],
+      "median_tok_per_s": 32.19,
+      "median_prompt_tok_per_s": 21.94,
+      "median_ttft_s": 0.234,
+      "memory": {
+        "vram_used_mib": 7665,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 44.21,
+        "ram_used_mib": 2751,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45349
+      },
+      "vision": {
+        "ttft_s": 4.059,
+        "total_s": 16.514,
+        "out_tokens": 80,
+        "tok_per_s": 6.34,
+        "prompt_tok_per_s": 19.23,
+        "preview": "The user wants the color of the central rectangle and an approximate center location. Looking at the image, there's a red rectangle on a light background. The image dimensions appe",
+        "draft_n": 105,
+        "draft_accepted": 43,
+        "draft_accept_pct": 41.0
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "cold_warmup": {
+        "ttft_s": 104.802,
+        "total_s": 110.13,
+        "out_tokens": 160,
+        "tok_per_s": 29.01,
+        "prompt_tok_per_s": 29.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc",
+        "draft_n": 132,
+        "draft_accepted": 115,
+        "draft_accept_pct": 87.1
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.336,
+          "total_s": 5.379,
+          "out_tokens": 160,
+          "tok_per_s": 30.77,
+          "prompt_tok_per_s": 31.7,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc",
+          "draft_n": 129,
+          "draft_accepted": 116,
+          "draft_accept_pct": 89.9
+        },
+        {
+          "ttft_s": 0.348,
+          "total_s": 5.35,
+          "out_tokens": 160,
+          "tok_per_s": 30.74,
+          "prompt_tok_per_s": 32.66,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc",
+          "draft_n": 129,
+          "draft_accepted": 116,
+          "draft_accept_pct": 89.9
+        },
+        {
+          "ttft_s": 0.341,
+          "total_s": 5.304,
+          "out_tokens": 160,
+          "tok_per_s": 30.98,
+          "prompt_tok_per_s": 33.63,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentenc",
+          "draft_n": 129,
+          "draft_accepted": 116,
+          "draft_accept_pct": 89.9
+        }
+      ],
+      "median_tok_per_s": 30.77,
+      "median_prompt_tok_per_s": 32.66,
+      "median_ttft_s": 0.341,
+      "memory": {
+        "vram_used_mib": 7867,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 60,
+        "gpu_power_w": 36.75,
+        "ram_used_mib": 2871,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45229
+      },
+      "vision": {
+        "ttft_s": 5.404,
+        "total_s": 8.035,
+        "out_tokens": 80,
+        "tok_per_s": 28.68,
+        "prompt_tok_per_s": 21.4,
+        "preview": "*   Question: \"What color rectangle is in the center of this image, and roughly where is its center?\"     *   Constraint: \"Reply in one short sentence.\"     *   Image content: A wh",
+        "draft_n": 69,
+        "draft_accepted": 56,
+        "draft_accept_pct": 81.2
+      }
+    },
+    "inkling-2-mini": {
+      "cold_warmup": {
+        "ttft_s": 104.433,
+        "total_s": 113.236,
+        "out_tokens": 160,
+        "tok_per_s": 17.51,
+        "prompt_tok_per_s": 11.95,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  W",
+        "draft_n": 139,
+        "draft_accepted": 112,
+        "draft_accept_pct": 80.6
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.641,
+          "total_s": 9.292,
+          "out_tokens": 160,
+          "tok_per_s": 17.95,
+          "prompt_tok_per_s": 12.64,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  W",
+          "draft_n": 139,
+          "draft_accepted": 112,
+          "draft_accept_pct": 80.6
+        },
+        {
+          "ttft_s": 0.608,
+          "total_s": 9.205,
+          "out_tokens": 160,
+          "tok_per_s": 17.95,
+          "prompt_tok_per_s": 12.36,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  W",
+          "draft_n": 139,
+          "draft_accepted": 112,
+          "draft_accept_pct": 80.6
+        },
+        {
+          "ttft_s": 0.589,
+          "total_s": 9.184,
+          "out_tokens": 160,
+          "tok_per_s": 17.94,
+          "prompt_tok_per_s": 13.11,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  W",
+          "draft_n": 139,
+          "draft_accepted": 112,
+          "draft_accept_pct": 80.6
+        }
+      ],
+      "median_tok_per_s": 17.95,
+      "median_prompt_tok_per_s": 12.64,
+      "median_ttft_s": 0.608,
+      "memory": {
+        "error": "Command '['ssh', '-o', 'ConnectTimeout=5', 'ubuntu-gpu', \"nvidia-smi --query-gpu=memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits && free -m | awk '/^Mem:/ {print $3, $2, $7}'\"]' timed out after 10 seconds"
+      },
+      "vision": {
+        "ttft_s": 2.776,
+        "total_s": 7.587,
+        "out_tokens": 80,
+        "tok_per_s": 15.63,
+        "prompt_tok_per_s": 23.55,
+        "preview": "The user wants to know the color rectangle in the center and roughly where its center is. Looking at the image, there's a red rectangle. The image appears to be roughly 376x240 pix",
+        "draft_n": 87,
+        "draft_accepted": 49,
+        "draft_accept_pct": 56.3
+      }
+    },
+    "nemochonk-nano-95b-a7b": {
+      "cold_warmup": {
+        "ttft_s": 211.133,
+        "total_s": 222.345,
+        "out_tokens": 160,
+        "tok_per_s": 14.04,
+        "prompt_tok_per_s": 10.58,
+        "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 0.477,
+          "total_s": 11.396,
+          "out_tokens": 160,
+          "tok_per_s": 14.44,
+          "prompt_tok_per_s": 15.37,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        },
+        {
+          "ttft_s": 0.381,
+          "total_s": 11.251,
+          "out_tokens": 160,
+          "tok_per_s": 14.5,
+          "prompt_tok_per_s": 14.93,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        },
+        {
+          "ttft_s": 0.381,
+          "total_s": 11.223,
+          "out_tokens": 160,
+          "tok_per_s": 14.54,
+          "prompt_tok_per_s": 14.99,
+          "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function mergi"
+        }
+      ],
+      "median_tok_per_s": 14.5,
+      "median_prompt_tok_per_s": 14.99,
+      "median_ttft_s": 0.381,
+      "memory": {
+        "error": "Command '['ssh', '-o', 'ConnectTimeout=5', 'ubuntu-gpu', \"nvidia-smi --query-gpu=memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits && free -m | awk '/^Mem:/ {print $3, $2, $7}'\"]' timed out after 10 seconds"
+      },
+      "vision": {
+        "ttft_s": 7.006,
+        "total_s": 12.455,
+        "out_tokens": 80,
+        "tok_per_s": 14.27,
+        "prompt_tok_per_s": 15.33,
+        "preview": "I need respond to image question. Should identify red rectangle center roughly where. Should have one short sentence. Should analyze image dimensions 236x144 perhaps rectangle from"
+      }
+    },
+    "muse-glimmer-1.5-30b": {
+      "cold_warmup": {
+        "ttft_s": 116.132,
+        "total_s": 152.038,
+        "out_tokens": 120,
+        "tok_per_s": 3.21,
+        "prompt_tok_per_s": 23.99,
+        "preview": "Write concise Python function to merge overlapping intervals and explain time complexity in 2 sentences.  Need provide function. Probably sort by start. Merge.  Explain time comple",
+        "draft_n": 126,
+        "draft_accepted": 77,
+        "draft_accept_pct": 61.1
+      },
+      "warm_runs": [
+        {
+          "ttft_s": 4.148,
+          "total_s": 40.793,
+          "out_tokens": 120,
+          "tok_per_s": 3.17,
+          "prompt_tok_per_s": 3.96,
+          "preview": "Write concise Python function to merge overlapping intervals and explain time complexity in 2 sentences.  Need provide function. Probably sort by start. Merge.  Explain time comple",
+          "draft_n": 128,
+          "draft_accepted": 76,
+          "draft_accept_pct": 59.4
+        },
+        {
+          "ttft_s": 2.206,
+          "total_s": 38.79,
+          "out_tokens": 120,
+          "tok_per_s": 3.17,
+          "prompt_tok_per_s": 3.95,
+          "preview": "Write concise Python function to merge overlapping intervals and explain time complexity in 2 sentences.  Need provide function. Probably sort by start. Merge.  Explain time comple",
+          "draft_n": 128,
+          "draft_accepted": 76,
+          "draft_accept_pct": 59.4
+        }
+      ],
+      "median_tok_per_s": 3.17,
+      "median_prompt_tok_per_s": 3.96,
+      "median_ttft_s": 3.177,
+      "memory": {
+        "vram_used_mib": 7849,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 61,
+        "gpu_power_w": 33.29,
+        "ram_used_mib": 3839,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44261
+      },
+      "vision": {
+        "ttft_s": 12.394,
+        "total_s": 37.351,
+        "out_tokens": 80,
+        "tok_per_s": 3.06,
+        "prompt_tok_per_s": 8.14,
+        "preview": "What color rectangle is in center of image, and roughly where is its center? Reply in one short sentence.  Image: red rectangle center. Roughly where is its center? Probably center",
+        "draft_n": 87,
+        "draft_accepted": 49,
+        "draft_accept_pct": 56.3
+      }
+    }
+  }
+}

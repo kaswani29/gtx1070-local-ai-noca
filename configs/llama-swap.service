@@ -1,0 +1,18 @@
+[Unit]
+Description=llama-swap OpenAI-compatible local AI router (native llama-server)
+After=network-online.target nvidia-persistenced.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/ai
+Environment=LD_LIBRARY_PATH=/opt/llama-cpp/lib:/opt/llama-cpp
+ExecStart=/home/ubuntu/ai/bin/llama-swap -config /home/ubuntu/ai/config/llama-swap.yaml -listen 0.0.0.0:8080
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
