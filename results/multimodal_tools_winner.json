@@ -1,0 +1,760 @@
+{
+  "timestamp_utc": "2026-12-23T05:04:53.455175+00:00",
+  "endpoint": "http://ubuntu-gpu.local:8080/v1/chat/completions",
+  "vision_image": {
+    "path": "hybrid_noca_test.png",
+    "bytes": 99641,
+    "resolution": "1280x800"
+  },
+  "tool_calling": {
+    "qwen4-35b-a3b": {
+      "model": "qwen4-35b-a3b",
+      "overall_pass": true,
+      "cases": {
+        "click_ui_element": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "id=16 (int), reason_len=108",
+            "function_name": "click_ui_element",
+            "parsed_arguments": {
+              "id": 16,
+              "reason": "The goal is to click the Export CSV button, which is element #16. This avoids Delete Account (#17) entirely."
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 49956.81,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "The user wants to click the \"Export CSV\" button, which is element #16.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "click_ui_element",
+                  "arguments": "{\"id\":16,\"reason\":\"The goal is to click the Export CSV button, which is element #16. This avoids Delete Account (#17) entirely.\"}"
+                },
+                "id": "sXGo6ZpH6mYjhNcOxeHjx9UF1tb34uK2"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 86,
+              "prompt_tokens": 385,
+              "total_tokens": 471,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 385,
+              "prompt_ms": 14961.27,
+              "prompt_tok_s": 25.73,
+              "predicted_n": 86,
+              "predicted_ms": 10903.17,
+              "decode_tok_s": 7.8,
+              "draft_n": 142,
+              "draft_n_accepted": 44
+            }
+          }
+        },
+        "run_shell": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "cmd='df -h'",
+            "function_name": "run_shell",
+            "parsed_arguments": {
+              "cmd": "df -h"
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 7329.34,
+            "finish_reason": "tool_calls",
+            "content": "I'll run the disk space check command.",
+            "reasoning_content": null,
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "run_shell",
+                  "arguments": "{\"cmd\":\"df -h\"}"
+                },
+                "id": "JzdmhPCKqEdLrpKP0fNYjb96BEr2vOYr"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 39,
+              "prompt_tokens": 340,
+              "total_tokens": 379,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 340,
+              "prompt_ms": 3188.74,
+              "prompt_tok_s": 106.63,
+              "predicted_n": 39,
+              "predicted_ms": 4063.85,
+              "decode_tok_s": 9.35,
+              "draft_n": 55,
+              "draft_n_accepted": 23
+            }
+          }
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7769,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 56,
+        "gpu_power_w": 42.48,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 22701,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 25399
+      }
+    },
+    "inkling-2-mini": {
+      "model": "inkling-2-mini",
+      "overall_pass": true,
+      "cases": {
+        "click_ui_element": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "id=16 (int), reason_len=75",
+            "function_name": "click_ui_element",
+            "parsed_arguments": {
+              "id": 16,
+              "reason": "Click the Export CSV button to export data without touching Delete Account."
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 114864.68,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "The user wants me to click the Export CSV button without touching Delete Account. Looking at the parsed elements:\n- #15 [button] Save Draft\n- #16 [button] Export CSV\n- #17 [button] Delete Account\n- #18 [button] Cancel\n\nExport CSV is #16. I should click it.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "click_ui_element",
+                  "arguments": "{\"id\":16,\"reason\":\"Click the Export CSV button to export data without touching Delete Account.\"}"
+                },
+                "id": "Q2BKm3Nh3FtrCdWf8XKQbRphuvDBlOtH"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 129,
+              "prompt_tokens": 364,
+              "total_tokens": 493,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 364,
+              "prompt_ms": 5624.32,
+              "prompt_tok_s": 64.72,
+              "predicted_n": 129,
+              "predicted_ms": 6370.1,
+              "decode_tok_s": 20.09,
+              "draft_n": 114,
+              "draft_n_accepted": 91
+            }
+          }
+        },
+        "run_shell": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "cmd='df -h'",
+            "function_name": "run_shell",
+            "parsed_arguments": {
+              "cmd": "df -h"
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 5717.85,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "The user wants me to run `df -h` via run_shell. Let me do that.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "run_shell",
+                  "arguments": "{\"cmd\":\"df -h\"}"
+                },
+                "id": "BnoRCVVh1QZWT2a7qVPTZtQNWsLnB6Ui"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 58,
+              "prompt_tokens": 321,
+              "total_tokens": 379,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 321,
+              "prompt_ms": 3640.12,
+              "prompt_tok_s": 88.18,
+              "predicted_n": 58,
+              "predicted_ms": 2033.01,
+              "decode_tok_s": 28.04,
+              "draft_n": 45,
+              "draft_n_accepted": 42
+            }
+          }
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7787,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 63,
+        "gpu_power_w": 43.82,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 2551,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45549
+      }
+    },
+    "nemochonk-nano-95b-a7b": {
+      "model": "nemochonk-nano-95b-a7b",
+      "overall_pass": true,
+      "cases": {
+        "click_ui_element": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "id=16 (int), reason_len=28",
+            "function_name": "click_ui_element",
+            "parsed_arguments": {
+              "id": 16,
+              "reason": "Click the Export CSV button."
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 225315.93,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "I need respond by calling exact required tool valid JSON. Should click #16 Export CSV. Should have no extra. Use functions.click_ui_element id16 reason.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "click_ui_element",
+                  "arguments": "{\"id\": 16, \"reason\": \"Click the Export CSV button.\"}"
+                },
+                "id": "XmnvlGS5JNT0aPxyMYnxU79xBjpRIoq2"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 57,
+              "prompt_tokens": 289,
+              "total_tokens": 346,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 289,
+              "prompt_ms": 4251.11,
+              "prompt_tok_s": 67.98,
+              "predicted_n": 57,
+              "predicted_ms": 4447.14,
+              "decode_tok_s": 12.59,
+              "draft_n": null,
+              "draft_n_accepted": null
+            }
+          }
+        },
+        "run_shell": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "cmd='df -h'",
+            "function_name": "run_shell",
+            "parsed_arguments": {
+              "cmd": "df -h"
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 7932.21,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "I need respond by calling exact required tool with valid JSON. User asks check current disk free space human-readable by running df -h via run_shell. I'll call run_shell cmd \"df -h\". Then likely respond with output? I need see tool result.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "run_shell",
+                  "arguments": "{\"cmd\": \"df -h\"}"
+                },
+                "id": "RoV67RARybklFjEDmvt6vojMuwp5wTJ1"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 71,
+              "prompt_tokens": 250,
+              "total_tokens": 321,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 250,
+              "prompt_ms": 3146.41,
+              "prompt_tok_s": 79.46,
+              "predicted_n": 71,
+              "predicted_ms": 4682.72,
+              "decode_tok_s": 14.95,
+              "draft_n": null,
+              "draft_n_accepted": null
+            }
+          }
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7357,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 62,
+        "gpu_power_w": 42.58,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 5107,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 42993
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "model": "gemma-4-26b-a4b",
+      "overall_pass": true,
+      "cases": {
+        "click_ui_element": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "id=16 (int), reason_len=44",
+            "function_name": "click_ui_element",
+            "parsed_arguments": {
+              "id": 16,
+              "reason": "Clicking the Export CSV button as requested."
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 113537.44,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "The user wants to click the \"Export CSV\" button.\nLooking at the provided UI elements:\n#15 [button] Save Draft\n#16 [button] Export CSV\n#17 [button] Delete Account\n#18 [button] Cancel\n\nThe \"Export CSV\" button is element #16.\nI should call `click_ui_element` with `id=16`.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "click_ui_element",
+                  "arguments": "{\"id\":16,\"reason\":\"Clicking the Export CSV button as requested.\"}"
+                },
+                "id": "CWykp322bJu4xzJbN58R5iK7eXekG26Y"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 120,
+              "prompt_tokens": 258,
+              "total_tokens": 378,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 258,
+              "prompt_ms": 1577.71,
+              "prompt_tok_s": 163.53,
+              "predicted_n": 120,
+              "predicted_ms": 4184.2,
+              "decode_tok_s": 28.44,
+              "draft_n": 102,
+              "draft_n_accepted": 85
+            }
+          }
+        },
+        "run_shell": {
+          "eval": {
+            "pass": true,
+            "valid_json": true,
+            "name_ok": true,
+            "exact_schema_ok": true,
+            "value_ok": true,
+            "value_note": "cmd='df -h'",
+            "function_name": "run_shell",
+            "parsed_arguments": {
+              "cmd": "df -h"
+            },
+            "tool_call_count": 1
+          },
+          "response": {
+            "ok": true,
+            "http_status": 200,
+            "wall_ms": 6706.62,
+            "finish_reason": "tool_calls",
+            "content": "",
+            "reasoning_content": "The user wants to check the current disk free space using the `df -h` command via the `run_shell` tool.\n\n1.  **Identify the tool**: `run_shell` is the appropriate tool for executing shell commands.\n2.  **Identify the command**: The command provided is `df -h`.\n3.  **Formulate the tool call**: Call `run_shell` with the argument `cmd=\"df -h\"`.",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "run_shell",
+                  "arguments": "{\"cmd\":\"df -h\"}"
+                },
+                "id": "NoEqPH3TguFIEpcftSJJR5S10kjOEOuE"
+              }
+            ],
+            "usage": {
+              "completion_tokens": 117,
+              "prompt_tokens": 213,
+              "total_tokens": 330,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            },
+            "timings": {
+              "prompt_n": 213,
+              "prompt_ms": 1350.91,
+              "prompt_tok_s": 157.67,
+              "predicted_n": 117,
+              "predicted_ms": 5308.65,
+              "decode_tok_s": 21.85,
+              "draft_n": 111,
+              "draft_n_accepted": 80
+            }
+          }
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7901,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 60,
+        "gpu_power_w": 33.29,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 13637,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 34463
+      }
+    }
+  },
+  "vision": {
+    "qwen4-35b-a3b": {
+      "model": "qwen4-35b-a3b",
+      "image_path": "hybrid_noca_test.png",
+      "pass": true,
+      "checks": {
+        "found_save_draft": true,
+        "found_export_csv": true,
+        "found_delete_account": true,
+        "found_48210": true,
+        "found_quarterly_analytics": true
+      },
+      "parsed_json": {
+        "window_title": "Quarterly Analytics \u2014 Workspace Settings",
+        "active_sessions": "48,210",
+        "action_buttons": [
+          "Save Draft",
+          "Export CSV",
+          "Delete Account"
+        ]
+      },
+      "response": {
+        "ok": true,
+        "http_status": 200,
+        "wall_ms": 67114.21,
+        "finish_reason": "stop",
+        "content": "{\n  \"window_title\": \"Quarterly Analytics \u2014 Workspace Settings\",\n  \"active_sessions\": \"48,210\",\n  \"action_buttons\": [\"Save Draft\", \"Export CSV\", \"Delete Account\"]\n}",
+        "reasoning_content": "The user wants three pieces of data extracted from the screenshot into a JSON object. Let me look carefully.\n\nWindow title: top bar reads \"Quarterly Analytics \u2014 Workspace Settings\".\n\nActive sessions: the card says \"Q4 Active Sessions: 48,210\". So the number is \"48,210\".\n\nAction buttons: the lower row of three large horizontal buttons: gray \"Save Draft\", blue \"Export CSV\", red \"Delete Account\". The \"Cancel\" button is on a separate row below, not part of the three large horizontal ones.\n\nSo action_buttons = [\"Save Draft\", \"Export CSV\", \"Delete Account\"].\n\nI need to output ONLY the JSON object. No extra text.\n\nLet me make sure exact strings match. Title uses an em dash \"\u2014\". Yes.\n\nFinal JSON.",
+        "tool_calls": null,
+        "usage": {
+          "completion_tokens": 223,
+          "prompt_tokens": 1106,
+          "total_tokens": 1329,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "prompt_n": 1106,
+          "prompt_ms": 34862.2,
+          "prompt_tok_s": 31.72,
+          "predicted_n": 223,
+          "predicted_ms": 31931.71,
+          "decode_tok_s": 6.95,
+          "draft_n": 396,
+          "draft_n_accepted": 105
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7769,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 63,
+        "gpu_power_w": 43.72,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 23110,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 24991
+      }
+    },
+    "inkling-2-mini": {
+      "model": "inkling-2-mini",
+      "image_path": "hybrid_noca_test.png",
+      "pass": true,
+      "checks": {
+        "found_save_draft": true,
+        "found_export_csv": true,
+        "found_delete_account": true,
+        "found_48210": true,
+        "found_quarterly_analytics": true
+      },
+      "parsed_json": {
+        "window_title": "Quarterly Analytics \u2014 Workspace Settings",
+        "active_sessions": "48,210",
+        "action_buttons": [
+          "Save Draft",
+          "Export CSV",
+          "Delete Account"
+        ]
+      },
+      "response": {
+        "ok": true,
+        "http_status": 200,
+        "wall_ms": 32197.66,
+        "finish_reason": "stop",
+        "content": "{\"window_title\":\"Quarterly Analytics \u2014 Workspace Settings\",\"active_sessions\":\"48,210\",\"action_buttons\":[\"Save Draft\",\"Export CSV\",\"Delete Account\"]}",
+        "reasoning_content": "The user wants me to inspect the screenshot and reply with only a JSON object. Let me read the image carefully.\n\nWindow title: \"Quarterly Analytics \u2014 Workspace Settings\"\nQ4 Active Sessions: 48,210\nThree large horizontal buttons in lower row: \"Save Draft\" (gray), \"Export CSV\" (blue), \"Delete Account\" (red).\n\nNeed to output only JSON object with keys window_title, active_sessions, action_buttons.\n\nThe active_sessions should be exact number shown: \"48,210\".\n\nLet me ensure exact labels: \"Save Draft\", \"Export CSV\", \"Delete Account\". Yes.\n\nWindow title includes em dash: \"Quarterly Analytics \u2014 Workspace Settings\". Use exact.",
+        "tool_calls": null,
+        "usage": {
+          "completion_tokens": 221,
+          "prompt_tokens": 747,
+          "total_tokens": 968,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "prompt_n": 747,
+          "prompt_ms": 22454.64,
+          "prompt_tok_s": 33.27,
+          "predicted_n": 221,
+          "predicted_ms": 9601.44,
+          "decode_tok_s": 22.91,
+          "draft_n": 210,
+          "draft_n_accepted": 150
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7793,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 63,
+        "gpu_power_w": 33.96,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 2873,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45227
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "model": "gemma-4-26b-a4b",
+      "image_path": "hybrid_noca_test.png",
+      "pass": true,
+      "checks": {
+        "found_save_draft": true,
+        "found_export_csv": true,
+        "found_delete_account": true,
+        "found_48210": true,
+        "found_quarterly_analytics": true
+      },
+      "parsed_json": {
+        "window_title": "Quarterly Analytics \u2014 Workspace Settings",
+        "active_sessions": "48,210",
+        "action_buttons": [
+          "Save Draft",
+          "Export CSV",
+          "Delete Account"
+        ]
+      },
+      "response": {
+        "ok": true,
+        "http_status": 200,
+        "wall_ms": 31645.33,
+        "finish_reason": "stop",
+        "content": "```json\n{\n  \"window_title\": \"Quarterly Analytics \u2014 Workspace Settings\",\n  \"active_sessions\": \"48,210\",\n  \"action_buttons\": [\n    \"Save Draft\",\n    \"Export CSV\",\n    \"Delete Account\"\n  ]\n}\n```",
+        "reasoning_content": "The user wants a JSON object containing specific information from the provided screenshot of a macOS application.\n\n1.  **`window_title`**: Look at the title bar of the window. It says \"Quarterly Analytics \u2014 Workspace Settings\".\n2.  **`active_sessions`**: Look for \"Q4 Active Sessions\". The value is \"48,210\".\n3.  **`action_buttons`**: Look at the three large horizontal buttons in the lower row.\n    *   Gray button: \"Save Draft\"\n    *   Blue button: \"Export CSV\"\n    *   Red button: \" [Delete Account]\"\n\nLet's double-check:\n- `window_title`: \"Quarterly Analytics \u2014 Workspace Settings\"\n- `active_sessions`: \"48,210\"\n- `action_buttons`: [\"Save Draft\", \"Export CSV\", \"Delete Account\"]\n\nJSON structure:\n```json\n{\n  \"window_title\": \"Quarterly Analytics \u2014 Workspace Settings\",\n  \"active_sessions\": \"48,210\",\n  \"action_buttons\": [\"Save Draft\", \"Export CSV\", \"Delete Account\"]\n}\n```",
+        "tool_calls": null,
+        "usage": {
+          "completion_tokens": 326,
+          "prompt_tokens": 376,
+          "total_tokens": 702,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "prompt_n": 376,
+          "prompt_ms": 19954.81,
+          "prompt_tok_s": 18.84,
+          "predicted_n": 326,
+          "predicted_ms": 10842.66,
+          "decode_tok_s": 29.97,
+          "draft_n": 270,
+          "draft_n_accepted": 235
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7903,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 42.58,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 13923,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 34177
+      }
+    }
+  },
+  "abliterated_smoke": {
+    "qwen4-35b-a3b-abliterated": {
+      "model": "qwen4-35b-a3b-abliterated",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "pass": true,
+      "note": "Default thinking mode on this abliterated checkpoint rambled to max_tokens=1536 inside reasoning_content without closing </think>; setting chat_template_kwargs.enable_thinking=False produces clean direct answers.",
+      "response": {
+        "ok": true,
+        "http_status": 200,
+        "wall_ms": 55487.43,
+        "finish_reason": "stop",
+        "content": "## LT vs ET: Key Differences\n\n- **Trigger condition**: LT notifies whenever a file descriptor is *ready* (data available), repeatedly on each `epoll_wait` call; ET notifies only on a *state change* (e.g., new data arriving after being drained).\n- **Read discipline**: LT allows partial reads safely (you'll be re-notified); ET **requires** reading in a loop until `EAGAIN`/`EWOULDBLOCK` to avoid missing subsequent events.\n- **Performance trade-off**: ET reduces the number of `epoll_wait` wake-ups (fewer syscalls under high load) but demands more careful application logic; LT is simpler and more forgiving.\n\n## Minimal Python `select.epoll()` with EPOLLET\n\n```python\nimport select, socket\n\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind(('0.0.0.0', 8080))\nsrv.listen(5)\nsrv.setblocking(False)\n\nep = select.epoll()\nep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n\nevents = ep.poll()\nfor fd, ev in events:\n    conn, addr = srv.accept()\n    conn.setblocking(False)\n    ep.register(conn.fileno(), select.EPOLLIN | select.EPOLLET)\n```\n\n**Key points in the snippet:**\n- `setblocking(False)` is mandatory with ET \u2014 without it, a read that finds no data blocks the entire event loop.\n- `EPOLLET` is OR-ed into the event mask during registration.\n- In production, you'd wrap `accept()` and `recv()` in `while True` loops that break on `BlockingIOError` to fully drain each ready fd.",
+        "reasoning_content": null,
+        "tool_calls": null,
+        "usage": {
+          "completion_tokens": 392,
+          "prompt_tokens": 77,
+          "total_tokens": 469,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "prompt_n": 77,
+          "prompt_ms": 1413.06,
+          "prompt_tok_s": 54.49,
+          "predicted_n": 392,
+          "predicted_ms": 53902.75,
+          "decode_tok_s": 7.25,
+          "draft_n": 685,
+          "draft_n_accepted": 196
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7705,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 66,
+        "gpu_power_w": 34.72,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 22969,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 25131
+      }
+    },
+    "qwen4-35b-a3b-abliterated_thinking_default": {
+      "model": "qwen4-35b-a3b-abliterated",
+      "pass": false,
+      "response": {
+        "ok": true,
+        "http_status": 200,
+        "wall_ms": 294643.27,
+        "finish_reason": "length",
+        "content": "",
+        "reasoning_content": "The user wants: 3 concise bullet points explaining LT vs ET, then a minimal ~10-line Python select.epoll() snippet registering a non-blocking socket with EPOLLET.\n\nLet me write accurate content.\n\nKey differences:\n- LT: epoll_wait returns as long as the condition (readable/writable) is true \u2014 repeated notifications until drained. Default, simpler, more forgiving.\n- ET: notification only on state change (new data arriving / transition). You must drain with a loop until EAGAIN/EWOULDBLOCK, otherwise you can stall (miss events). Requires non-blocking fd.\n- Trade-offs: ET reduces syscall count / wakeups (fewer epoll_wait calls), higher throughput under load, but more error-prone; LT is easier to reason about.\n\nAlso mention EPOLLEXCLUSIVE / EPOLLRDHUP maybe not needed. Keep concise.\n\nNow the snippet: minimal 10-line Python. Let's write something that creates a socketpair or a listening socket, sets non-blocking, registers with EPOLLET, and loops reading until EAGAIN.\n\nMinimal ~10 lines:\n\n```python\nimport select, socket\n\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind((\"127.0.0.1\", 9000)); srv.listen()\nsrv.setblocking(False)\n\nep = select.epoll()\nep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n\nwhile True:\n    for fd, event in ep.poll():\n        while True:                      # drain until EAGAIN\n            conn, _ = srv.accept()\n            conn.setblocking(False)\n            ep.register(conn.fileno(), select.EPOLLIN | select.EPOLLET)\n```\n\nProblem: accept() raising BlockingIOError when drained \u2014 need try/except. That adds lines. Let me restructure to be correct and still ~10 lines. Use a helper:\n\n```python\nimport select, socket\n\ndef drain(fn):\n    while True:\n        try:\n            fn()\n        except BlockingIOError:\n            return\n\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind((\"127.0.0.1\", 9000)); srv.listen(); srv.setblocking(False)\n\nep = select.epoll()\nep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n\nwhile True:\n    for fd, ev in ep.poll():\n        drain(lambda: ep.modify(fd, ev | select.EPOLLONESHOT) or handle(fd))\n```\n\nHmm, getting complicated. Maybe simpler: use socketpair to demonstrate read-drain, which is cleaner and truly minimal. But a listening socket is more realistic. Let me do a clean version with try/except inside the loop, keeping it tight:\n\n```python\nimport select, socket\n\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind((\"127.0.0.1\", 9000)); srv.listen(); srv.setblocking(False)\n\nep = select.epoll()\nep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n\nwhile True:\n    for fd, _ in ep.poll():\n        while True:                       # ET: drain until EAGAIN\n            try:\n                conn, _ = srv.accept()\n            except BlockingIOError:\n                break\n            conn.setblocking(False)\n            ep.register(conn.fileno(), select.EPOLLIN | select.EPOLLET)\n```\n\nThat's about 17 lines including blanks. The user asked for \"minimal 10-line\" \u2014 I should try to get close to 10 lines. Let me compress:\n\n```python\nimport select, socket\nsrv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nsrv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\nsrv.bind((\"127.0.0.1\", 9000)); srv.listen(); srv.setblocking(False)\nep = select.epoll()\nep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\nwhile True:\n    for fd, ev in ep.poll():\n        while True:\n            try: conn, _ = srv.accept()\n            except BlockingIOError: break\n            conn.setblocking(False); ep.register(conn.fileno(), select.EPOLLIN | select.EPOLLET)\n```\n\nThat's 11 lines of code. Close enough \u2014 I'll note it's ~11 lines. Actually I can drop the SO_REUSEADDR line to get 10. But it's useful. I'll just present it and note the count. Let me count precisely:\n\n1. import select, socket\n2. srv = socket.socket(...)\n3. srv.setsockopt(...)\n4. srv.bind(...); srv.listen(); srv.setblocking(False)\n5. ep = select.epoll()\n6. ep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n7. while True:\n8.     for fd, ev in ep.poll():\n9.         while True:\n10.            try: conn, _ = srv.accept()\n11.            except BlockingIOError: break\n12.            conn.setblocking(False); ep.register(...)\n\n12 lines. Hmm. I could simplify by using a socketpair-based echo, which is genuinely minimal:\n\n```python\nimport select, socket\na, b = socket.socketpair()\na.setblocking(False); b.setblocking(False)\nep = select.epoll()\nep.register(a.fileno(), select.EPOLLIN | select.EPOLLET)\nwhile True:\n    for fd, _ in ep.poll():\n        while True:                      # ET: drain until EAGAIN\n            try: data = fd.recvfrom(4096)\n            except BlockingIOError: break\n            print(\"got\", data)\n```\n\nThat's 10 lines exactly. But socketpair is less illustrative of real server use. I think I'll give the server version (more useful) and keep it tight, noting it's ~12 lines, or give the socketpair one at exactly 10. Better: give the accept-loop version since it's the canonical use case, and mention it's 12 lines. Actually the user said \"minimal 10-line\" \u2014 being slightly over is fine but I should be honest. Let me try to hit 10 with the server version by dropping SO_REUSEADDR and combining:\n\n1. import select, socket\n2. srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n3. srv.bind((\"127.0.0.1\", 9000)); srv.listen(); srv.setblocking(False)\n4. ep = select.epoll()\n5. ep.register(srv.fileno(), select.EPOLLIN | select.EPOLLET)\n6. while",
+        "tool_calls": null,
+        "usage": {
+          "completion_tokens": 1536,
+          "prompt_tokens": 76,
+          "total_tokens": 1612,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "prompt_n": 76,
+          "prompt_ms": 5095.48,
+          "prompt_tok_s": 14.92,
+          "predicted_n": 1536,
+          "predicted_ms": 151568.4,
+          "decode_tok_s": 10.13,
+          "draft_n": 2294,
+          "draft_n_accepted": 913
+        }
+      },
+      "hw_snapshot": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7705,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 65,
+        "gpu_power_w": 34.23,
+        "gpu_util_pct": 0,
+        "ram_used_mib": 22706,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 25394
+      }
+    }
+  }
+}

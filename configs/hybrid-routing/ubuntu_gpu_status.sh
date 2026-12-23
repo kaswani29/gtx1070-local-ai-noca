@@ -18,7 +18,7 @@ set -u
 GPU_BASE_URL="${GPU_BASE_URL:-http://ubuntu-gpu.local:8080}"
 GPU_BASE_URL="${GPU_BASE_URL%/}"
 SSH_HOST="${SSH_HOST:-ubuntu-gpu}"
-CURL_TIMEOUT="${CURL_TIMEOUT:-5}"
+CURL_TIMEOUT="${CURL_TIMEOUT:-8}"
 SSH_TIMEOUT="${SSH_TIMEOUT:-5}"
 SKIP_SSH=0
 USE_COLOR=1
@@ -83,16 +83,54 @@ print_sep() {
   printf '%s%s%s%s%s%s%s\n' "$left" "$l1" "$mid" "$l2" "$mid" "$l3" "$right"
 }
 
+# Helper: curl preferring IPv4 (avoids macOS .local mDNS IPv6 Happy-Eyeballs 5s stalls)
+# Falls back to default IP stack if -4 fails (e.g. IPv6-only target).
+curl_http() {
+  local out rc
+  out=$(curl -4 "$@" 2>/dev/null)
+  rc=$?
+  if [ "$rc" -ne 0 ]; then
+    out=$(curl "$@" 2>/dev/null)
+    rc=$?
+  fi
+  printf '%s' "$out"
+  return "$rc"
+}
+
 # 1. Check /v1/models on llama-swap
-MODELS_URL="${GPU_BASE_URL}/v1/models"
+ACTIVE_BASE_URL="$GPU_BASE_URL"
+MODELS_URL="${ACTIVE_BASE_URL}/v1/models"
 MODELS_STATUS="DOWN"
 MODELS_COLOR="$C_RED"
 MODELS_DETAIL="unreachable (${GPU_BASE_URL})"
 MODEL_COUNT=0
 MODELS_LIST=""
 
-MODELS_RESP=$(curl -sS --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' "$MODELS_URL" 2>/dev/null)
+MODELS_RESP=$(curl_http -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' "$MODELS_URL")
 CURL_RC=$?
+
+# Fallback: if mDNS hostname timed out and SSH is enabled, resolve remote IPv4 dynamically
+if [ "$CURL_RC" -ne 0 ] && [ "$SKIP_SSH" -eq 0 ]; then
+  RESOLVED_IP=$(ssh -o BatchMode=yes -o ConnectTimeout="$SSH_TIMEOUT" "$SSH_HOST" \
+    "ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if(\$i==\"src\") {print \$(i+1); exit}}'" 2>/dev/null | tr -d '[:space:]')
+  if [ -n "$RESOLVED_IP" ]; then
+    FALLBACK_URL=$(ACTIVE_BASE_URL="$GPU_BASE_URL" RESOLVED_IP="$RESOLVED_IP" python3 -c '
+import os, urllib.parse
+u = urllib.parse.urlparse(os.environ["ACTIVE_BASE_URL"])
+ip = os.environ["RESOLVED_IP"]
+port = f":{u.port}" if u.port else ""
+print(f"{u.scheme}://{ip}{port}{u.path}")
+' 2>/dev/null || true)
+    if [ -n "$FALLBACK_URL" ]; then
+      FALLBACK_RESP=$(curl -4 -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' "${FALLBACK_URL}/v1/models" 2>/dev/null)
+      if [ $? -eq 0 ] && [ -n "$FALLBACK_RESP" ]; then
+        ACTIVE_BASE_URL="$FALLBACK_URL"
+        MODELS_RESP="$FALLBACK_RESP"
+        CURL_RC=0
+      fi
+    fi
+  fi
+fi
 
 if [ "$CURL_RC" -eq 0 ] && [ -n "$MODELS_RESP" ]; then
   TIME_TOTAL=$(printf '%s\n' "$MODELS_RESP" | tail -n 1)
@@ -128,7 +166,7 @@ ACTIVE_STATUS="IDLE"
 ACTIVE_COLOR="$C_CYAN"
 ACTIVE_DETAIL="none loaded"
 
-RUNNING_BODY=$(curl -sfS --max-time "$CURL_TIMEOUT" "${GPU_BASE_URL}/running" 2>/dev/null || true)
+RUNNING_BODY=$(curl_http -sfS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" "${ACTIVE_BASE_URL}/running" || true)
 if [ -n "$RUNNING_BODY" ]; then
   RUNNING_PARSED=$(printf '%s' "$RUNNING_BODY" | python3 -c '
 import json, sys

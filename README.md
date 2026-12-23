@@ -1,5 +1,7 @@
 # GTX 1070 Local AI & NVIDIA NOCA Server — 26B–95B MoE Benchmarks & `llama.cpp` Patches
 
+[![CI](https://github.com/kaswani29/gtx1070-local-ai-noca/actions/workflows/ci.yml/badge.svg)](https://github.com/kaswani29/gtx1070-local-ai-noca/actions/workflows/ci.yml) · **[Benchmark Explorer](https://kaswani29.github.io/gtx1070-local-ai-noca/)** · [Offline HTML](docs/index.html)
+
 ![2-Machine Hybrid Local AI Stack: Apple M4 Mac mini and 2016 GTX 1070 8 GB + 48 GB RAM PC](assets/hero_hybrid_stack.png)
 
 Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop into a **100% native, headless Ubuntu 24.04.5 LTS** inference server running **late-2026 frontier MoE models (26B–95B)** over LAN (**28 tok/s honest novel / 41 tok/s warm repeat**) — driving **coding agents** and **NVIDIA NOCA** desktop/browser automation from an **Apple M4 Mac mini**.
@@ -191,6 +193,13 @@ We ran a strictly sequential 6-config sweep ([`benchmark_bonus_tuning.py`](bench
 
 Verified live with `noca-smoke-1`: `Qwen4-35B-A3B` on the GTX 1070 planned the task inside `mac-agent`, executed `uname -m && sw_vers -productVersion` via the Mac mini's `:8002` terminal controller, and passed NOCA's evidence-gated assessor (`status: succeeded`, `used_requests: 4`, verbatim output `arm64 / 26.5.2`).
 
+### Live Hybrid NOCA E2E, OpenAI Tool-Calling & Multimodal Vision Verification (`build-winner`)
+
+- **Live Hybrid M4 Eyes + GTX 1070 Brain E2E ([`results/hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json)):** Sending a 1280×800 macOS UI screenshot through `noca router (:8090)` → [`apple-noca-parser`](https://github.com/kaswani29/apple-noca-parser) on the M4 ANE (**428–467 ms**, 0 MiB GPU VRAM, 19 elements detected) and routing the Set-of-Mark table to `gemma-4-26b-a4b` on the GTX 1070 selected `#16 ("Export CSV")` cleanly at pixel `[713.7, 566.0]` (dead-center inside `[600, 530, 830, 594]`, untouched `Delete Account`) in **4.90 s warm / 7.90 s uncached** — **4.0× faster than sending the raw PNG through multimodal vision (31.65 s)**.
+- **OpenAI Tool-Calling & Strict JSON Schema ([`results/multimodal_tools_winner.json`](results/multimodal_tools_winner.json)): 8/8 PASS (100%)** across `gemma-4-26b-a4b` (28.4 tok/s), `inkling-2-mini` (20.1–28.0 tok/s), `nemochonk-nano-95b-a7b` (12.6–15.0 tok/s), and `qwen4-35b-a3b` (7.8–9.4 tok/s).
+- **Multimodal PNG Vision (`--no-mmproj-offload`): 3/3 PASS (5/5 text & button accuracy each)** — `gemma-4-26b-a4b` **29.97 tok/s** (31.65 s), `inkling-2-mini` **22.91 tok/s** (32.20 s), `qwen4-35b-a3b` **6.95 tok/s** (67.11 s).
+- **Abliterated `qwen4-35b-a3b-abliterated` tip:** Loads cleanly at `7,705 / 8,192 MiB` VRAM with `dflash` active (28.6% novel acceptance); pass `chat_template_kwargs: {"enable_thinking": false}` when you want concise outputs without spending the token budget inside `<think>`.
+
 ### Quick Setup on Apple Silicon macOS
 ```bash
 # Installs NOCA v0.0.1 + cosign, starts OpenShell gateway & router -> ubuntu-gpu.local:8080,
@@ -224,6 +233,8 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 
 ## Repository Structure
 
+- [`docs/index.html`](docs/index.html) — [Interactive Benchmark Explorer](https://kaswani29.github.io/gtx1070-local-ai-noca/) for novel and repeated prompts, context, hardware, power, loading modes and raw runs. Open the file offline or refresh its embedded data with `python3 benchmark_data.py --write`.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — Run `python3 validate_repo.py` with PyYAML installed, then `python3 benchmark_data.py` to verify the embedded measurements.
 - [`configs/llama-swap.yaml`](configs/llama-swap.yaml) — Final deployed `llama-swap v285` config for all 6 model entries (auto-swap + 15-min idle unload)
 - [`configs/llama-swap.service`](configs/llama-swap.service) — Systemd unit for boot-time native `llama-swap` on Ubuntu 24.04.5
 - [`configs/noca-setup.sh`](configs/noca-setup.sh) — One-command NVIDIA NOCA (`v0.0.1`) setup script for Apple Silicon macOS → LAN `llama-swap`
@@ -235,7 +246,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json))
 
 ---
 
