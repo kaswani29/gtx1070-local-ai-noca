@@ -40,9 +40,11 @@ def sample_gpu_state() -> dict:
         "nvidia-smi --query-gpu=name,memory.used,memory.total,temperature.gpu,power.draw "
         "--format=csv,noheader,nounits"
     )
+    if not SSH_HOST or SSH_HOST.startswith("-") or any(c.isspace() for c in SSH_HOST):
+        return {"error": "invalid SSH_HOST"}
     try:
         res = subprocess.run(
-            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", SSH_HOST, cmd],
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "--", SSH_HOST, cmd],
             capture_output=True,
             text=True,
             timeout=15,
@@ -165,8 +167,11 @@ def run_step_b_brain(elements: list, user_goal: str) -> dict:
         fn = tcs[0].get("function") or {}
         tool_name = fn.get("name")
         raw_args = fn.get("arguments", "")
-        parsed_args = raw_args if isinstance(raw_args, dict) else json.loads(raw_args)
-        chosen_id = parsed_args.get("element_id")
+        try:
+            parsed_args = raw_args if isinstance(raw_args, dict) else json.loads(raw_args)
+        except Exception:
+            parsed_args = None
+        chosen_id = parsed_args.get("element_id") if isinstance(parsed_args, dict) else None
 
     return {
         "model": BRAIN_MODEL,
@@ -253,7 +258,7 @@ def main():
 
     report = {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
-        "screenshot": str(PNG_PATH),
+        "screenshot": PNG_PATH.name,
         "user_goal": user_goal,
         "ground_truth": GROUND_TRUTH,
         "step_a_eyes_m4_ane": step_a,

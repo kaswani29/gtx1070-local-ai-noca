@@ -69,8 +69,8 @@ def build_chart8(
     q_poly_pp = q_poly_clean["lc_8k_pp"]  # 257.9
     q_poly_8k_f0 = q_poly_clean["lc_8k_tg"]  # 30.5
     q_poly_8k_f1 = q_poly_f321["lc_8k_tg"]  # 32.6
-    q_poly_code = q_poly_clean["coding_tg"]  # 39.0
-    q_poly_vram = q_poly_clean["peak_vram_mib"]  # 7916
+    q_poly_code = float(q_poly_clean["coding_tg"])  # 39.0
+    q_poly_vram = int(q_poly_clean["peak_vram_mib"])  # 7916
     q_poly_cold_tg = q_poly_cold["novel_tg"]  # 11.77
 
     # Inkling-2-Mini (IQ2_S looped MoE)

@@ -36,6 +36,8 @@ def yaml_quote(s: str) -> str:
 
 
 def build_user_data(ssid: str, password: str, ssh_pub_key: str, shutdown_mode: str = "poweroff") -> str:
+    if shutdown_mode not in ("poweroff", "reboot"):
+        raise ValueError(f"shutdown_mode must be 'poweroff' or 'reboot', got {shutdown_mode!r}")
     wifi_block = ""
     if ssid:
         ap_block = f"          {yaml_quote(ssid)}:\n"
@@ -167,8 +169,19 @@ def main():
         sys.exit(1)
     ssh_pub_key = SSH_PUB_KEY_PATH.read_text().strip()
 
+    if PASSWORD_HASH == "REPLACE_WITH_SHA512_PASSWORD_HASH":
+        print("WARNING: UBUNTU_PASSWORD_HASH is unset; local console password will be unusable.", file=sys.stderr)
+
     ssid, password = parse_wifi_env()
     shutdown_mode = sys.argv[1] if len(sys.argv) > 1 else "poweroff"
+    if shutdown_mode not in ("poweroff", "reboot"):
+        print(f"ERROR: shutdown_mode must be 'poweroff' or 'reboot', got {shutdown_mode!r}", file=sys.stderr)
+        sys.exit(2)
+
+    grub_dir = USB_ROOT / "boot/grub"
+    if not grub_dir.is_dir():
+        print(f"ERROR: {grub_dir} not found; verify {USB_ROOT} is a mounted Ubuntu ISO USB", file=sys.stderr)
+        sys.exit(1)
 
     nocloud = USB_ROOT / "nocloud"
     nocloud.mkdir(parents=True, exist_ok=True)
@@ -184,9 +197,19 @@ def main():
     except ImportError:
         print("YAML validation: PyYAML not installed, skipped")
 
-    (nocloud / "user-data").write_text(user_data)
-    (nocloud / "meta-data").write_text("")
-    (USB_ROOT / "boot/grub/grub.cfg").write_text(GRUB_CFG)
+    for target, content, mode in (
+        (nocloud / "user-data", user_data, 0o600),
+        (nocloud / "meta-data", "", 0o644),
+        (grub_dir / "grub.cfg", GRUB_CFG, 0o644),
+    ):
+        if target.is_symlink():
+            print(f"ERROR: refusing to write through symlink: {target}", file=sys.stderr)
+            sys.exit(1)
+        target.write_text(content, encoding="utf-8")
+        try:
+            os.chmod(target, mode)
+        except OSError:
+            pass
 
     print(f"Wrote {nocloud / 'user-data'} (Wi-Fi configured: {bool(ssid)}, shutdown: {shutdown_mode})")
     print(f"Wrote {USB_ROOT / 'boot/grub/grub.cfg'}")

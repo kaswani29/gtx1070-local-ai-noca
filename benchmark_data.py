@@ -1,8 +1,10 @@
 """Verify the self-contained explorer, or refresh its data with --write."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 
 from validate_repo import reject_constant
 
@@ -82,16 +84,26 @@ def main():
         raise ValueError("expected one benchmark-data script")
     if args.write:
         encoded = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
-        page = BLOCK.sub(lambda m: m[1] + "\n" + encoded + "\n" + m[3], page)
-        PAGE.write_text(page, encoding="utf-8")
-    embedded = json.loads(BLOCK.search(page)[2], parse_constant=reject_constant)
+        candidate = BLOCK.sub(lambda m: m[1] + "\n" + encoded + "\n" + m[3], page)
+    else:
+        candidate = page
+    embedded = json.loads(BLOCK.search(candidate)[2], parse_constant=reject_constant)
     if embedded != data:
         raise ValueError("stale benchmark data, run python3 benchmark_data.py --write")
     print(f"PASS embedded data matches {len(SOURCES)} JSON captures and README.md")
     if re.search(r'<(?:script|link|img|iframe|source)\b[^>]*\b(?:src|href)\s*=|'
-                 r'@import\b|url\(\s*["\x27]?(?:https?:)?//|\bfetch\s*\(', page, re.I):
+                 r'@import\b|url\(\s*["\x27]?(?:https?:)?//|\bfetch\s*\(', candidate, re.I):
         raise ValueError("unexpected resource dependency")
     print("PASS 0 external resources, 0 fetch calls")
+    if args.write:
+        fd, tmp = tempfile.mkstemp(dir=PAGE.parent, prefix=".index.", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(candidate)
+            os.replace(tmp, PAGE)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,15 @@ SSH_TIMEOUT="${SSH_TIMEOUT:-5}"
 SKIP_SSH=0
 USE_COLOR=1
 
+if [[ -z "$SSH_HOST" || "$SSH_HOST" == -* || "$SSH_HOST" =~ [[:space:]] ]]; then
+  printf 'Invalid SSH_HOST: %s\n' "$SSH_HOST" >&2
+  exit 2
+fi
+if [[ ! "$GPU_BASE_URL" =~ ^https?://[^[:space:]]+$ ]]; then
+  printf 'Invalid GPU_BASE_URL (must be http:// or https://): %s\n' "$GPU_BASE_URL" >&2
+  exit 2
+fi
+
 if [ ! -t 1 ]; then
   USE_COLOR=0
 fi
@@ -106,23 +115,23 @@ MODELS_DETAIL="unreachable (${GPU_BASE_URL})"
 MODEL_COUNT=0
 MODELS_LIST=""
 
-MODELS_RESP=$(curl_http -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' "$MODELS_URL")
+MODELS_RESP=$(curl_http -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' -- "$MODELS_URL")
 CURL_RC=$?
 
 # Fallback: if mDNS hostname timed out and SSH is enabled, resolve remote IPv4 dynamically
 if [ "$CURL_RC" -ne 0 ] && [ "$SKIP_SSH" -eq 0 ]; then
-  RESOLVED_IP=$(ssh -o BatchMode=yes -o ConnectTimeout="$SSH_TIMEOUT" "$SSH_HOST" \
+  RESOLVED_IP=$(ssh -o BatchMode=yes -o ConnectTimeout="$SSH_TIMEOUT" -- "$SSH_HOST" \
     "ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if(\$i==\"src\") {print \$(i+1); exit}}'" 2>/dev/null | tr -d '[:space:]')
   if [ -n "$RESOLVED_IP" ]; then
     FALLBACK_URL=$(ACTIVE_BASE_URL="$GPU_BASE_URL" RESOLVED_IP="$RESOLVED_IP" python3 -c '
-import os, urllib.parse
+import ipaddress, os, urllib.parse
 u = urllib.parse.urlparse(os.environ["ACTIVE_BASE_URL"])
-ip = os.environ["RESOLVED_IP"]
+ip = str(ipaddress.IPv4Address(os.environ["RESOLVED_IP"]))
 port = f":{u.port}" if u.port else ""
 print(f"{u.scheme}://{ip}{port}{u.path}")
 ' 2>/dev/null || true)
     if [ -n "$FALLBACK_URL" ]; then
-      FALLBACK_RESP=$(curl -4 -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' "${FALLBACK_URL}/v1/models" 2>/dev/null)
+      FALLBACK_RESP=$(curl -4 -sS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -w $'\n%{http_code}\n%{time_total}' -- "${FALLBACK_URL}/v1/models" 2>/dev/null)
       if [ $? -eq 0 ] && [ -n "$FALLBACK_RESP" ]; then
         ACTIVE_BASE_URL="$FALLBACK_URL"
         MODELS_RESP="$FALLBACK_RESP"
@@ -139,21 +148,31 @@ if [ "$CURL_RC" -eq 0 ] && [ -n "$MODELS_RESP" ]; then
 
   if [ "$HTTP_CODE" = "200" ]; then
     PARSED=$(printf '%s' "$BODY" | python3 -c '
-import json, sys
+import json, re, sys
+clean = lambda s: re.sub(r"[\x00-\x1f\x7f]", "", str(s))
 try:
     d = json.load(sys.stdin)
-    ids = [m.get("id", "?") for m in d.get("data", []) if isinstance(m, dict)]
-    joined = ", ".join(ids)
-    print(f"{len(ids)}|{joined}")
+    if not isinstance(d, dict) or not isinstance(d.get("data"), list):
+        raise ValueError("invalid payload")
+    ids = [clean(m.get("id", "?")) for m in d["data"] if isinstance(m, dict)]
+    print(f"OK|{len(ids)}|" + ", ".join(ids))
 except Exception:
-    print("0|")
-' 2>/dev/null || printf '0|')
-    MODEL_COUNT="${PARSED%%|*}"
-    MODELS_LIST="${PARSED#*|}"
+    print("ERR|0|")
+' 2>/dev/null || printf 'ERR|0|')
+    PARSE_OK="${PARSED%%|*}"
+    REST="${PARSED#*|}"
+    MODEL_COUNT="${REST%%|*}"
+    MODELS_LIST="${REST#*|}"
     LAT_MS=$(TIME_TOTAL="${TIME_TOTAL:-0}" python3 -c 'import os; print("{:.0f}".format(float(os.environ.get("TIME_TOTAL", 0)) * 1000))' 2>/dev/null || printf '?')
-    MODELS_STATUS="UP"
-    MODELS_COLOR="$C_GREEN"
-    MODELS_DETAIL="${MODEL_COUNT} models (HTTP 200, ${LAT_MS} ms)"
+    if [ "$PARSE_OK" = "OK" ]; then
+      MODELS_STATUS="UP"
+      MODELS_COLOR="$C_GREEN"
+      MODELS_DETAIL="${MODEL_COUNT} models (HTTP 200, ${LAT_MS} ms)"
+    else
+      MODELS_STATUS="ERR"
+      MODELS_COLOR="$C_YELLOW"
+      MODELS_DETAIL="invalid JSON from /v1/models"
+    fi
   else
     MODELS_STATUS="ERR"
     MODELS_COLOR="$C_YELLOW"
@@ -166,10 +185,11 @@ ACTIVE_STATUS="IDLE"
 ACTIVE_COLOR="$C_CYAN"
 ACTIVE_DETAIL="none loaded"
 
-RUNNING_BODY=$(curl_http -sfS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" "${ACTIVE_BASE_URL}/running" || true)
+RUNNING_BODY=$(curl_http -sfS --connect-timeout "$CURL_TIMEOUT" --max-time "$CURL_TIMEOUT" -- "${ACTIVE_BASE_URL}/running" || true)
 if [ -n "$RUNNING_BODY" ]; then
   RUNNING_PARSED=$(printf '%s' "$RUNNING_BODY" | python3 -c '
-import json, sys
+import json, re, sys
+clean = lambda s: re.sub(r"[\x00-\x1f\x7f]", "", str(s))
 try:
     d = json.load(sys.stdin)
     items = d.get("running", []) if isinstance(d, dict) else []
@@ -178,8 +198,10 @@ try:
     else:
         names = []
         for it in items:
-            m = it.get("model", "?")
-            st = it.get("state", "ready")
+            if not isinstance(it, dict):
+                continue
+            m = clean(it.get("model", "?"))
+            st = clean(it.get("state", "ready"))
             names.append(f"{m} ({st})")
         print("LOADED|" + ", ".join(names))
 except Exception:
@@ -228,7 +250,7 @@ CACHE_COLOR="$C_DIM"
 CACHE_DETAIL="--no-ssh specified"
 
 if [ "$SKIP_SSH" -eq 0 ]; then
-  SSH_OUT=$(ssh -o BatchMode=yes -o ConnectTimeout="$SSH_TIMEOUT" "$SSH_HOST" '
+  SSH_OUT=$(ssh -o BatchMode=yes -o ConnectTimeout="$SSH_TIMEOUT" -- "$SSH_HOST" '
     nvidia-smi --query-gpu=name,memory.used,memory.total,temperature.gpu,power.draw,utilization.gpu --format=csv,noheader,nounits 2>/dev/null || echo "GPU_ERR"
     echo "---SPLIT---"
     free -m | awk "/^Mem:/ {print \$3,\$2,\$6,\$7}" 2>/dev/null || echo "RAM_ERR"
@@ -359,7 +381,10 @@ if [ -n "$NOCA_BIN" ]; then
   NOCA_RC=$?
   NOCA_ONE_LINE=$(printf '%s\n' "$NOCA_OUT" | tr '\n' ' ' | sed 's/  */ /g; s/^ //; s/ $//')
   if [ "$NOCA_RC" -eq 0 ]; then
-    if printf '%s' "$NOCA_ONE_LINE" | grep -qiE 'running|healthy|up|ok|listening'; then
+    if printf '%s' "$NOCA_ONE_LINE" | grep -qiE 'not running|unhealthy|stopped|down|failed'; then
+      NOCA_STATUS="DOWN"
+      NOCA_COLOR="$C_YELLOW"
+    elif printf '%s' "$NOCA_ONE_LINE" | grep -qiE 'running|healthy|\bup\b|\bok\b|listening'; then
       NOCA_STATUS="UP"
       NOCA_COLOR="$C_GREEN"
     else

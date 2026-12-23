@@ -33,12 +33,17 @@ def get_json(url, timeout=30):
 def sample_remote_mem(ssh_host="ubuntu-gpu"):
     if not ssh_host:
         return {}
+    if ssh_host.startswith("-") or any(c.isspace() for c in ssh_host):
+        return {"error": "invalid ssh_host"}
     try:
         out = subprocess.check_output(
             [
                 "ssh",
                 "-o",
+                "BatchMode=yes",
+                "-o",
                 "ConnectTimeout=5",
+                "--",
                 ssh_host,
                 "nvidia-smi --query-gpu=memory.used,memory.total,temperature.gpu,power.draw --format=csv,noheader,nounits && free -m | awk '/^Mem:/ {print $3, $2, $7}'",
             ],

@@ -78,9 +78,11 @@ def sample_gpu_state() -> dict:
         "nvidia-smi --query-gpu=name,memory.used,memory.total,temperature.gpu,power.draw,utilization.gpu "
         "--format=csv,noheader,nounits && free -m | awk '/^Mem:/ {print $3, $2, $7}'"
     )
+    if not SSH_HOST or SSH_HOST.startswith("-") or any(c.isspace() for c in SSH_HOST):
+        return {"error": "invalid SSH_HOST"}
     try:
         res = subprocess.run(
-            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", SSH_HOST, cmd],
+            ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "--", SSH_HOST, cmd],
             capture_output=True,
             text=True,
             timeout=20,
@@ -201,11 +203,21 @@ def evaluate_tool_call(resp: dict, expected_name: str, expected_keys: set, valid
                 "raw_arguments": raw_args,
             }
 
+    if not valid_json:
+        return {
+            "pass": False,
+            "valid_json": False,
+            "reason": "arguments JSON is not an object",
+            "function_name": name,
+            "parsed_arguments": parsed_args,
+            "tool_call_count": len(tcs),
+        }
+
     name_ok = name == expected_name
     keys_ok = set(parsed_args.keys()) == expected_keys
-    val_ok, val_note = validator(parsed_args) if valid_json else (False, "not a dict")
+    val_ok, val_note = validator(parsed_args)
 
-    passed = bool(valid_json and name_ok and keys_ok and val_ok)
+    passed = bool(valid_json and len(tcs) == 1 and name_ok and keys_ok and val_ok)
     return {
         "pass": passed,
         "valid_json": valid_json,
@@ -393,7 +405,7 @@ def run_vision_test(model: str, png_b64: str) -> dict:
 
     return {
         "model": model,
-        "image_path": str(PNG_PATH),
+        "image_path": PNG_PATH.name,
         "pass": passed,
         "checks": checks,
         "parsed_json": parsed_json,
@@ -452,7 +464,7 @@ def main():
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "endpoint": CHAT_URL,
         "vision_image": {
-            "path": str(PNG_PATH),
+            "path": PNG_PATH.name,
             "bytes": PNG_PATH.stat().st_size,
             "resolution": "1280x800",
         },
