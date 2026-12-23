@@ -1,0 +1,136 @@
+# LiteLLM Hybrid Fallback Router: Cloud Frontier -> ubuntu-gpu (GTX 1070 8GB + 48GB RAM)
+#
+# Run locally on Mac mini:
+#   export ANTHROPIC_API_KEY="sk-ant-..."
+#   export LITELLM_MASTER_KEY="sk-local-hybrid-dev"
+#   litellm --config litellm_config.yaml --host 127.0.0.1 --port 4000
+#
+# Point any OpenAI-compatible client (OpenCode, Claude Code bridge, Cline, curl) at:
+#   http://127.0.0.1:4000/v1
+
+model_list:
+  # ---------------------------------------------------------------------------
+  # Cloud primary (95% of day-to-day frontier coding & large-context work)
+  # Swap model/key to openai/gpt-... or gemini/... as preferred.
+  # ---------------------------------------------------------------------------
+  - model_name: primary
+    litellm_params:
+      model: anthropic/claude-sonnet-4-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+      timeout: 120
+      max_retries: 1
+    model_info:
+      description: "Frontier cloud primary; auto-fails over to ubuntu-gpu/qwen4-35b-a3b on 429/timeout/refusal"
+
+  # ---------------------------------------------------------------------------
+  # Direct local aliases -> llama-swap (http://ubuntu-gpu.local:8080/v1)
+  # request_timeout=360 matches llama-swap healthCheckTimeout for cold HDD loads
+  # (warm RAM page-cache swaps are ~8s; cold Seagate HDD reads are 105-234s).
+  # ---------------------------------------------------------------------------
+  - model_name: local-qwen4
+    litellm_params:
+      model: openai/qwen4-35b-a3b
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 16384
+      description: "Default local fast model (33.3 tok/s, draft-dflash+ngram-cache)"
+
+  - model_name: local-abliterated
+    litellm_params:
+      model: openai/qwen4-35b-a3b-abliterated
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 16384
+      description: "Abliterated Qwen4-35B-A3B (29.5 tok/s smoke test)"
+
+  - model_name: local-gemma4
+    litellm_params:
+      model: openai/gemma-4-26b-a4b
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 16384
+      description: "Long-context local winner (30.8 tok/s short, 24.5-26.9 tok/s @ 14.7K)"
+
+  - model_name: local-inkling
+    litellm_params:
+      model: openai/inkling-2-mini
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 16384
+      description: "Looped MoE coding/reasoning (19.5-20.0 tok/s, holds 19.9+ @ 10K)"
+
+  - model_name: local-nemochonk
+    litellm_params:
+      model: openai/nemochonk-nano-95b-a7b
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 8192
+      description: "95B multimodal MoE (14.9 tok/s, abliterated)"
+
+  - model_name: local-glimmer
+    litellm_params:
+      model: openai/muse-glimmer-1.5-30b
+      api_base: http://ubuntu-gpu.local:8080/v1
+      api_key: local
+      timeout: 360
+      max_retries: 0
+    model_info:
+      mode: chat
+      supports_vision: true
+      supports_function_calling: true
+      max_input_tokens: 8192
+      description: "30B dense multimodal (3.2 tok/s)"
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 1
+  timeout: 120
+  allowed_fails: 1
+  cooldown_time: 60
+  # Failover on HTTP 429, 5xx, timeouts, and connection errors -> local Qwen4
+  fallbacks:
+    - primary:
+        - local-qwen4
+  # Failover on content-policy refusal errors -> local Qwen4
+  # (Change to ["local-abliterated"] if you prefer abliterated weights on refusal.)
+  content_policy_fallbacks:
+    - primary:
+        - local-qwen4
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 360
+  set_verbose: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

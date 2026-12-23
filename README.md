@@ -181,6 +181,8 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`benchmark_bonus_tuning.py`](benchmark_bonus_tuning.py) — Sequential tuning sweep (`--moe-cache-cpu-share`, stacked `draft-dflash,ngram-cache`, NemoChonk MTP)
 - [`build_autoinstall.py`](build_autoinstall.py) — Unattended Ubuntu 24.04.5 LTS Server Autoinstall USB generator (Wi-Fi + SSH key + mDNS)
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
+- [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
+- [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
 - [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json))
 
 ---

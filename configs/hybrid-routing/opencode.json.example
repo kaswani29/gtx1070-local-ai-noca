@@ -1,0 +1,135 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4-6",
+  "small_model": "ubuntu-gpu/qwen4-35b-a3b",
+  "providers": {
+    "ubuntu-gpu": {
+      "name": "ubuntu-gpu (GTX 1070 8GB + 48GB RAM via llama-swap)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://ubuntu-gpu.local:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B (33.3 tok/s, dflash+ngram)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "qwen4-35b-a3b-abliterated": {
+          "name": "Qwen4-35B-A3B Abliterated (29.5 tok/s)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "gemma-4-26b-a4b": {
+          "name": "Gemma-4-26B-A4B (30.8 tok/s, 24.5+ @ 14.7K)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "inkling-2-mini": {
+          "name": "Inkling-2-Mini Looped MoE (19.5-20.0 tok/s)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "nemochonk-nano-95b-a7b": {
+          "name": "NemoChonk-Nano-95B-A7B (14.9 tok/s)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          }
+        },
+        "muse-glimmer-1.5-30b": {
+          "name": "Muse-Glimmer-1.5-30B Dense (3.2 tok/s)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 8192,
+            "output": 2048
+          }
+        }
+      }
+    },
+    "litellm-hybrid": {
+      "name": "LiteLLM Hybrid Router (Cloud -> ubuntu-gpu failover)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:4000/v1",
+        "apiKey": "{env:LITELLM_MASTER_KEY}"
+      },
+      "models": {
+        "primary": {
+          "name": "Primary Cloud (auto-failover to local Qwen4)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 200000,
+            "output": 8192
+          }
+        },
+        "local-qwen4": {
+          "name": "Local Qwen4-35B-A3B via LiteLLM",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        },
+        "local-gemma4": {
+          "name": "Local Gemma-4-26B-A4B via LiteLLM (Long Context)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  }
+}
