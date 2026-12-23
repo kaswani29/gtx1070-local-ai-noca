@@ -30,6 +30,9 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 ### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
 ![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
+### Wave 1 Breakthrough: `ISTA-DASLab` GSQ-RCO Mixed-Precision + MTP / DSpark (Up to **54.86 tok/s** on 2016 GTX 1070!)
+![Wave 1 GSQ-RCO Breakthrough on GTX 1070](charts/chart6_gsq_rco_breakthrough.png)
+
 ### Dec 2026 Showdown: M4 `Splash 1.9.1 + DFlash2` vs. `MoEShift alpha.12` vs. GTX 1070 (Track 3D, `Loyal-6GB`, `Muse-Glimmer-1.5` 8 GB)
 ![M4 Splash vs MoEShift vs GTX 1070](charts/chart5_m4_splash_vs_gtx1070.png)
 
@@ -143,6 +146,21 @@ Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (
 | **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
 | **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
 | **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
+
+---
+
+## Wave 1: GSQ-RCO Mixed-Precision Breakthrough (Up to `54.86 tok/s` on a 2016 GTX 1070!)
+
+Pairing **`ISTA-DASLab` GSQ-RCO** importance-calibrated mixed-precision GGUFs (SHA-256 & pure GGUFv3 audited) with our **Track 3D** CUDA in-graph MoE cache (`blocks=2`, `GGML_OPENMP=OFF`) and **Dec 7 MTP / DSpark** pushed a 2016 GTX 1070 8 GB far past every prior Q4 record — **all strictly sequential, never-repeated 3-prompt novel means (`temp=0.0`, `max_tokens=256`), 100% 8K needle retrieval, and 10/10 `merge_intervals` coding checks**. Raw capture: [`results/gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json) · chart: [`charts/chart6_gsq_rco_breakthrough.png`](charts/chart6_gsq_rco_breakthrough.png).
+
+| Model & GSQ-RCO Quant (Size) | Winning Track 3D Config | Novel Mean `tg` (vs. Prior Q4) | 8K Needle (`pp` / `tg` · Accept) | Peak VRAM | Quality & Honest Caveats |
+|---|---|---:|---:|---:|---|
+| **`Gemma-4-26B-A4B-Heretic-ARA-GSQ-RCO`** (`IQ2_S`, `8.09 GiB`) | `--moe-cache-mib 4800 --moe-cache-cpu-share 0.95 -lm none` + `draft-mtp` | **`54.86 tok/s`** *(**+95.0%** vs `28.13` Q4!)* | `7,537 tok`: **`443.76 pp` / `52.93 tg`** *(89.1% acc, warm `41.35`)* | `8,041 MiB` | **100% needle, 10/10 code @ `57.45 tok/s`** (`enable_thinking=false`). *Caveat: greedy `temp=0.0` thinking enters a repetitive self-verification loop after writing 10/10 code — pass `enable_thinking=false` or non-zero temperature.* |
+| **`Inkling-2-Mini-GSQ-RCO`** (`IQ2_S`, `8.36 GiB`) | `--moe-cache-mib 5400 --moe-cache-cpu-share 0.95 -lm none` + `draft-dspark` | **`29.83 tok/s`** *(r1) / `28.57` (r2) (**+47–54%** vs `19.40` Q4!)* | `6,879 tok`: **`246.15 pp` / `32.38 tg`** *(**+48.3%**, 70.9% acc, warm `32.22`)* | `7,967 MiB` | **100% needle, 10/10 code @ `31.49 tok/s`** (`2048 max_tokens`, no input mutation). |
+| **`Qwen4-35B-A3B-GSQ-RCO`** (`IQ3_XXS`, `14.47 GiB` + shard-2 symlink) | `--moe-cache-mib 4600 -lm none` + **embedded Dec 7 `draft-mtp`** *(0 extra draft VRAM)* | `13.57 tok/s` *(MTP)* / `17.02 tok/s` *(+ DFlash)* | `6,850 tok`: **`323.43 pp` (+13.7%) / `24.97 tg` (+28.6%)** *(84.0% acc, warm `28.17`)* | **`7,195 MiB`** | **100% needle, 10/10 code @ `15.85 tok/s`**. **`Q3_K_XXS + DFlash` hits `384–397 pp` (+35–40%)**. *Honest tradeoff: `UD-Q4_K_M + DFlash + ngram-cache` still holds short novel decode (`22.24` vs `17.02 tok/s`).* |
+| **`Muse-Glimmer-1.5`** (`RCO-7460M-IQ2_XXS_RXS`, `6.95 GiB`) + **`DFlash2-Q2-600M`** | `-ngl 99 -ctk q8_0 -ctv q4_0 --spec-type draft-dflash2` *(negative test)* | `10.07 tok/s` *(-0.9% vs `10.16` solo)* | — | `8,057 MiB` | **Honest negative finding:** `Ninnix96`'s `DFlash2-Q2-600M` omits `tokenizer.ggml.*` (fails out-of-the-box in upstream `llama.cpp`). Even after splicing tokenizer metadata, 8 GB VRAM leaves zero room for DFlash's 260 MiB feature buffer (PCIe copies + 31.8% acc), so solo `-ngl 99` (`10.16 tok/s`) stays faster. |
+
+*Deployed `llama-swap` 16K + `mmproj` headroom configs (verified `0 MiB` idle VRAM when unloaded):* `gemma-4-26b-a4b` (`cache 4600`), `inkling-2-mini` (`cache 5200`), and `qwen4-35b-a3b-gsq-rco` (`cache 4800`), keeping Q4 variants registered as `-q4` fallbacks.
 
 ---
 
@@ -297,7 +315,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json))
 
 ---
 

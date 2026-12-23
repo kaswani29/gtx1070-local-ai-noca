@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">    <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#111827"/>  </linearGradient>
+</defs>
+<rect width="1280" height="820" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+<text x="36" y="46" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="23" font-weight="700">Wave 1: GSQ-RCO Mixed-Precision Breakthrough on 2016 GTX 1070 (8 GB)</text>
+<text x="36" y="72" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13">Baseline → Track 3D Q4 → Track 3D + ISTA-DASLab GSQ-RCO + Dec 7 MTP / DSpark (sm_61, never-repeated novel &amp; 8K needle)</text>
+<rect x="944" y="24" width="304" height="36" rx="18" fill="#0F2E24" stroke="#10B981" stroke-width="1.2"/>
+<text x="1096" y="47" text-anchor="middle" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">54.86 tok/s Peak · 100% 8K Needle</text>
+<rect x="32" y="96" width="616" height="634" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="52" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">A. Decode Progression: Baseline → Track 3D Q4 → GSQ-RCO</text>
+<text x="52" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.8">3 distinct novel prompts (intervals, SQL 7d DAU, asyncio pool; temp=0, max 256)</text>
+<rect x="52" y="159" width="11" height="11" rx="2.5" fill="#64748B"/><text x="68" y="168" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">Baseline*</text>
+<rect x="156" y="159" width="11" height="11" rx="2.5" fill="#38BDF8"/><text x="172" y="168" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">Track 3D Q4</text>
+<rect x="276" y="159" width="11" height="11" rx="2.5" fill="#34D399"/><text x="292" y="168" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">GSQ-RCO / RCO 8GB</text>
+<line x1="218.0" y1="184" x2="218.0" y2="680" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="218.0" y="698" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">0</text>
+<line x1="299.5" y1="184" x2="299.5" y2="680" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="299.5" y="698" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">15</text>
+<line x1="381.0" y1="184" x2="381.0" y2="680" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="381.0" y="698" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">30</text>
+<line x1="462.5" y1="184" x2="462.5" y2="680" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="462.5" y="698" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">45</text>
+<line x1="544.0" y1="184" x2="544.0" y2="680" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="544.0" y="698" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">60</text>
+<text x="381.0" y="716" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">Decode Speed (tok/s, higher is better)  ·  *as-is / Round 1 warm baseline</text>
+<rect x="44" y="188" width="592" height="112" rx="9" fill="#0F2E24" fill-opacity="0.46" stroke="#10B981" stroke-width="1.2"/>
+<text x="52" y="206" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Gemma-4-26B-A4B (Heretic)</text>
+<text x="628" y="206" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+95.0% vs Q4</text>
+<text x="210" y="231" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Baseline*</text>
+<rect x="218" y="220" width="97.6" height="16" rx="3.5" fill="#64748B" fill-opacity="0.86"/>
+<text x="322.6" y="232" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">17.96</text>
+<text x="210" y="253" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Q4_K_M + MTP</text>
+<rect x="218" y="242" width="152.8" height="16" rx="3.5" fill="#38BDF8" fill-opacity="0.86"/>
+<text x="377.8" y="254" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">28.13</text>
+<text x="210" y="275" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">GSQ-RCO IQ2_S + MTP</text>
+<rect x="218" y="264" width="298.1" height="16" rx="3.5" fill="#34D399" fill-opacity="0.98"/>
+<text x="523.1" y="276" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">54.86 tok/s</text>
+<text x="52" y="294" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5">cache 4800 · 8K: 52.9 tg (89.1% acc) · 10/10 code</text>
+<text x="52" y="328" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Inkling-2-Mini (Looped MoE)</text>
+<text x="628" y="328" text-anchor="end" fill="#22D3EE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+54% vs Q4</text>
+<text x="210" y="353" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Baseline*</text>
+<rect x="218" y="342" width="47.8" height="16" rx="3.5" fill="#64748B" fill-opacity="0.86"/>
+<text x="272.8" y="354" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">8.80</text>
+<text x="210" y="375" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Track 3D Q4 + DSpark</text>
+<rect x="218" y="364" width="105.4" height="16" rx="3.5" fill="#38BDF8" fill-opacity="0.86"/>
+<text x="330.4" y="376" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">19.40</text>
+<text x="210" y="397" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">GSQ-RCO IQ2_S + DSpark</text>
+<rect x="218" y="386" width="162.1" height="16" rx="3.5" fill="#22D3EE" fill-opacity="0.98"/>
+<text x="387.1" y="398" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">29.83 tok/s</text>
+<text x="52" y="416" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5">run 2: 28.57 (+47%) · cache 5400 · 10/10 code</text>
+<text x="52" y="450" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Qwen4-35B-A3B (Short Novel)</text>
+<text x="628" y="450" text-anchor="end" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">Q4 wins short novel</text>
+<text x="210" y="475" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Baseline*</text>
+<rect x="218" y="464" width="110.6" height="16" rx="3.5" fill="#64748B" fill-opacity="0.86"/>
+<text x="335.6" y="476" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">20.36</text>
+<text x="210" y="497" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Track 3D Q4 + DFlash</text>
+<rect x="218" y="486" width="120.8" height="16" rx="3.5" fill="#38BDF8" fill-opacity="0.86"/>
+<text x="345.8" y="498" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">22.24 tok/s</text>
+<text x="210" y="519" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">GSQ-RCO IQ3_XXS + DF</text>
+<rect x="218" y="508" width="92.5" height="16" rx="3.5" fill="#F59E0B" fill-opacity="0.98"/>
+<text x="317.5" y="520" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">17.02</text>
+<text x="52" y="538" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5">Q4_K DP4A leads short novel; GSQ-RCO wins 8K (panel B →)</text>
+<text x="52" y="572" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Muse-Glimmer-1.5 (30B Dense)</text>
+<text x="628" y="572" text-anchor="end" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">3.2× vs Q4</text>
+<text x="210" y="597" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Baseline Q4*</text>
+<rect x="218" y="586" width="12.7" height="16" rx="3.5" fill="#64748B" fill-opacity="0.86"/>
+<text x="237.7" y="598" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">2.33</text>
+<text x="210" y="619" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="400">Q4 + DFlash*</text>
+<rect x="218" y="608" width="17.2" height="16" rx="3.5" fill="#38BDF8" fill-opacity="0.86"/>
+<text x="242.2" y="620" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500">3.17</text>
+<text x="210" y="641" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">RCO 8GB Solo (ngl 99)</text>
+<rect x="218" y="630" width="55.2" height="16" rx="3.5" fill="#A78BFA" fill-opacity="0.98"/>
+<text x="280.2" y="642" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">10.16 tok/s</text>
+<text x="52" y="660" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5">DFlash2-600M broke even (10.07 tok/s, -0.9% — no buffer VRAM)</text>
+<rect x="666" y="96" width="582" height="634" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="686" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">B. 8K Long-Context Wins (Q4 → GSQ-RCO)</text>
+<text x="686" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.8">All arms passed 100% needle-in-a-haystack + warm KV-delta follow-up</text>
+<rect x="686" y="159" width="11" height="11" rx="2.5" fill="#475569"/><text x="702" y="168" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">Prior Q4 Record</text><rect x="818" y="159" width="11" height="11" rx="2.5" fill="#34D399"/><text x="834" y="168" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">GSQ-RCO Winner (Wave 1)</text>
+<text x="686" y="196" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">B1. 8K Context Decode (tg, tok/s)</text>
+<line x1="686.0" y1="208" x2="686.0" y2="412" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="686.0" y="426" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">0</text>
+<line x1="832.0" y1="208" x2="832.0" y2="412" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="832.0" y="426" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">20</text>
+<line x1="978.0" y1="208" x2="978.0" y2="412" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="978.0" y="426" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">40</text>
+<line x1="1124.0" y1="208" x2="1124.0" y2="412" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1124.0" y="426" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">60</text>
+<text x="686" y="222" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Gemma-4-26B-A4B<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  IQ2_S + MTP · 89.1% acc</tspan></text>
+<text x="1228" y="222" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+121%</text>
+<rect x="686" y="230" width="174.5" height="15" rx="3" fill="#475569"/>
+<text x="867.5" y="241" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">23.91 (Q4)</text>
+<rect x="686" y="249" width="386.4" height="17" rx="3.5" fill="#34D399"/>
+<text x="1079.4" y="262" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">52.93 tok/s</text>
+<text x="686" y="288" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Inkling-2-Mini<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  IQ2_S + DSpark · 70.9% acc</tspan></text>
+<text x="1228" y="288" text-anchor="end" fill="#22D3EE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+48.3%</text>
+<rect x="686" y="296" width="159.4" height="15" rx="3" fill="#475569"/>
+<text x="852.4" y="307" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">21.83 (Q4)</text>
+<rect x="686" y="315" width="236.4" height="17" rx="3.5" fill="#22D3EE"/>
+<text x="929.4" y="328" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">32.38 tok/s</text>
+<text x="686" y="354" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Qwen4-35B-A3B<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  IQ3_XXS + MTP · 7195 MiB</tspan></text>
+<text x="1228" y="354" text-anchor="end" fill="#818CF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+28.6%</text>
+<rect x="686" y="362" width="141.7" height="15" rx="3" fill="#475569"/>
+<text x="834.7" y="373" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">19.41 (Q4)</text>
+<rect x="686" y="381" width="182.3" height="17" rx="3.5" fill="#818CF8"/>
+<text x="875.3" y="394" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">24.97 tok/s</text>
+<line x1="686" y1="446" x2="1228" y2="446" stroke="#30363D" stroke-width="1"/>
+<text x="686" y="472" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="700">B2. 8K Context Prefill (pp, tok/s)</text>
+<line x1="686.0" y1="484" x2="686.0" y2="688" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="686.0" y="702" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">0</text>
+<line x1="795.5" y1="484" x2="795.5" y2="688" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="795.5" y="702" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">125</text>
+<line x1="905.0" y1="484" x2="905.0" y2="688" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="905.0" y="702" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">250</text>
+<line x1="1014.5" y1="484" x2="1014.5" y2="688" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1014.5" y="702" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">375</text>
+<line x1="1124.0" y1="484" x2="1124.0" y2="688" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1124.0" y="702" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">500</text>
+<text x="686" y="498" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Gemma-4-26B-A4B<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  IQ2_S + MTP (7.5K ctx)</tspan></text>
+<text x="1228" y="498" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+35.3%</text>
+<rect x="686" y="506" width="287.3" height="15" rx="3" fill="#475569"/>
+<text x="980.3" y="517" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">327.9 (Q4)</text>
+<rect x="686" y="525" width="388.7" height="17" rx="3.5" fill="#34D399"/>
+<text x="1081.7" y="538" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">443.8 pp</text>
+<text x="686" y="564" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Qwen4-35B-A3B<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  Q3_K_XXS + DFlash (MTP: 323)</tspan></text>
+<text x="1228" y="564" text-anchor="end" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+39.6%</text>
+<rect x="686" y="572" width="249.1" height="15" rx="3" fill="#475569"/>
+<text x="942.1" y="583" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">284.4 (Q4)</text>
+<rect x="686" y="591" width="347.8" height="17" rx="3.5" fill="#F59E0B"/>
+<text x="1040.8" y="604" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">397.1 pp</text>
+<text x="686" y="630" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">Inkling-2-Mini<tspan fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="400">  ·  IQ2_S + DSpark (vs 10K Q4)</tspan></text>
+<text x="1228" y="630" text-anchor="end" fill="#22D3EE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">+66%</text>
+<rect x="686" y="638" width="129.7" height="15" rx="3" fill="#475569"/>
+<text x="822.7" y="649" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">148.0 (Q4)</text>
+<rect x="686" y="657" width="215.6" height="17" rx="3.5" fill="#22D3EE"/>
+<text x="908.6" y="670" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.2" font-weight="700">246.2 pp</text>
+<rect x="32" y="746" width="1216" height="56" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+<text x="50" y="769" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Wave 1 Verdict:</text>
+<text x="155" y="769" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12">GSQ-RCO pushes a 2016 GTX 1070 to 54.86 tok/s novel on Gemma-4-26B (+95%), 29.83 / 32.38 @ 8K on Inkling-2-Mini (+48%), and 397 pp / 25.0 tg @ 8K on Qwen4-35B (7.2 GB VRAM).</text>
+<text x="50" y="788" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.2">Honest caveats: Qwen4 UD-Q4_K_M still wins short novel (22.2 vs 17.0); Gemma-4 greedy temp=0 loops in thinking (use enable_thinking=false); Muse-Glimmer DFlash2 breaks even (10.07 vs 10.16 solo).</text>
+</svg>
