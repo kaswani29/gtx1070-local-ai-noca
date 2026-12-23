@@ -112,6 +112,13 @@ We ran a strictly sequential 6-config sweep ([`benchmark_bonus_tuning.py`](bench
 5. **100% Native Stack + Persistent Pascal PTX Cache:**
    Purging Docker/containerd left idle host RAM at ~780 MiB. Setting `CUDA_CACHE_PATH=/home/ubuntu/ai/nv_cache` (`CUDA_CACHE_MAXSIZE=2147483648`) eliminated the ~15 s per-swap Pascal `sm_61` PTX JIT recompile penalty, and `-np 1 -fa on -ctk q8_0 -ctv q8_0` avoided `llama-server`'s default 4-slot KV cache waste.
 
+### What Did *Not* Work (Negative Findings & Pitfalls to Avoid)
+- **`--moe-cache-cpu-share 0.95` is NOT universally better:** While it boosted `Inkling-2-Mini` (**17.95 → 20.05 tok/s**, holding **19.93 tok/s** at 10K context) and `NemoChonk-95B` (**14.50 → 15.16 tok/s**), it **severely regressed `Qwen4-35B-A3B` at 8K context** (`pp` dropped **-31%** from `204.7 → 141.3 tok/s`, `tg` dropped **-38%** from `8.02 → 5.00 tok/s`, and delta TTFT regressed to `9.03 s`). Always benchmark per model (`results/bonus_tuning.json`).
+- **Speculative decoding *without* a GPU MoE cache can slow looped MoEs down:** Adding `draft-dspark` to `Inkling-2-Mini` under plain `--cpu-moe` dropped speed from **8.80 → 6.71 tok/s**; only pairing it with `--moe-cache-mib 3600` turned it into a **2.28×** win.
+- **Corrupted upstream `NemoChonk-95B` `mtp.gguf`:** `mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF/mtp.gguf` (SHA-256 `5500a31c...`, verified exact match against Hugging Face ETag) fails to load in `llama.cpp b13597` with `tensor 'token_embd.weight' data is not within the file bounds, model is corrupted or incomplete`. Also note `--moe-cache-mib 800` is too small for even 1 MoE layer on 95B.
+- **Dense `--fit on` + large draft model OOM trap:** On `Muse-Glimmer-1.5-30B`, `--fit on --fit-target 256` packs the base model up to 7.6 GB VRAM *before* loading the 1.8 GB `dflash` draft, causing an immediate `cudaMalloc` OOM. You must reserve headroom explicitly (`--fit-target 2400`).
+- **The NVIDIA 580 / `CUDA 13.0` Pascal trap:** Driver `580.196.07` reports `CUDA Version: 13.0` in `nvidia-smi`, which tricks Pascal (`sm_61`) users into downloading CUDA 13.x builds (which dropped Pascal). Always use **CUDA 12.8** builds/toolkits on GTX 10-series cards.
+
 ---
 
 ## End-to-End NVIDIA NOCA Setup (Computer-Use & Browser-Use)
