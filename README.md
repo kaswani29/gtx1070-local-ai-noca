@@ -12,7 +12,8 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 |---|---|
 | **[`kaswani29/gtx1070-local-ai-noca`](https://github.com/kaswani29/gtx1070-local-ai-noca)** | This repo — full benchmarks, honest novel-prompt suite, charts, `llama-swap.yaml`, NOCA setup & raw JSONs |
 | **[`kaswani29/pascal-moe-tuner`](https://github.com/kaswani29/pascal-moe-tuner)** | Zero-dep CLI auto-tuner for 8–16 GB GPUs (`--moe-cache-mib`, `cpu-share`, `-ncmoe`, `dflash`/`dspark`/`mtp` → `llama-swap.yaml`) |
-| **[`kaswani29/apple-noca-parser`](https://github.com/kaswani29/apple-noca-parser)** | 486 KB native Swift 6 Apple M4 ANE drop-in `noca/parser` (*Eyes*: 33–123 ms/frame, 0 GPU VRAM) |
+| **[`kaswani29/apple-use`](https://github.com/kaswani29/apple-use)** | 1.3 MB Swift 6 Apple Silicon Computer-Use Engine (`macOS 15–27`, AX + Vision ANE **19.3 ms**, 0.88 µs risk gate, MCP + NOCA + CLI) |
+| **[`kaswani29/apple-noca-parser`](https://github.com/kaswani29/apple-noca-parser)** | 612 KB native Swift 6 Apple M4 ANE drop-in `noca/parser` + stdio MCP + CLI (*Eyes*: 33–123 ms/frame, 0 GPU VRAM) |
 | **[`kaswani29/local-front-door-ai`](https://github.com/kaswani29/local-front-door-ai)** | Free local face recognition & smart door unlock for Wyze, Frigate, Home Assistant & HomeKit ($0 subscription) |
 | **[`llama.cpp` PR `#35646`](https://github.com/ggml-org/llama.cpp/pull/35646)** | **Track 1 — Loop-Weighted MoE Cache Priority** (`+6.2%` 8K decode on `Inkling-2-Mini`, `0%` regression on `Qwen4`) |
 | **[`cuda-pascal-sm61-fattn-tile-dp4a`](https://github.com/kaswani29/llama.cpp/tree/cuda-pascal-sm61-fattn-tile-dp4a)** | **Track 2 — Pascal `sm_61` Grouped `Q8_0` DP4A FlashAttention** (`+47%` to `+69%`, up to `4.01 TFLOPS`, 4,743/4,743 PASS) |
@@ -125,7 +126,20 @@ Warm-repeat benchmarks can overstate dynamic MoE-cache models (`Qwen4-35B-A3B` h
 | **`NemoChonk-95B`** (**Deployed**) | **`--moe-cache-mib 2400 --moe-cache-cpu-share 0.95 -lm auto`** | **13.05** | **14.12** | **14.90** | **14.02** | **14.12** | 134.32 *(5.7K)* | **13.44** | **14.18 / 2.80s** | **STRICT WINNER (3.61× faster!)** |
 
 > **Why `-lm none` doubles `Qwen4` (+110% novel / +80% 8K) yet destroys `NemoChonk` (-72%) & `Inkling` 10K (-50%):**
-> Verified with `-lv 4` logs: `-lm none` disables `mmap` and allocates host MoE weights in pinned `CUDA_Host` memory (`19,549 MiB` for Qwen4), unlocking **in-graph MoE cache lookup & fill** (`"ubatches of up to 8 tokens look up and fill the cache within the graph"`). When `--moe-cache-cpu-share` is `0` (`Qwen4`) or static `-ncmoe` (`Gemma-4`), `-lm none` is a massive win. **However**, when `--moe-cache-cpu-share 0.95` is also active on a 4-core CPU (`-t 4`), the in-graph CPU `carry` path explicitly requires leaving 2 CPUs free and pinning 33+ GiB of `CUDA_Host` RAM on 95B creates severe host/PCIe contention — crashing `NemoChonk` from `14.02 → 3.88 tok/s` and halving `Inkling` 10K (`20.63 → 10.35 tok/s`). **Rule of thumb:** deploy `-lm none` on `Qwen4` and `Gemma-4`, and **keep `-lm auto`** on `Inkling` and `NemoChonk`!
+> Verified with `-lv 4` logs and `perf`/`vmstat` profiling: `-lm none` disables `mmap` and allocates host MoE weights in pinned `CUDA_Host` memory (`19,549 MiB` for Qwen4, `33,240 MiB` for NemoChonk), unlocking **in-graph MoE cache lookup & fill**. When `libggml-cpu.so` linked GNU OpenMP (`GOMP_SPINCOUNT=300000`), spinning OpenMP barriers wasted **33.5–34.7%** of CPU cycles and suffered **28,351 involuntary context switches** whenever `kcompactd0` woke up under heavy `CUDA_Host` pinning + `--moe-cache-cpu-share 0.95` on a 4-core CPU. **Fix (deployed in Track 3 below):** rebuild with **`-DGGML_OPENMP=OFF`** (zero `libgomp`, native `ggml_threadpool`) + emit `OMP_WAIT_POLICY=PASSIVE` & `GOMP_SPINCOUNT=0`, and use `-lm none --moe-cache-cpu-share 0.0` on 95B `NemoChonk` (jumping to **16.40 tok/s**!).
+
+---
+
+## Track 3 Upgrade (`15dd768` + `GGML_OPENMP=OFF` + `3A/3C/3D`) & 8 GB Uncensored `Muse-Glimmer-1.5`
+
+Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (`MUL_MAT` 3,679, `MUL_MAT_ID` 1,761, `FLASH_ATTN_EXT` 4,891, `LIGHTNING_INDEXER` 292, `SWIGLU` 36, `test-moe-cache-ops` 26; 0 compiler warnings, zero `libgomp`). Raw captures in [`results/track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json) and [`results/track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json):
+
+| Model (Deployed in `configs/llama-swap.yaml`) | New Deployed Result (`build-track3d` + `GGML_OPENMP=OFF`) | Key Gain vs. Prior `build-winner` |
+|---|---|---|
+| **`Qwen4-35B-A3B`** (`cache 4000 -lm none + dflash,ngram`) | **22.24 tok/s novel mean** (`27.20 / 20.06 / 19.46`), **283.2 pp / 18.46 tg @ 4K**, **284.4 pp / 19.41 tg @ 8K**, **43.2 warm repeat** | Track 3C eliminated `kv_rows` CPU FA fallback (**+117% 4K pp**, TTFT `31.7s → 14.6s`); Track 3D streaming `__ldcs`/`__stcs` `cache_fill` added another **+3.4%–8.1%** decode |
+| **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
+| **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
+| **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
 
 ---
 
@@ -246,7 +260,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json))
 
 ---
 

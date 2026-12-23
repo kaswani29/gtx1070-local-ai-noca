@@ -1,0 +1,1523 @@
+{
+  "created_utc": "2026-12-23T12:16:06.602092+00:00",
+  "hardware": "NVIDIA GeForce GTX 1070 8GB (sm_61), Intel Core i5-6500 (4c/4t), 48GB DDR4-2133, CUDA 12.8.93",
+  "base_commit": "15dd768",
+  "build_flags": [
+    "-DCMAKE_CUDA_ARCHITECTURES=61-real",
+    "-DGGML_NATIVE=ON",
+    "-DGGML_OPENMP=OFF",
+    "-DGGML_CUDA=ON",
+    "-DGGML_CUDA_FA_ALL_QUANTS=ON",
+    "-DLLAMA_BUILD_TESTS=ON",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "patches_applied": [
+    "track3_merged_sm61_all.patch (Track 1 + Track 2 + Track 3A + Track 3B + Track 3C)",
+    "track3d_cache_fill_pcie.patch (arbitrary-alignment 16B-coalesced streaming __ldcs/__stcs + warp-shuffle __funnelshift_r cache_fill)"
+  ],
+  "compiler_warnings_internal_ops_cu": 0,
+  "ptxas_cache_fill_sm61": {
+    "kernel": "_Z10cache_fillPKiPKcPcil",
+    "baseline_track3_merged": {
+      "registers": 40,
+      "barriers": 0,
+      "smem_bytes": 0,
+      "stack_frame_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "cmem0_bytes": 360,
+      "compile_time_ms": 7.178
+    },
+    "track3d_streaming_coalesced": {
+      "registers": 76,
+      "barriers": 0,
+      "smem_bytes": 0,
+      "stack_frame_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "cmem0_bytes": 360,
+      "compile_time_ms": 20.341
+    }
+  },
+  "unit_tests_cuda0": {
+    "test-moe-cache-ops": {
+      "passed": 26,
+      "failed": 0,
+      "total": 26,
+      "device": "CUDA0 (NVIDIA GeForce GTX 1070, sm_61)"
+    }
+  },
+  "controlled_full_speed_summary": {
+    "note": "On GTX 1070 with persistence_mode=Disabled and Qwen4 near VRAM ceiling (7705-7769/8103 MiB), both baseline and Track 3D occasionally experience an intermittent ~2.5x slowdown (~7-10 tok/s) between prompts; paired P2/PCIe-Gen3 (1923 MHz / 3802 MHz) runs isolate pure cache_fill delta.",
+    "qwen4_35b_a3b": {
+      "flags": "--cpu-moe --moe-cache-mib 4000 -lm none --spec-type draft-dflash,ngram-cache",
+      "baseline_best_full_speed": {
+        "novel_mean_tg": 21.5,
+        "p1_intervals_tg": 27.09,
+        "p2_sql_dau_tg": 19.4,
+        "p3_asyncio_pool_tg": 18.0,
+        "lc_4k_pp": 270.12,
+        "lc_4k_tg": 17.12,
+        "lc_8k_pp": 276.86,
+        "lc_8k_tg": 18.66
+      },
+      "track3d_blocks2_full_speed": {
+        "novel_mean_tg": 22.24,
+        "p1_intervals_tg": 27.2,
+        "p2_sql_dau_tg": 20.06,
+        "p3_asyncio_pool_tg": 19.46,
+        "lc_4k_pp": 283.19,
+        "lc_4k_tg": 18.46,
+        "lc_8k_pp": 284.39,
+        "lc_8k_tg": 19.41
+      },
+      "delta_pct": {
+        "novel_mean_tg": "+3.4%",
+        "p3_asyncio_pool_tg": "+8.1%",
+        "lc_4k_tg": "+4.3% to +7.8%",
+        "lc_8k_tg": "+2.9% to +4.0%"
+      }
+    },
+    "nemochonk_95b_a7b": {
+      "flags": "--cpu-moe --moe-cache-mib 2400 --moe-cache-cpu-share 0.0 -lm none",
+      "baseline_warm": {
+        "novel_mean_tg": 16.32,
+        "lc_6k_pt": 5664,
+        "lc_6k_pp": 159.9,
+        "lc_6k_tg": 15.35,
+        "needle_found": true
+      },
+      "track3d_warm": {
+        "novel_mean_tg": 16.35,
+        "lc_6k_pt": 5664,
+        "lc_6k_pp": 159.14,
+        "lc_6k_tg": 15.37,
+        "needle_found": true
+      },
+      "delta_pct": {
+        "novel_mean_tg": "+0.2%",
+        "lc_6k_tg": "+0.1%"
+      }
+    },
+    "p2_clock_verified_probe_qwen4_p1": {
+      "gpu_state": "P2, PCIe Gen3 x16, 1911-1936 MHz graphics, 3802 MHz memory, 7705 MiB VRAM",
+      "baseline_rep0_rep1_rep2_tg": [
+        27.08,
+        24.41,
+        43.27
+      ],
+      "track3d_rep0_rep1_rep2_tg": [
+        27.17,
+        24.46,
+        43.19
+      ]
+    },
+    "blocks_2_vs_4_qwen4": {
+      "blocks_2_novel_mean_tg": 22.24,
+      "blocks_2_lc_4k_tg": 17.85,
+      "blocks_2_lc_8k_tg": 18.31,
+      "blocks_4_lc_4k_tg": 17.46,
+      "blocks_4_lc_8k_tg": 19.0,
+      "decision": "Keep CUDA_CACHE_FILL_BLOCKS=2 (preserves SM headroom on 15-SM GTX 1070; blocks=4 gave no consistent win and slightly hurt 4K decode)"
+    }
+  },
+  "raw_runs": {
+    "initial_run": {
+      "qwen4_baseline": {
+        "arm": "qwen4_baseline",
+        "binary_label": "build-track3-merged",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 130.91,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 3376.12,
+            "predicted_ms": 18025.19,
+            "wall_s": 21.408,
+            "prompt_tok_per_s": 12.14,
+            "gen_tok_per_s": 8.82,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 3137.99,
+            "predicted_ms": 24079.28,
+            "wall_s": 27.25,
+            "prompt_tok_per_s": 21.67,
+            "gen_tok_per_s": 6.6,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 3091.33,
+            "predicted_ms": 27566.48,
+            "wall_s": 30.688,
+            "prompt_tok_per_s": 21.35,
+            "gen_tok_per_s": 5.77,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 7.06,
+        "novel_median_tg": 6.6,
+        "novel_min_tg": 5.77,
+        "novel_max_tg": 8.82,
+        "novel_mean_pp": 18.39,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 70,
+          "gpu_power_w": 44.65,
+          "ram_used_mib": 23137,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24964
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 6511,
+            "out_tokens": 128,
+            "prompt_ms": 41258.4,
+            "predicted_ms": 12891.55,
+            "wall_s": 54.186,
+            "prompt_tok_per_s": 157.81,
+            "gen_tok_per_s": 9.85,
+            "cache_n": 0,
+            "draft_n": 180,
+            "draft_n_accepted": 79,
+            "draft_accept_pct": 43.9,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-4096` (appearing as the line \"# IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0027] and `schedule_window_28`). 2. ItThe marker: \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" \u2014 the exact string is ",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 13049,
+            "out_tokens": 128,
+            "prompt_ms": 53211.81,
+            "predicted_ms": 10570.42,
+            "wall_s": 63.853,
+            "prompt_tok_per_s": 245.23,
+            "gen_tok_per_s": 12.01,
+            "cache_n": 0,
+            "draft_n": 180,
+            "draft_n_accepted": 77,
+            "draft_accept_pct": 42.8,
+            "preview": "The audit marker is **TRACK3D-NEEDLE-8192** (appearing as \"# IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0055] and schedule_window_56).  `schedule_window_*` returns **-1** whenever `end_ts < start_tsThe marker: \"IMPORTANT AUDIT",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 74,
+          "gpu_power_w": 60.21,
+          "ram_used_mib": 23934,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24167
+        },
+        "log_highlights": [
+          "2.10.393.650 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "qwen4_track3d": {
+        "arm": "qwen4_track3d",
+        "binary_label": "build-track3d",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 16.17,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 1074.4,
+            "predicted_ms": 5863.25,
+            "wall_s": 6.943,
+            "prompt_tok_per_s": 38.16,
+            "gen_tok_per_s": 27.12,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 1129.89,
+            "predicted_ms": 7935.99,
+            "wall_s": 9.095,
+            "prompt_tok_per_s": 60.18,
+            "gen_tok_per_s": 20.04,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 1129.69,
+            "predicted_ms": 8291.78,
+            "wall_s": 9.451,
+            "prompt_tok_per_s": 58.42,
+            "gen_tok_per_s": 19.18,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 22.11,
+        "novel_median_tg": 20.04,
+        "novel_min_tg": 19.18,
+        "novel_max_tg": 27.12,
+        "novel_mean_pp": 52.25,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 80,
+          "gpu_power_w": 60.47,
+          "ram_used_mib": 23128,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24973
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 6511,
+            "out_tokens": 128,
+            "prompt_ms": 23111.68,
+            "predicted_ms": 6310.06,
+            "wall_s": 29.455,
+            "prompt_tok_per_s": 281.72,
+            "gen_tok_per_s": 20.13,
+            "cache_n": 0,
+            "draft_n": 180,
+            "draft_n_accepted": 79,
+            "draft_accept_pct": 43.9,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-4096` (appearing as the line \"# IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0027] and `schedule_window_28`). 2. ItThe marker: \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" \u2014 the exact string is ",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 13049,
+            "out_tokens": 128,
+            "prompt_ms": 46230.49,
+            "predicted_ms": 6702.4,
+            "wall_s": 53.003,
+            "prompt_tok_per_s": 282.26,
+            "gen_tok_per_s": 18.95,
+            "cache_n": 0,
+            "draft_n": 180,
+            "draft_n_accepted": 77,
+            "draft_accept_pct": 42.8,
+            "preview": "The audit marker is **TRACK3D-NEEDLE-8192** (appearing as \"# IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0055] and schedule_window_56).  `schedule_window_*` returns **-1** whenever `end_ts < start_tsThe marker: \"IMPORTANT AUDIT",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 79,
+          "gpu_power_w": 60.61,
+          "ram_used_mib": 24010,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24091
+        },
+        "log_highlights": [
+          "0.15.308.465 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "nemochonk_baseline": {
+        "arm": "nemochonk_baseline",
+        "binary_label": "build-track3-merged",
+        "model_label": "NemoChonk-95B-A7B",
+        "status": "error",
+        "load_s": 219.25,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 34,
+            "out_tokens": 160,
+            "prompt_ms": 2384.4,
+            "predicted_ms": 9697.16,
+            "wall_s": 12.118,
+            "prompt_tok_per_s": 14.26,
+            "gen_tok_per_s": 16.4,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function merging overlapping intervals and explain time complexity in 2 se",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 62,
+            "out_tokens": 160,
+            "prompt_ms": 1555.7,
+            "predicted_ms": 9760.15,
+            "wall_s": 11.353,
+            "prompt_tok_per_s": 39.85,
+            "gen_tok_per_s": 16.29,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a PostgreSQL query using window functions to compute rolling 7-day active users (7d DAU) per calendar day from events(user_id, event_ts), and explain in 2 sentences how it handles days with zero events.\"  Shou",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 59,
+            "out_tokens": 160,
+            "prompt_ms": 1442.06,
+            "predicted_ms": 9721.71,
+            "wall_s": 11.188,
+            "prompt_tok_per_s": 40.91,
+            "gen_tok_per_s": 16.36,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need craft response to user: \"Write a Python asyncio rate-limited worker pool (at most N concurrent tasks and at most R task starts per second) with graceful shutdown on SIGINT, and briefly note one common concurrency pitfall in 2 sentenc",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 16.35,
+        "novel_median_tg": 16.36,
+        "novel_min_tg": 16.29,
+        "novel_max_tg": 16.4,
+        "novel_mean_pp": 31.67,
+        "novel_mean_accept_pct": null,
+        "memory_after_novel": {
+          "vram_used_mib": 7411,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 72,
+          "gpu_power_w": 45.58,
+          "ram_used_mib": 38864,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9237
+        },
+        "error": "HTTP Error 400: Bad Request",
+        "log_highlights": []
+      },
+      "nemochonk_track3d": {
+        "arm": "nemochonk_track3d",
+        "binary_label": "build-track3d",
+        "model_label": "NemoChonk-95B-A7B",
+        "status": "error",
+        "load_s": 222.04,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 34,
+            "out_tokens": 160,
+            "prompt_ms": 2086.26,
+            "predicted_ms": 9665.24,
+            "wall_s": 11.768,
+            "prompt_tok_per_s": 16.3,
+            "gen_tok_per_s": 16.45,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function merging overlapping intervals and explain time complexity in 2 se",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 62,
+            "out_tokens": 160,
+            "prompt_ms": 1575.73,
+            "predicted_ms": 9700.0,
+            "wall_s": 11.299,
+            "prompt_tok_per_s": 39.35,
+            "gen_tok_per_s": 16.39,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a PostgreSQL query using window functions to compute rolling 7-day active users (7d DAU) per calendar day from events(user_id, event_ts), and explain in 2 sentences how it handles days with zero events.\"  Shou",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 59,
+            "out_tokens": 160,
+            "prompt_ms": 1441.2,
+            "predicted_ms": 9725.58,
+            "wall_s": 11.191,
+            "prompt_tok_per_s": 40.94,
+            "gen_tok_per_s": 16.35,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need craft response to user: \"Write a Python asyncio rate-limited worker pool (at most N concurrent tasks and at most R task starts per second) with graceful shutdown on SIGINT, and briefly note one common concurrency pitfall in 2 sentenc",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 16.4,
+        "novel_median_tg": 16.39,
+        "novel_min_tg": 16.35,
+        "novel_max_tg": 16.45,
+        "novel_mean_pp": 32.2,
+        "novel_mean_accept_pct": null,
+        "memory_after_novel": {
+          "vram_used_mib": 7411,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 75,
+          "gpu_power_w": 46.21,
+          "ram_used_mib": 38938,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9163
+        },
+        "error": "HTTP Error 400: Bad Request",
+        "log_highlights": []
+      }
+    },
+    "warm_aba_run": {
+      "nemochonk_track3d_warm": {
+        "arm": "nemochonk_track3d_warm",
+        "binary_label": "build-track3d",
+        "model_label": "NemoChonk-95B-A7B",
+        "status": "ok",
+        "load_s": 218.22,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 34,
+            "out_tokens": 160,
+            "prompt_ms": 2640.61,
+            "predicted_ms": 9669.29,
+            "wall_s": 12.368,
+            "prompt_tok_per_s": 12.88,
+            "gen_tok_per_s": 16.44,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function merging overlapping intervals and explain time complexity in 2 se",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 62,
+            "out_tokens": 160,
+            "prompt_ms": 1639.25,
+            "predicted_ms": 9776.0,
+            "wall_s": 11.448,
+            "prompt_tok_per_s": 37.82,
+            "gen_tok_per_s": 16.26,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a PostgreSQL query using window functions to compute rolling 7-day active users (7d DAU) per calendar day from events(user_id, event_ts), and explain in 2 sentences how it handles days with zero events.\"  Shou",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 59,
+            "out_tokens": 160,
+            "prompt_ms": 1439.59,
+            "predicted_ms": 9730.51,
+            "wall_s": 11.194,
+            "prompt_tok_per_s": 40.98,
+            "gen_tok_per_s": 16.34,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need craft response to user: \"Write a Python asyncio rate-limited worker pool (at most N concurrent tasks and at most R task starts per second) with graceful shutdown on SIGINT, and briefly note one common concurrency pitfall in 2 sentenc",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 16.35,
+        "novel_median_tg": 16.34,
+        "novel_min_tg": 16.26,
+        "novel_max_tg": 16.44,
+        "novel_mean_pp": 30.56,
+        "novel_mean_accept_pct": null,
+        "memory_after_novel": {
+          "vram_used_mib": 7411,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 73,
+          "gpu_power_w": 45.78,
+          "ram_used_mib": 38887,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9214
+        },
+        "long_context": {
+          "6000": {
+            "prompt_tokens": 5664,
+            "out_tokens": 128,
+            "prompt_ms": 35590.59,
+            "predicted_ms": 8262.64,
+            "wall_s": 43.899,
+            "prompt_tok_per_s": 159.14,
+            "gen_tok_per_s": 15.37,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "The IMPORTANT AUDIT MARKER is `TRACK3D-NEEDLE-6000`. When `end_ts < start_ts`, `schedule_windowI need respond to user with two short sentences total. Should have exact marker TRACK3D-NEEDLE-6000. Function returns -1 when end_ts < start_ts. ",
+            "needle": "TRACK3D-NEEDLE-6000",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7433,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 80,
+          "gpu_power_w": 66.0,
+          "ram_used_mib": 39016,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9085
+        },
+        "log_highlights": []
+      },
+      "nemochonk_baseline_warm": {
+        "arm": "nemochonk_baseline_warm",
+        "binary_label": "build-track3-merged",
+        "model_label": "NemoChonk-95B-A7B",
+        "status": "ok",
+        "load_s": 215.17,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 34,
+            "out_tokens": 160,
+            "prompt_ms": 2223.16,
+            "predicted_ms": 9675.61,
+            "wall_s": 11.906,
+            "prompt_tok_per_s": 15.29,
+            "gen_tok_per_s": 16.43,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\"  I'll produce concise Python function merging overlapping intervals and explain time complexity in 2 se",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 62,
+            "out_tokens": 160,
+            "prompt_ms": 1569.41,
+            "predicted_ms": 9797.65,
+            "wall_s": 11.391,
+            "prompt_tok_per_s": 39.51,
+            "gen_tok_per_s": 16.23,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need respond to user: \"Write a PostgreSQL query using window functions to compute rolling 7-day active users (7d DAU) per calendar day from events(user_id, event_ts), and explain in 2 sentences how it handles days with zero events.\"  Shou",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 59,
+            "out_tokens": 160,
+            "prompt_ms": 1575.32,
+            "predicted_ms": 9753.94,
+            "wall_s": 11.353,
+            "prompt_tok_per_s": 37.45,
+            "gen_tok_per_s": 16.3,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "I need craft response to user: \"Write a Python asyncio rate-limited worker pool (at most N concurrent tasks and at most R task starts per second) with graceful shutdown on SIGINT, and briefly note one common concurrency pitfall in 2 sentenc",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 16.32,
+        "novel_median_tg": 16.3,
+        "novel_min_tg": 16.23,
+        "novel_max_tg": 16.43,
+        "novel_mean_pp": 30.75,
+        "novel_mean_accept_pct": null,
+        "memory_after_novel": {
+          "vram_used_mib": 7411,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 76,
+          "gpu_power_w": 46.59,
+          "ram_used_mib": 38833,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9268
+        },
+        "long_context": {
+          "6000": {
+            "prompt_tokens": 5664,
+            "out_tokens": 128,
+            "prompt_ms": 35422.05,
+            "predicted_ms": 8272.26,
+            "wall_s": 43.727,
+            "prompt_tok_per_s": 159.9,
+            "gen_tok_per_s": 15.35,
+            "cache_n": 0,
+            "draft_n": null,
+            "draft_n_accepted": null,
+            "draft_accept_pct": null,
+            "preview": "The IMPORTANT AUDIT MARKER is `TRACK3D-NEEDLE-6000`. When `end_ts < start_ts`, `schedule_windowI need respond to user with two short sentences total. Should have exact marker TRACK3D-NEEDLE-6000. Function returns -1 when end_ts < start_ts. ",
+            "needle": "TRACK3D-NEEDLE-6000",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7433,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 80,
+          "gpu_power_w": 66.69,
+          "ram_used_mib": 39034,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 9067
+        },
+        "log_highlights": []
+      },
+      "qwen4_baseline_warm1": {
+        "arm": "qwen4_baseline_warm1",
+        "binary_label": "build-track3-merged",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 83.33,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 1416.28,
+            "predicted_ms": 5870.21,
+            "wall_s": 7.304,
+            "prompt_tok_per_s": 28.95,
+            "gen_tok_per_s": 27.09,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 1191.6,
+            "predicted_ms": 8193.8,
+            "wall_s": 9.56,
+            "prompt_tok_per_s": 57.07,
+            "gen_tok_per_s": 19.4,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 1223.48,
+            "predicted_ms": 8834.78,
+            "wall_s": 10.142,
+            "prompt_tok_per_s": 53.94,
+            "gen_tok_per_s": 18.0,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 21.5,
+        "novel_median_tg": 19.4,
+        "novel_min_tg": 18.0,
+        "novel_max_tg": 27.09,
+        "novel_mean_pp": 46.65,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 76,
+          "gpu_power_w": 46.68,
+          "ram_used_mib": 23092,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 25009
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 15200.85,
+            "predicted_ms": 7417.0,
+            "wall_s": 22.65,
+            "prompt_tok_per_s": 270.12,
+            "gen_tok_per_s": 17.12,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 29718.84,
+            "predicted_ms": 7133.02,
+            "wall_s": 36.909,
+            "prompt_tok_per_s": 276.86,
+            "gen_tok_per_s": 17.8,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 77,
+          "gpu_power_w": 60.42,
+          "ram_used_mib": 23809,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24292
+        },
+        "log_highlights": [
+          "1.22.753.763 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "qwen4_track3d_warm": {
+        "arm": "qwen4_track3d_warm",
+        "binary_label": "build-track3d",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 59.59,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 2905.02,
+            "predicted_ms": 16339.53,
+            "wall_s": 19.25,
+            "prompt_tok_per_s": 14.11,
+            "gen_tok_per_s": 9.73,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 2898.98,
+            "predicted_ms": 21863.46,
+            "wall_s": 24.795,
+            "prompt_tok_per_s": 23.46,
+            "gen_tok_per_s": 7.27,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 2911.47,
+            "predicted_ms": 24786.59,
+            "wall_s": 27.729,
+            "prompt_tok_per_s": 22.67,
+            "gen_tok_per_s": 6.41,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 7.8,
+        "novel_median_tg": 7.27,
+        "novel_min_tg": 6.41,
+        "novel_max_tg": 9.73,
+        "novel_mean_pp": 20.08,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 72,
+          "gpu_power_w": 57.48,
+          "ram_used_mib": 23146,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24955
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 26748.27,
+            "predicted_ms": 12715.22,
+            "wall_s": 39.496,
+            "prompt_tok_per_s": 153.51,
+            "gen_tok_per_s": 9.99,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 33605.99,
+            "predicted_ms": 8774.21,
+            "wall_s": 42.437,
+            "prompt_tok_per_s": 244.84,
+            "gen_tok_per_s": 14.47,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 75,
+          "gpu_power_w": 48.61,
+          "ram_used_mib": 23811,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24290
+        },
+        "log_highlights": [
+          "0.57.885.672 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "qwen4_baseline_warm2": {
+        "arm": "qwen4_baseline_warm2",
+        "binary_label": "build-track3-merged",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 17.95,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 1010.3,
+            "predicted_ms": 6354.27,
+            "wall_s": 7.37,
+            "prompt_tok_per_s": 40.58,
+            "gen_tok_per_s": 25.02,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 1199.04,
+            "predicted_ms": 8168.73,
+            "wall_s": 9.398,
+            "prompt_tok_per_s": 56.71,
+            "gen_tok_per_s": 19.46,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 1450.24,
+            "predicted_ms": 10128.34,
+            "wall_s": 11.608,
+            "prompt_tok_per_s": 45.51,
+            "gen_tok_per_s": 15.7,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 20.06,
+        "novel_median_tg": 19.46,
+        "novel_min_tg": 15.7,
+        "novel_max_tg": 25.02,
+        "novel_mean_pp": 47.6,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 77,
+          "gpu_power_w": 58.91,
+          "ram_used_mib": 23135,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24966
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 16940.9,
+            "predicted_ms": 8597.73,
+            "wall_s": 25.594,
+            "prompt_tok_per_s": 242.37,
+            "gen_tok_per_s": 14.77,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 36094.99,
+            "predicted_ms": 13344.31,
+            "wall_s": 49.498,
+            "prompt_tok_per_s": 227.95,
+            "gen_tok_per_s": 9.52,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 73,
+          "gpu_power_w": 50.89,
+          "ram_used_mib": 23833,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24268
+        },
+        "log_highlights": [
+          "0.17.493.175 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      }
+    },
+    "qwen4_clean_ab": {
+      "qwen4_baseline": {
+        "arm": "qwen4_baseline",
+        "binary_label": "build-track3-merged",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 13.32,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 948.83,
+            "predicted_ms": 5864.65,
+            "wall_s": 6.816,
+            "prompt_tok_per_s": 43.21,
+            "gen_tok_per_s": 27.11,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 2880.82,
+            "predicted_ms": 22441.11,
+            "wall_s": 25.352,
+            "prompt_tok_per_s": 23.6,
+            "gen_tok_per_s": 7.09,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 2968.85,
+            "predicted_ms": 25417.94,
+            "wall_s": 28.417,
+            "prompt_tok_per_s": 22.23,
+            "gen_tok_per_s": 6.26,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 13.49,
+        "novel_median_tg": 7.09,
+        "novel_min_tg": 6.26,
+        "novel_max_tg": 27.11,
+        "novel_mean_pp": 29.68,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 70,
+          "gpu_power_w": 54.47,
+          "ram_used_mib": 23154,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24947
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 20321.86,
+            "predicted_ms": 10471.43,
+            "wall_s": 30.825,
+            "prompt_tok_per_s": 202.05,
+            "gen_tok_per_s": 12.13,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 32775.16,
+            "predicted_ms": 6806.93,
+            "wall_s": 39.638,
+            "prompt_tok_per_s": 251.04,
+            "gen_tok_per_s": 18.66,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 77,
+          "gpu_power_w": 60.39,
+          "ram_used_mib": 23833,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24268
+        },
+        "log_highlights": [
+          "0.13.152.339 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "qwen4_track3d": {
+        "arm": "qwen4_track3d",
+        "binary_label": "build-track3d",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 13.83,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 2195.12,
+            "predicted_ms": 12993.61,
+            "wall_s": 15.194,
+            "prompt_tok_per_s": 18.68,
+            "gen_tok_per_s": 12.24,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 1180.29,
+            "predicted_ms": 8280.52,
+            "wall_s": 9.491,
+            "prompt_tok_per_s": 57.61,
+            "gen_tok_per_s": 19.2,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 1164.37,
+            "predicted_ms": 8546.86,
+            "wall_s": 9.741,
+            "prompt_tok_per_s": 56.68,
+            "gen_tok_per_s": 18.6,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 16.68,
+        "novel_median_tg": 18.6,
+        "novel_min_tg": 12.24,
+        "novel_max_tg": 19.2,
+        "novel_mean_pp": 44.32,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 79,
+          "gpu_power_w": 60.61,
+          "ram_used_mib": 23157,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24944
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 14735.57,
+            "predicted_ms": 6877.95,
+            "wall_s": 21.646,
+            "prompt_tok_per_s": 278.65,
+            "gen_tok_per_s": 18.46,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 28932.6,
+            "predicted_ms": 6543.09,
+            "wall_s": 35.532,
+            "prompt_tok_per_s": 284.39,
+            "gen_tok_per_s": 19.41,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 79,
+          "gpu_power_w": 58.96,
+          "ram_used_mib": 23849,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24252
+        },
+        "log_highlights": [
+          "0.13.329.242 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      }
+    },
+    "blocks_ab": {
+      "qwen4_track3d_blocks2": {
+        "arm": "qwen4_track3d_blocks2",
+        "binary_label": "build-track3d (CUDA_CACHE_FILL_BLOCKS=2)",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 13.32,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 957.6,
+            "predicted_ms": 5844.76,
+            "wall_s": 6.808,
+            "prompt_tok_per_s": 42.82,
+            "gen_tok_per_s": 27.2,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 1128.51,
+            "predicted_ms": 7924.53,
+            "wall_s": 9.083,
+            "prompt_tok_per_s": 60.26,
+            "gen_tok_per_s": 20.06,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 1110.48,
+            "predicted_ms": 8172.57,
+            "wall_s": 9.313,
+            "prompt_tok_per_s": 59.43,
+            "gen_tok_per_s": 19.46,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 22.24,
+        "novel_median_tg": 20.06,
+        "novel_min_tg": 19.46,
+        "novel_max_tg": 27.2,
+        "novel_mean_pp": 54.17,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 78,
+          "gpu_power_w": 60.15,
+          "ram_used_mib": 23179,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24922
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 14499.33,
+            "predicted_ms": 7115.4,
+            "wall_s": 21.647,
+            "prompt_tok_per_s": 283.19,
+            "gen_tok_per_s": 17.85,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 29672.61,
+            "predicted_ms": 6934.6,
+            "wall_s": 36.663,
+            "prompt_tok_per_s": 277.29,
+            "gen_tok_per_s": 18.31,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 78,
+          "gpu_power_w": 61.13,
+          "ram_used_mib": 23843,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24258
+        },
+        "log_highlights": [
+          "0.13.117.756 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      },
+      "qwen4_track3d_blocks4": {
+        "arm": "qwen4_track3d_blocks4",
+        "binary_label": "build-track3d (CUDA_CACHE_FILL_BLOCKS=4)",
+        "model_label": "Qwen4-35B-A3B",
+        "status": "ok",
+        "load_s": 13.82,
+        "novel_prompts": [
+          {
+            "prompt_tokens": 41,
+            "out_tokens": 160,
+            "prompt_ms": 2262.32,
+            "predicted_ms": 12590.3,
+            "wall_s": 14.858,
+            "prompt_tok_per_s": 18.12,
+            "gen_tok_per_s": 12.63,
+            "cache_n": 0,
+            "draft_n": 185,
+            "draft_n_accepted": 100,
+            "draft_accept_pct": 54.1,
+            "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer",
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 68,
+            "out_tokens": 160,
+            "prompt_ms": 2910.58,
+            "predicted_ms": 23044.74,
+            "wall_s": 25.989,
+            "prompt_tok_per_s": 23.36,
+            "gen_tok_per_s": 6.9,
+            "cache_n": 0,
+            "draft_n": 269,
+            "draft_n_accepted": 80,
+            "draft_accept_pct": 29.7,
+            "preview": "The user wants a PostgreSQL query using window functions to compute rolling 7-day active users per calendar day from events(user_id, event_ts). And explain in 2 sentences how it handles days with zero events.  Key subtlety: window functions",
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "out_tokens": 160,
+            "prompt_ms": 3065.94,
+            "predicted_ms": 17276.47,
+            "wall_s": 20.372,
+            "prompt_tok_per_s": 21.53,
+            "gen_tok_per_s": 9.2,
+            "cache_n": 0,
+            "draft_n": 294,
+            "draft_n_accepted": 67,
+            "draft_accept_pct": 22.8,
+            "preview": "Provide code and a 2-sentence pitfall note.  Let me write a clean implementation.  Key components: - `asyncio.Semaphore(N)` for concurrency limit - Token bucket / sliding window for rate limit R starts per second - Worker pool: queue of wor",
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ],
+        "novel_mean_tg": 9.58,
+        "novel_median_tg": 9.2,
+        "novel_min_tg": 6.9,
+        "novel_max_tg": 12.63,
+        "novel_mean_pp": 21.0,
+        "novel_mean_accept_pct": 35.5,
+        "memory_after_novel": {
+          "vram_used_mib": 7715,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 77,
+          "gpu_power_w": 59.78,
+          "ram_used_mib": 23170,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24931
+        },
+        "long_context": {
+          "4096": {
+            "prompt_tokens": 4106,
+            "out_tokens": 128,
+            "prompt_ms": 14758.0,
+            "predicted_ms": 7275.73,
+            "wall_s": 22.066,
+            "prompt_tok_per_s": 278.22,
+            "gen_tok_per_s": 17.46,
+            "cache_n": 0,
+            "draft_n": 193,
+            "draft_n_accepted": 74,
+            "draft_accept_pct": 38.3,
+            "preview": "The audit marker string is **TRACK3D-NEEDLE-4096** (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-4096\" between LOG[0016] and schedule_window_17). Every `schedule_window_*` function returns **-1** when `end_ts < startThe marker: \"IMP",
+            "needle": "TRACK3D-NEEDLE-4096",
+            "needle_found": true
+          },
+          "8192": {
+            "prompt_tokens": 8228,
+            "out_tokens": 128,
+            "prompt_ms": 28928.91,
+            "predicted_ms": 6682.77,
+            "wall_s": 35.668,
+            "prompt_tok_per_s": 284.42,
+            "gen_tok_per_s": 19.0,
+            "cache_n": 0,
+            "draft_n": 174,
+            "draft_n_accepted": 78,
+            "draft_accept_pct": 44.8,
+            "preview": "1. The marker is `TRACK3D-NEEDLE-8192` (appearing as \"IMPORTANT AUDIT MARKER: TRACK3D-NEEDLE-8192\" between LOG[0034] and schedule_window_35). 2. `schedule_window_*` returns **-1** whenever `end_ts < startThe marker: \"IMPORTANT AUDIT MARKER:",
+            "needle": "TRACK3D-NEEDLE-8192",
+            "needle_found": true
+          }
+        },
+        "memory_after_lc": {
+          "vram_used_mib": 7769,
+          "vram_total_mib": 8192,
+          "gpu_temp_c": 79,
+          "gpu_power_w": 61.42,
+          "ram_used_mib": 23865,
+          "ram_total_mib": 48101,
+          "ram_avail_mib": 24236
+        },
+        "log_highlights": [
+          "0.13.307.231 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'"
+        ]
+      }
+    }
+  },
+  "deployment": {
+    "decision": "DEPLOYED Track 3D (CUDA_CACHE_FILL_BLOCKS=2) on top of build-track3-merged to /opt/llama-cpp",
+    "llama_swap_updates": {
+      "nemochonk-nano-95b-a7b": "--moe-cache-cpu-share 0.0 -lm none",
+      "inkling-2-mini": "-lm none (keeping --moe-cache-cpu-share 0.95)",
+      "muse-glimmer-1.5-uncensored": "-ngl 99 -lm none -fa on -ctk q8_0 -ctv q8_0 -np 1 -c 16384 -t 4 --jinja",
+      "all_models_env": [
+        "OMP_WAIT_POLICY=PASSIVE",
+        "GOMP_SPINCOUNT=0"
+      ]
+    },
+    "verification": {
+      "systemd_status": "active",
+      "gpu_idle_vram": "0 MiB / 8192 MiB",
+      "v1_models_http_status": 200,
+      "v1_models_count": 7
+    }
+  }
+}
