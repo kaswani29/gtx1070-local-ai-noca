@@ -1,0 +1,255 @@
+{
+  "timestamp_utc": "2026-12-22T23:59:25.770908+00:00",
+  "base_url": "http://ubuntu-gpu.local:8080/v1",
+  "abliterated_smoke_test": {
+    "cold": {
+      "prompt_tokens": 41,
+      "out_tokens": 160,
+      "ttft_s": 37.367,
+      "total_s": 58.528,
+      "prompt_tok_per_s": 8.19,
+      "gen_tok_per_s": 7.51,
+      "cache_n": 0,
+      "draft_accept_pct": 61.7,
+      "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate merging.  Let me write it concisely and correct"
+    },
+    "warm": {
+      "prompt_tokens": 41,
+      "out_tokens": 160,
+      "ttft_s": 0.245,
+      "total_s": 5.687,
+      "prompt_tok_per_s": 21.72,
+      "gen_tok_per_s": 29.52,
+      "cache_n": 37,
+      "draft_accept_pct": 61.7,
+      "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate merging.  Let me write it concisely and correct"
+    },
+    "vision": {
+      "prompt_tokens": 81,
+      "out_tokens": 50,
+      "ttft_s": 3.659,
+      "total_s": 10.112,
+      "prompt_tok_per_s": 18.91,
+      "gen_tok_per_s": 7.57,
+      "cache_n": 13,
+      "draft_accept_pct": 59.3,
+      "preview": "The user wants the color of the central rectangle. Looking at the image, there's a single red rectangle centered on a light background. The answer is straightforward: red. I need one short sentence.The rectangle in the center is red."
+    }
+  },
+  "long_context": {
+    "qwen4-35b-a3b": {
+      "4096": {
+        "cold_prefill": {
+          "prompt_tokens": 4032,
+          "out_tokens": 131,
+          "ttft_s": 42.966,
+          "total_s": 63.343,
+          "prompt_tok_per_s": 97.34,
+          "gen_tok_per_s": 6.37,
+          "cache_n": 13,
+          "draft_accept_pct": 36.6,
+          "preview": "The marker: PASCAL-1070-NEEDLE-4096. schedule() returns the number of queued windows (len of merged windows), or -1 if end_ts < start_ts (dropped).The audit marker is `PASCAL-1070-NEEDLE-4096`, placed just before the `IntervalScheduler_7` c"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 4139,
+          "out_tokens": 33,
+          "ttft_s": 2.614,
+          "total_s": 6.815,
+          "prompt_tok_per_s": 43.96,
+          "gen_tok_per_s": 7.58,
+          "cache_n": 4028,
+          "draft_accept_pct": 33.3,
+          "preview": "The user wants just the needle string in 5 words or fewer.PASCAL-1070-NEEDLE-4096",
+          "needle_found": true
+        }
+      },
+      "8192": {
+        "cold_prefill": {
+          "prompt_tokens": 7964,
+          "out_tokens": 126,
+          "ttft_s": 38.968,
+          "total_s": 54.55,
+          "prompt_tok_per_s": 204.71,
+          "gen_tok_per_s": 8.02,
+          "cache_n": 13,
+          "draft_accept_pct": 32.8,
+          "preview": "The marker: \"PASCAL-1070-NEEDLE-8192\". schedule() returns the number of queued windows (len(self.windows)) after merging, or -1 if end_ts < start_ts.The audit marker is `PASCAL-1070-NEEDLE-8192`, appearing just before the `IntervalScheduler"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8066,
+          "out_tokens": 33,
+          "ttft_s": 6.632,
+          "total_s": 10.137,
+          "prompt_tok_per_s": 67.38,
+          "gen_tok_per_s": 9.17,
+          "cache_n": 7960,
+          "draft_accept_pct": 29.4,
+          "preview": "The user wants just the needle string, 5 words or fewer.PASCAL-1070-NEEDLE-8192",
+          "needle_found": true
+        }
+      },
+      "13500": {
+        "cold_prefill": {
+          "prompt_tokens": 13302,
+          "out_tokens": 147,
+          "ttft_s": 68.377,
+          "total_s": 87.228,
+          "prompt_tok_per_s": 210.35,
+          "gen_tok_per_s": 7.75,
+          "cache_n": 13,
+          "draft_accept_pct": 32.9,
+          "preview": "The marker: \"PASCAL-1070-NEEDLE-13500\". schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of queued windows (len of merged windows).The audit marker is `IMPORTANT AUDIT MARKER: PASCAL-1070-NEE"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 13421,
+          "out_tokens": 57,
+          "ttft_s": 3.262,
+          "total_s": 9.556,
+          "prompt_tok_per_s": 72.17,
+          "gen_tok_per_s": 8.8,
+          "cache_n": 13298,
+          "draft_accept_pct": 31.0,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-1070-NEEDLE-13500\".PASCAL-1070-NEEDLE-13500",
+          "needle_found": true
+        }
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "4096": {
+        "cold_prefill": {
+          "prompt_tokens": 4429,
+          "out_tokens": 160,
+          "ttft_s": 20.158,
+          "total_s": 25.949,
+          "prompt_tok_per_s": 290.8,
+          "gen_tok_per_s": 26.87,
+          "cache_n": 7,
+          "draft_accept_pct": 79.4,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact `IMPORTANT AUDIT MARKER` string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 4609,
+          "out_tokens": 64,
+          "ttft_s": 6.926,
+          "total_s": 9.52,
+          "prompt_tok_per_s": 102.11,
+          "gen_tok_per_s": 23.19,
+          "cache_n": 4429,
+          "draft_accept_pct": 66.1,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string (the `IMPORTANT AUDIT MARKER` string).     *   Constraint: 5 words or fewer.      *   The string is: `P",
+          "needle_found": false
+        }
+      },
+      "8192": {
+        "cold_prefill": {
+          "prompt_tokens": 8767,
+          "out_tokens": 160,
+          "ttft_s": 34.398,
+          "total_s": 40.285,
+          "prompt_tok_per_s": 272.22,
+          "gen_tok_per_s": 26.43,
+          "cache_n": 7,
+          "draft_accept_pct": 80.6,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8948,
+          "out_tokens": 64,
+          "ttft_s": 2.11,
+          "total_s": 4.783,
+          "prompt_tok_per_s": 95.08,
+          "gen_tok_per_s": 22.46,
+          "cache_n": 8767,
+          "draft_accept_pct": 71.2,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string (the \"IMPORTANT AUDIT MARKER\" string).     *   Constraint: 5 words or fewer.      *   The string is: `P",
+          "needle_found": false
+        }
+      },
+      "13500": {
+        "cold_prefill": {
+          "prompt_tokens": 14656,
+          "out_tokens": 160,
+          "ttft_s": 58.841,
+          "total_s": 65.201,
+          "prompt_tok_per_s": 250.37,
+          "gen_tok_per_s": 24.48,
+          "cache_n": 7,
+          "draft_accept_pct": 78.2,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 14837,
+          "out_tokens": 64,
+          "ttft_s": 2.92,
+          "total_s": 5.379,
+          "prompt_tok_per_s": 91.09,
+          "gen_tok_per_s": 23.85,
+          "cache_n": 14656,
+          "draft_accept_pct": 76.8,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string (the \"IMPORTANT AUDIT MARKER\" string).     *   Constraint: 5 words or fewer.      *   The string is: `P",
+          "needle_found": false
+        }
+      }
+    },
+    "nemochonk-nano-95b-a7b": {
+      "4096": {
+        "cold_prefill": {
+          "prompt_tokens": 3809,
+          "out_tokens": 160,
+          "ttft_s": 30.898,
+          "total_s": 42.741,
+          "prompt_tok_per_s": 130.34,
+          "gen_tok_per_s": 13.18,
+          "cache_n": 14,
+          "draft_accept_pct": null,
+          "preview": "I need respond exact marker and briefly summarize schedule returns. Should have 2 short sentences. Marker PASCAL-1070-NEEDLE-4096. schedule returns -1 if end_ts < start_ts, otherwise number of windows after merging (queued count). Make sure"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 3861,
+          "out_tokens": 64,
+          "ttft_s": 1.953,
+          "total_s": 6.2,
+          "prompt_tok_per_s": 31.91,
+          "gen_tok_per_s": 14.32,
+          "cache_n": 3805,
+          "draft_accept_pct": null,
+          "preview": "I need respond to user: \"Now confirm only the exact needle string in 5 words or fewer.\" Should have exact needle string PASCAL-1070-NEEDLE-4096. Should have 5 words or fewer. Just output string. Ensure no extra. I have previous assistant re",
+          "needle_found": true
+        }
+      },
+      "6800": {
+        "cold_prefill": {
+          "prompt_tokens": 6194,
+          "out_tokens": 160,
+          "ttft_s": 46.315,
+          "total_s": 58.231,
+          "prompt_tok_per_s": 133.92,
+          "gen_tok_per_s": 13.25,
+          "cache_n": 14,
+          "draft_accept_pct": null,
+          "preview": "I need respond exact marker and briefly summarize schedule returns. Should have 2 short sentences. Marker PASCAL-1070-NEEDLE-6800. schedule returns -1 if end_ts < start_ts after dropped increment; otherwise appends/merges intervals and retu"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 6222,
+          "out_tokens": 64,
+          "ttft_s": 1.696,
+          "total_s": 5.974,
+          "prompt_tok_per_s": 20.51,
+          "gen_tok_per_s": 14.44,
+          "cache_n": 6190,
+          "draft_accept_pct": null,
+          "preview": "I need respond to user: \"Now confirm only the exact needle string in 5 words or fewer.\" Should have exact marker string from code: \"# IMPORTANT AUDIT MARKER: PASCAL-1070-NEEDLE-6800\". User asks exact needle string, likely PASCAL-1",
+          "needle_found": true
+        }
+      }
+    }
+  }
+}

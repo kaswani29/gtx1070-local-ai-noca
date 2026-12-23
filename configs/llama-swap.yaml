@@ -16,7 +16,7 @@ models:
       --host 127.0.0.1 --port ${PORT}
       -ngl 99 --cpu-moe --moe-cache-mib 4000 --fit on --fit-target 256
       -fa on -ctk q8_0 -ctv q8_0 -np 1 -c 16384 -t 4 --jinja
-      --spec-type draft-dflash
+      --spec-type draft-dflash,ngram-cache
       -md /home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf
 
   "qwen4-35b-a3b-abliterated":
@@ -33,7 +33,7 @@ models:
       --host 127.0.0.1 --port ${PORT}
       -ngl 99 --cpu-moe --moe-cache-mib 4000 --fit on --fit-target 256
       -fa on -ctk q8_0 -ctv q8_0 -np 1 -c 16384 -t 4 --jinja
-      --spec-type draft-dflash
+      --spec-type draft-dflash,ngram-cache
       -md /home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf
 
   "gemma-4-26b-a4b":
@@ -65,7 +65,7 @@ models:
       --mmproj /home/ubuntu/ai/models/inkling-2-mini/mmproj-BF16.gguf
       --no-mmproj-offload
       --host 127.0.0.1 --port ${PORT}
-      -ngl 99 --cpu-moe --moe-cache-mib 3600 --fit on --fit-target 256
+      -ngl 99 --cpu-moe --moe-cache-mib 3600 --moe-cache-cpu-share 0.95 --fit on --fit-target 256
       -fa on -ctk q8_0 -ctv q8_0 -np 1 -c 16384 -t 4 --jinja
       --spec-type draft-dspark
       -md /home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf
@@ -82,7 +82,7 @@ models:
       --mmproj /home/ubuntu/ai/models/nemochonk-nano-95b-a7b/mmproj-F16.gguf
       --no-mmproj-offload
       --host 127.0.0.1 --port ${PORT}
-      -ngl 99 --cpu-moe --moe-cache-mib 2400 --fit on --fit-target 256
+      -ngl 99 --cpu-moe --moe-cache-mib 2400 --moe-cache-cpu-share 0.95 --fit on --fit-target 256
       -fa on -ctk q8_0 -ctv q8_0 -np 1 -c 8192 -t 4 --jinja
 
   "muse-glimmer-1.5-30b":
