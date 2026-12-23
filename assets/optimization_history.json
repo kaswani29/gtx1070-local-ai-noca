@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "description": "Structured optimization progression ledger for 2016 EVGA GTX 1070 (8 GB GDDR5) + 48 GB DDR4-2133 headless inference server. Append new steps to any model's 'steps' array (e.g. Track 4 / Track 1 / Track 2 gains) and re-run generate_charts.py to regenerate all SVG and PNG charts.",
+  "hardware": {
+    "gpu": "EVGA GTX 1070 (8192 MiB GDDR5, Pascal sm_61)",
+    "vram_total_mib": 8192,
+    "cpu": "Intel Core i5-6500 (4c/4t)",
+    "ram": "48 GB DDR4-2133",
+    "os": "Ubuntu 24.04.5 LTS Headless (0 MiB GUI VRAM)",
+    "stack": "Native llama.cpp b13597 + llama-swap v285",
+    "reference_client": "Apple M4 Mac mini (24 GB Unified Memory)"
+  },
+  "results_dir_default": "/Users/macmini/local_model/results",
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "display_name": "Qwen4-35B-A3B",
+      "short_name": "Qwen4-35B",
+      "quant": "UD-Q4_K_M",
+      "size_gb": 32.8,
+      "total_params_b": 35.0,
+      "active_params_b": 3.0,
+      "architecture": "MoE",
+      "arch_label": "35B MoE (3B act.)",
+      "draft_method": "draft-dflash",
+      "draft_accept_pct": 71.5,
+      "baseline_tok_s": 20.36,
+      "optimized_tok_s": 33.34,
+      "baseline_vram_mib": 4269,
+      "optimized_vram_mib": 7667,
+      "gpu_power_w": 44.21,
+      "reference": {
+        "label": "Apple M4 Mac mini (24 GB, MoEShift)",
+        "short_label": "M4 Mac mini",
+        "tok_s": 11.96
+      },
+      "steps": [
+        {
+          "track": "reference",
+          "label": "M4 Mac mini",
+          "sublabel": "MoEShift SSD",
+          "flags": "Apple M4 24GB unified + MoEShift SSD streaming",
+          "tok_s": 11.96,
+          "vram_mib": null,
+          "kind": "reference"
+        },
+        {
+          "track": "baseline",
+          "label": "GTX 1070 Base",
+          "sublabel": "--cpu-moe",
+          "flags": "-ngl 99 --cpu-moe",
+          "tok_s": 20.36,
+          "vram_mib": 4269,
+          "kind": "baseline"
+        },
+        {
+          "track": "opt-1",
+          "label": "+no-mmproj",
+          "sublabel": "+ dflash",
+          "flags": "--no-mmproj-offload --cpu-moe --spec-type draft-dflash",
+          "tok_s": 24.72,
+          "vram_mib": 4500,
+          "kind": "step"
+        },
+        {
+          "track": "opt-2",
+          "label": "-ncmoe 34",
+          "sublabel": "+ dflash",
+          "flags": "--no-mmproj-offload -ncmoe 34 --spec-type draft-dflash",
+          "tok_s": 28.59,
+          "vram_mib": 7100,
+          "kind": "step"
+        },
+        {
+          "track": "opt-3",
+          "label": "-ncmoe 33",
+          "sublabel": "+ dflash",
+          "flags": "--no-mmproj-offload -ncmoe 33 --spec-type draft-dflash",
+          "tok_s": 28.87,
+          "vram_mib": 7550,
+          "kind": "step"
+        },
+        {
+          "track": "opt-4",
+          "label": "MoE Cache 3.4G",
+          "sublabel": "+ dflash",
+          "flags": "--no-mmproj-offload --cpu-moe --moe-cache-mib 3400 --spec-type draft-dflash",
+          "tok_s": 29.93,
+          "vram_mib": 7100,
+          "kind": "step"
+        },
+        {
+          "track": "opt-5",
+          "label": "MoE Cache 4.0G",
+          "sublabel": "+ dflash (Best)",
+          "flags": "--no-mmproj-offload --cpu-moe --moe-cache-mib 4000 --spec-type draft-dflash -c 16384",
+          "tok_s": 32.19,
+          "vram_mib": 7665,
+          "kind": "step"
+        },
+        {
+          "track": "bonus",
+          "label": "+ngram-cache",
+          "sublabel": "dflash+ngram (85% acc)",
+          "tok_s": 33.34,
+          "vram_mib": 7667,
+          "kind": "best"
+        }
+      ]
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "display_name": "Gemma-4-26B-A4B-it",
+      "short_name": "Gemma-4-26B",
+      "quant": "Q4_K_M (heretic)",
+      "size_gb": 15.6,
+      "total_params_b": 26.0,
+      "active_params_b": 4.0,
+      "architecture": "MoE",
+      "arch_label": "26B MoE (4B act.)",
+      "draft_method": "draft-mtp",
+      "draft_accept_pct": 89.9,
+      "baseline_tok_s": 17.96,
+      "optimized_tok_s": 30.77,
+      "baseline_vram_mib": 3835,
+      "optimized_vram_mib": 7867,
+      "gpu_power_w": 36.75,
+      "steps": [
+        {
+          "track": "baseline",
+          "label": "Baseline",
+          "sublabel": "--cpu-moe",
+          "flags": "-ngl 99 --cpu-moe",
+          "tok_s": 17.96,
+          "vram_mib": 3835,
+          "kind": "baseline"
+        },
+        {
+          "track": "opt-1",
+          "label": "+draft-mtp",
+          "sublabel": "+ no-mmproj",
+          "flags": "--no-mmproj-offload --cpu-moe --spec-type draft-mtp",
+          "tok_s": 23.58,
+          "vram_mib": 4300,
+          "kind": "step"
+        },
+        {
+          "track": "opt-2",
+          "label": "MoE Cache 3.6G",
+          "sublabel": "+ mtp",
+          "flags": "--no-mmproj-offload --cpu-moe --moe-cache-mib 3600 --spec-type draft-mtp",
+          "tok_s": 27.89,
+          "vram_mib": 7650,
+          "kind": "step"
+        },
+        {
+          "track": "opt-3",
+          "label": "-ncmoe 22",
+          "sublabel": "+ mtp",
+          "flags": "--no-mmproj-offload -ncmoe 22 --spec-type draft-mtp",
+          "tok_s": 29.43,
+          "vram_mib": 7450,
+          "kind": "step"
+        },
+        {
+          "track": "opt-4",
+          "label": "-ncmoe 20",
+          "sublabel": "+ mtp (Best)",
+          "flags": "--no-mmproj-offload -ncmoe 20 --spec-type draft-mtp -c 16384",
+          "tok_s": 30.77,
+          "vram_mib": 7867,
+          "kind": "best"
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "display_name": "Inkling-2-Mini",
+      "short_name": "Inkling-2-Mini",
+      "quant": "UD-Q4_K_XL",
+      "size_gb": 16.4,
+      "total_params_b": 26.4,
+      "active_params_b": 5.4,
+      "architecture": "Looped MoE",
+      "arch_label": "26.4B Looped MoE",
+      "draft_method": "draft-dspark",
+      "draft_accept_pct": 80.6,
+      "baseline_tok_s": 8.8,
+      "optimized_tok_s": 20.05,
+      "peak_tok_s": 18.77,
+      "baseline_vram_mib": 3485,
+      "optimized_vram_mib": 7781,
+      "gpu_power_w": 32.95,
+      "steps": [
+        {
+          "track": "baseline",
+          "label": "Baseline",
+          "sublabel": "--cpu-moe",
+          "flags": "-ngl 99 --cpu-moe",
+          "tok_s": 8.8,
+          "vram_mib": 3485,
+          "kind": "baseline"
+        },
+        {
+          "track": "trap",
+          "label": "+dspark alone",
+          "sublabel": "CPU Trap!",
+          "flags": "--no-mmproj-offload --cpu-moe --spec-type draft-dspark",
+          "tok_s": 6.71,
+          "vram_mib": 4100,
+          "kind": "regression",
+          "annotation": "Looped MoE CPU trap (-23.8%)"
+        },
+        {
+          "track": "opt-1",
+          "label": "Cache 3.6G",
+          "sublabel": "+ dspark (Prod)",
+          "flags": "--no-mmproj-offload --cpu-moe --moe-cache-mib 3600 --spec-type draft-dspark -c 16384",
+          "tok_s": 17.95,
+          "vram_mib": 7750,
+          "kind": "deployed"
+        },
+        {
+          "track": "opt-2",
+          "label": "Cache 3.8G",
+          "sublabel": "+ dspark (Peak)",
+          "flags": "--no-mmproj-offload --cpu-moe --moe-cache-mib 3800 --spec-type draft-dspark",
+          "tok_s": 18.77,
+          "vram_mib": 7950,
+          "kind": "step"
+        },
+        {
+          "track": "bonus",
+          "label": "+cpu-share 0.95",
+          "sublabel": "cache 3600+dspark+0.95",
+          "tok_s": 20.05,
+          "vram_mib": 7781,
+          "kind": "best"
+        }
+      ]
+    },
+    {
+      "id": "nemochonk-nano-95b-a7b",
+      "display_name": "NemoChonk-Nano-95B-A7B",
+      "short_name": "NemoChonk-95B",
+      "quant": "UD-Q2_K_XL",
+      "size_gb": 35.7,
+      "total_params_b": 95.0,
+      "active_params_b": 6.7,
+      "architecture": "MoE",
+      "arch_label": "95B MoE (6.7B act.)",
+      "draft_method": null,
+      "draft_accept_pct": null,
+      "baseline_tok_s": 8.84,
+      "optimized_tok_s": 15.16,
+      "baseline_vram_mib": 4955,
+      "optimized_vram_mib": 7347,
+      "gpu_power_w": 33.79,
+      "steps": [
+        {
+          "track": "baseline",
+          "label": "Baseline",
+          "sublabel": "--no-mmproj",
+          "flags": "--no-mmproj-offload -ngl 99 --cpu-moe",
+          "tok_s": 8.84,
+          "vram_mib": 4955,
+          "kind": "baseline"
+        },
+        {
+          "track": "opt-1",
+          "label": "MoE Cache 2.4G",
+          "sublabel": "8K ctx (Best)",
+          "flags": "--no-mmproj-offload -ngl 99 --cpu-moe --moe-cache-mib 2400 -c 8192",
+          "tok_s": 14.5,
+          "vram_mib": 7333,
+          "kind": "step"
+        },
+        {
+          "track": "bonus",
+          "label": "+cpu-share 0.95",
+          "sublabel": "cache 2400+cpu-share",
+          "tok_s": 15.16,
+          "vram_mib": 7347,
+          "kind": "best"
+        }
+      ]
+    },
+    {
+      "id": "muse-glimmer-1.5-30b",
+      "display_name": "Muse-Glimmer-1.5-30B",
+      "short_name": "Muse-Glimmer-30B",
+      "quant": "UD-Q4_K_XL",
+      "size_gb": 14.6,
+      "total_params_b": 30.0,
+      "active_params_b": 30.0,
+      "architecture": "Dense",
+      "arch_label": "30B Dense",
+      "draft_method": "draft-dflash",
+      "draft_accept_pct": 59.4,
+      "baseline_tok_s": 2.33,
+      "optimized_tok_s": 3.17,
+      "baseline_vram_mib": 7473,
+      "optimized_vram_mib": 7849,
+      "gpu_power_w": 33.29,
+      "steps": [
+        {
+          "track": "baseline",
+          "label": "Baseline",
+          "sublabel": "--fit on",
+          "flags": "--fit on",
+          "tok_s": 2.33,
+          "vram_mib": 7473,
+          "kind": "baseline"
+        },
+        {
+          "track": "opt-1",
+          "label": "+no-mmproj",
+          "sublabel": "frees VRAM",
+          "flags": "--no-mmproj-offload --fit on",
+          "tok_s": 2.88,
+          "vram_mib": 7600,
+          "kind": "step"
+        },
+        {
+          "track": "opt-2",
+          "label": "fit-target 2400",
+          "sublabel": "+ dflash (Best)",
+          "flags": "--no-mmproj-offload --fit on --fit-target 2400 --spec-type draft-dflash -c 8192",
+          "tok_s": 3.17,
+          "vram_mib": 7849,
+          "kind": "best"
+        }
+      ]
+    }
+  ]
+}

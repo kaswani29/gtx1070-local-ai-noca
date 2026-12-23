@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="710" viewBox="0 0 1320 710">
+  <defs>
+    <linearGradient id="gradBaseline" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="gradOptimized" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="gradBest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gradStep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="gradTrap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="gradRef" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="gradVramAdded" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+  </defs>
+  <rect x="0.75" y="0.75" width="1318.5" height="708.5" rx="18" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+
+<text x="40" y="50" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.4">8 GB VRAM Efficiency Frontier: Speed vs. Model Scale &amp; GPU Power</text>
+<text x="40" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5">26B–95B Multimodal Models Packed into 7.3–7.9 GB of 2016 GTX 1070 GDDR5 — Running at Just 33–44 W GPU Power</text>
+<rect x="36" y="98" width="796" height="566" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.1"/>
+<text x="58" y="128" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800">Decode Speed vs. Total Model Parameters (Log Scale)</text>
+<text x="58" y="147" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12">Hollow circle = Baseline · Arrow = Optimization lift · Bubble size &amp; number = GPU Power (W)</text>
+<rect x="104" y="168" width="700" height="123.0" fill="#10B981" fill-opacity="0.06"/>
+<text x="794" y="186" text-anchor="end" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" opacity="0.85">Coding Agent Sweet Spot (28+ tok/s)</text>
+<rect x="104" y="291.0" width="700" height="143.5" fill="#38BDF8" fill-opacity="0.045"/>
+<text x="794" y="309.0" text-anchor="end" fill="#67E8F9" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" opacity="0.82">Real-time Reading Zone (14–28 tok/s)</text>
+<line x1="104" y1="578.0" x2="804" y2="578.0" stroke="#38414E" stroke-width="1"/>
+<text x="94" y="582.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">0</text>
+<line x1="104" y1="537.0" x2="804" y2="537.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="541.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">4</text>
+<line x1="104" y1="496.0" x2="804" y2="496.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="500.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">8</text>
+<line x1="104" y1="455.0" x2="804" y2="455.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="459.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">12</text>
+<line x1="104" y1="414.0" x2="804" y2="414.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="418.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">16</text>
+<line x1="104" y1="373.0" x2="804" y2="373.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="377.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">20</text>
+<line x1="104" y1="332.0" x2="804" y2="332.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="336.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">24</text>
+<line x1="104" y1="291.0" x2="804" y2="291.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="295.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">28</text>
+<line x1="104" y1="250.0" x2="804" y2="250.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="254.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">32</text>
+<line x1="104" y1="209.0" x2="804" y2="209.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="213.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">36</text>
+<line x1="104" y1="168.0" x2="804" y2="168.0" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="94" y="172.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">40</text>
+<line x1="176.9" y1="168" x2="176.9" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="176.9" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">25B</text>
+<line x1="253.1" y1="168" x2="253.1" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="253.1" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">30B</text>
+<line x1="317.6" y1="168" x2="317.6" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="317.6" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">35B</text>
+<line x1="466.8" y1="168" x2="466.8" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="466.8" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">50B</text>
+<line x1="607.5" y1="168" x2="607.5" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="607.5" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">70B</text>
+<line x1="756.6" y1="168" x2="756.6" y2="578" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="756.6" y="598" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">100B</text>
+<text x="60" y="373.0" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" transform="rotate(-90 60 373.0)">Decode Speed (tok/s)</text>
+<text x="454.0" y="620" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Total Model Parameters (Billions, Log Scale)</text>
+<circle cx="317.6" cy="369.3" r="6" fill="#161B22" stroke="#22D3EE" stroke-width="2" stroke-dasharray="3,2" opacity="0.8"/>
+<line x1="317.6" y1="362.3" x2="317.6" y2="263.2" stroke="#22D3EE" stroke-width="2" stroke-dasharray="4,3" opacity="0.75"/>
+<polygon points="317.6,262.2 313.1,270.2 322.1,270.2" fill="#22D3EE" opacity="0.85"/>
+<circle cx="317.6" cy="236.3" r="28.4" fill="#22D3EE" fill-opacity="0.16"/>
+<circle cx="317.6" cy="236.3" r="23.9" fill="#22D3EE" stroke="#0D1117" stroke-width="2"/>
+<text x="317.6" y="240.3" text-anchor="middle" fill="#0B1117" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">44W</text>
+<text x="349.6" y="229.3" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="800">Qwen4-35B</text>
+<text x="349.6" y="245.3" text-anchor="start" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">33.34 tok/s · 35B (3B act.)</text>
+<circle cx="187.3" cy="393.9" r="6" fill="#161B22" stroke="#34D399" stroke-width="2" stroke-dasharray="3,2" opacity="0.8"/>
+<line x1="187.3" y1="386.9" x2="187.3" y2="285.6" stroke="#34D399" stroke-width="2" stroke-dasharray="4,3" opacity="0.75"/>
+<polygon points="187.3,284.6 182.8,292.6 191.8,292.6" fill="#34D399" opacity="0.85"/>
+<circle cx="187.3" cy="262.6" r="24.5" fill="#34D399" fill-opacity="0.16"/>
+<circle cx="187.3" cy="262.6" r="20.0" fill="#34D399" stroke="#0D1117" stroke-width="2"/>
+<text x="187.3" y="266.6" text-anchor="middle" fill="#0B1117" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">37W</text>
+<text x="125.3" y="207.6" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="800">Gemma-4-26B</text>
+<text x="125.3" y="223.6" text-anchor="start" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">30.77 tok/s · 26B (4B act.)</text>
+<circle cx="205.7" cy="487.8" r="6" fill="#161B22" stroke="#FB923C" stroke-width="2" stroke-dasharray="3,2" opacity="0.8"/>
+<line x1="205.7" y1="480.8" x2="205.7" y2="393.5" stroke="#FB923C" stroke-width="2" stroke-dasharray="4,3" opacity="0.75"/>
+<polygon points="205.7,392.5 201.2,400.5 210.2,400.5" fill="#FB923C" opacity="0.85"/>
+<circle cx="205.7" cy="372.5" r="22.5" fill="#FB923C" fill-opacity="0.16"/>
+<circle cx="205.7" cy="372.5" r="18.0" fill="#FB923C" stroke="#0D1117" stroke-width="2"/>
+<text x="205.7" y="376.5" text-anchor="middle" fill="#0B1117" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">33W</text>
+<text x="233.7" y="369.5" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="800">Inkling-2-Mini</text>
+<text x="233.7" y="385.5" text-anchor="start" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">20.05 tok/s (18.77 peak) · Looped</text>
+<circle cx="735.2" cy="487.4" r="6" fill="#161B22" stroke="#A78BFA" stroke-width="2" stroke-dasharray="3,2" opacity="0.8"/>
+<line x1="735.2" y1="480.4" x2="735.2" y2="444.1" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4,3" opacity="0.75"/>
+<polygon points="735.2,443.1 730.7,451.1 739.7,451.1" fill="#A78BFA" opacity="0.85"/>
+<circle cx="735.2" cy="422.6" r="23.0" fill="#A78BFA" fill-opacity="0.16"/>
+<circle cx="735.2" cy="422.6" r="18.5" fill="#A78BFA" stroke="#0D1117" stroke-width="2"/>
+<text x="735.2" y="426.6" text-anchor="middle" fill="#0B1117" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">34W</text>
+<text x="707.2" y="415.6" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="800">NemoChonk-95B</text>
+<text x="707.2" y="431.6" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">15.16 tok/s · 95B (6.7B act.)</text>
+<circle cx="253.1" cy="554.1" r="6" fill="#161B22" stroke="#F472B6" stroke-width="2" stroke-dasharray="3,2" opacity="0.8"/>
+<circle cx="253.1" cy="545.5" r="22.7" fill="#F472B6" fill-opacity="0.16"/>
+<circle cx="253.1" cy="545.5" r="18.2" fill="#F472B6" stroke="#0D1117" stroke-width="2"/>
+<text x="253.1" y="549.5" text-anchor="middle" fill="#0B1117" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">33W</text>
+<text x="279.1" y="540.5" text-anchor="start" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="800">Muse-Glimmer-30B</text>
+<text x="279.1" y="556.5" text-anchor="start" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">3.17 tok/s · 30B Dense</text>
+<circle cx="109" cy="636" r="5" fill="#22D3EE"/>
+<text x="119" y="640" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Sparse MoE (26B–35B)</text>
+<circle cx="285.0" cy="636" r="5" fill="#A78BFA"/>
+<text x="295.0" y="640" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">95B Frontier MoE</text>
+<circle cx="433.8" cy="636" r="5" fill="#FB923C"/>
+<text x="443.8" y="640" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Looped MoE</text>
+<circle cx="541.8" cy="636" r="5" fill="#F472B6"/>
+<text x="551.8" y="640" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">Dense 30B</text>
+<rect x="850" y="98" width="434" height="566" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.1"/>
+<text x="872" y="128" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800">8 GB VRAM Packing &amp; Power Efficiency</text>
+<text x="872" y="147" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12">Baseline VRAM (slate) + MoE Cache / Draft (color) vs 8,192 MiB cap</text>
+<circle cx="877" cy="182" r="4.5" fill="#22D3EE"/>
+<text x="888" y="186" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Qwen4-35B</text>
+<rect x="1114.0" y="170.0" width="148.0" height="21.0" rx="10.5" fill="#21262D" stroke="#30363D" stroke-width="1.2"/><text x="1188.0" y="184.2" text-anchor="middle" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">44.2 W · 0.75 tok/s/W</text>
+<rect x="872" y="198" width="390" height="16" rx="6" fill="#21262D"/>
+<rect x="872" y="198" width="364.9" height="16" rx="6" fill="#22D3EE" fill-opacity="0.88"/>
+<rect x="872" y="198" width="203.2" height="16" rx="6" fill="#475569"/>
+<rect x="1071.2" y="198" width="4" height="16" fill="#475569"/>
+<line x1="1262" y1="196" x2="1262" y2="216" stroke="#8B949E" stroke-width="1.5"/>
+<text x="872" y="229" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4,269 → 7,665 MiB (+3,396 MiB reclaimed)</text>
+<text x="1262" y="229" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">93.6% of 8 GB</text>
+<circle cx="877" cy="256" r="4.5" fill="#34D399"/>
+<text x="888" y="260" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Gemma-4-26B</text>
+<rect x="1114.0" y="244.0" width="148.0" height="21.0" rx="10.5" fill="#21262D" stroke="#30363D" stroke-width="1.2"/><text x="1188.0" y="258.2" text-anchor="middle" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">36.8 W · 0.84 tok/s/W</text>
+<rect x="872" y="272" width="390" height="16" rx="6" fill="#21262D"/>
+<rect x="872" y="272" width="374.5" height="16" rx="6" fill="#34D399" fill-opacity="0.88"/>
+<rect x="872" y="272" width="182.6" height="16" rx="6" fill="#475569"/>
+<rect x="1050.6" y="272" width="4" height="16" fill="#475569"/>
+<line x1="1262" y1="270" x2="1262" y2="290" stroke="#8B949E" stroke-width="1.5"/>
+<text x="872" y="303" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">3,835 → 7,867 MiB (+4,032 MiB reclaimed)</text>
+<text x="1262" y="303" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">96.0% of 8 GB</text>
+<circle cx="877" cy="330" r="4.5" fill="#FB923C"/>
+<text x="888" y="334" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Inkling-2-Mini</text>
+<rect x="1114.0" y="318.0" width="148.0" height="21.0" rx="10.5" fill="#21262D" stroke="#30363D" stroke-width="1.2"/><text x="1188.0" y="332.2" text-anchor="middle" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">33.0 W · 0.61 tok/s/W</text>
+<rect x="872" y="346" width="390" height="16" rx="6" fill="#21262D"/>
+<rect x="872" y="346" width="370.4" height="16" rx="6" fill="#FB923C" fill-opacity="0.88"/>
+<rect x="872" y="346" width="165.9" height="16" rx="6" fill="#475569"/>
+<rect x="1033.9" y="346" width="4" height="16" fill="#475569"/>
+<line x1="1262" y1="344" x2="1262" y2="364" stroke="#8B949E" stroke-width="1.5"/>
+<text x="872" y="377" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">3,485 → 7,781 MiB (+4,296 MiB reclaimed)</text>
+<text x="1262" y="377" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">95.0% of 8 GB</text>
+<circle cx="877" cy="404" r="4.5" fill="#A78BFA"/>
+<text x="888" y="408" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">NemoChonk-95B</text>
+<rect x="1114.0" y="392.0" width="148.0" height="21.0" rx="10.5" fill="#21262D" stroke="#30363D" stroke-width="1.2"/><text x="1188.0" y="406.2" text-anchor="middle" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">33.8 W · 0.45 tok/s/W</text>
+<rect x="872" y="420" width="390" height="16" rx="6" fill="#21262D"/>
+<rect x="872" y="420" width="349.8" height="16" rx="6" fill="#A78BFA" fill-opacity="0.88"/>
+<rect x="872" y="420" width="235.9" height="16" rx="6" fill="#475569"/>
+<rect x="1103.9" y="420" width="4" height="16" fill="#475569"/>
+<line x1="1262" y1="418" x2="1262" y2="438" stroke="#8B949E" stroke-width="1.5"/>
+<text x="872" y="451" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4,955 → 7,347 MiB (+2,392 MiB reclaimed)</text>
+<text x="1262" y="451" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">89.7% of 8 GB</text>
+<circle cx="877" cy="478" r="4.5" fill="#F472B6"/>
+<text x="888" y="482" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700">Muse-Glimmer-30B</text>
+<rect x="1114.0" y="466.0" width="148.0" height="21.0" rx="10.5" fill="#21262D" stroke="#30363D" stroke-width="1.2"/><text x="1188.0" y="480.2" text-anchor="middle" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">33.3 W · 0.10 tok/s/W</text>
+<rect x="872" y="494" width="390" height="16" rx="6" fill="#21262D"/>
+<rect x="872" y="494" width="373.7" height="16" rx="6" fill="#F472B6" fill-opacity="0.88"/>
+<rect x="872" y="494" width="355.8" height="16" rx="6" fill="#475569"/>
+<rect x="1223.8" y="494" width="4" height="16" fill="#475569"/>
+<line x1="1262" y1="492" x2="1262" y2="512" stroke="#8B949E" stroke-width="1.5"/>
+<text x="872" y="525" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">7,473 → 7,849 MiB (+376 MiB reclaimed)</text>
+<text x="1262" y="525" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">95.8% of 8 GB</text>
+<rect x="872" y="562" width="390" height="82" rx="10" fill="#0F2E24" stroke="#10B981" stroke-width="1.2"/>
+<text x="886" y="585" fill="#34D399" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">Why 8 GB Pascal Still Punches Above Its Weight</text>
+<text x="886" y="606" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">• Peak efficiency: <tspan font-weight="700" fill="#F0F6FC">0.84 tok/s/W</tspan> (Gemma-4-26B @ 36.8 W)</text>
+<text x="886" y="626" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">• <tspan font-weight="700" fill="#F0F6FC">95B MoE @ 15.16 tok/s</tspan> using just 33.8 W &amp; 7,347 MiB VRAM</text>
+<text x="40" y="694" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">GTX 1070 TDP is 150 W — sparse MoE hybrid decode draws only 33–44 W (22–29% TDP) at 59–64 °C while filling 90–96% of 256 GB/s GDDR5.</text>
+<text x="1280" y="694" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">Source: results/*.json + optimization_history.json</text>
+</svg>

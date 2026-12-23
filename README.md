@@ -6,6 +6,21 @@ Turn an old **2016 Pascal GPU (EVGA GTX 1070, 8 GB GDDR5)** + **48 GB DDR4-2133 
 
 ---
 
+---
+
+## Visual Progression Charts
+
+### Baseline vs. Optimized Across All 5 Models (vs. Apple M4 Mac mini)
+![Baseline vs Optimized Benchmarks](assets/chart1_baseline_vs_optimized.png)
+
+### Step-by-Step Optimization Waterfall (What Change Led to What Gain)
+![Optimization Progression Waterfall](assets/chart2_optimization_waterfall.png)
+
+### 8 GB VRAM & Power Efficiency Frontier (26B–95B Models on GTX 1070)
+![VRAM Efficiency Frontier](assets/chart3_vram_efficiency.png)
+
+> Want to auto-tune your own 8–16 GB GPU and auto-generate `llama-swap.yaml`? Check out our companion open-source CLI: **[`kaswani29/pascal-moe-tuner`](https://github.com/kaswani29/pascal-moe-tuner)**!
+
 ## Hardware & Software Stack
 
 | Component | Ubuntu GPU Server (`ubuntu-gpu.local`) | Operator / Client (`mac-mini`) |
