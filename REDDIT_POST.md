@@ -88,35 +88,37 @@ Code and setup instructions: https://github.com/kaswani29/apple-noca-parser
 
 ---
 
-## Post #3 — `r/homeassistant` (`local-identity-loop`)
+## Post #3 — `r/homeassistant` / `r/wyzecam` (`local-front-door-ai`)
 
-**Attachment:** `assets/demo_walkthrough.gif` (from `kaswani29/local-identity-loop` — https://raw.githubusercontent.com/kaswani29/local-identity-loop/main/assets/demo_walkthrough.gif)
+**Attachment:** `assets/demo_walkthrough.gif` (from `kaswani29/local-front-door-ai` — https://raw.githubusercontent.com/kaswani29/local-front-door-ai/main/assets/demo_walkthrough.gif)
 
 **Title:**
-> Built a local, privacy-first visitor/arrival identity loop in pure Python + SQLite (dry-run by default, no cloud)
+> Built a free local alternative to Wyze Friendly Faces + smart door auto-unlock in Python + SQLite (works with Wyze, Frigate, HA & HomeKit)
 
 **Body:**
 
-I wanted to answer a simple home automation question without sending anything to a cloud: when a phone reconnects to Wi-Fi after a real absence and a camera sees a face, which signal arrived first, is the face familiar, and should those two observations be linked?
+I originally built this for my own Wyze front-door camera + smart door lock so I wouldn't need a $99/yr cloud plan just for face recognition and reliable arrival unlocks — then cleaned it up and open-sourced it so it works with Wyze (`docker-wyze-bridge`), Frigate, or any RTSP camera plus Home Assistant and HomeKit smart locks.
 
-I packaged the core logic into a standalone Python + SQLite repo (`local-identity-loop`) with zero core dependencies. A few design choices I tried to keep strict:
+The core is pure Python + SQLite with zero core dependencies (`local-front-door-ai`). A few design choices I tried to keep strict:
 
 - Device IDs are keyed locally with HMAC-SHA256 (no raw MACs stored) and saved in `0600` SQLite WAL files.
-- Face learning is diversity-gated, so near-duplicates don't flood the gallery while genuinely new angles get saved.
+- Face learning is diversity-gated (`max_sim < 0.82` + protected anchor slots), so near-duplicates don't collapse the gallery while genuinely new angles get saved.
 - Asymmetric presence tracking: a live reply can speed up a return, but a silent LAN never forces a departure — real lock automation requires an authoritative primary absence source (router or Home Assistant).
 - Human-in-the-loop review: approving a suggestion links evidence for a new visitor only. It never silently attaches a phone or face to an existing resident, and it grants zero lock access.
 - Fail-closed actuation: empty allowlist, visual unlock off, dry-run by default, and zero physical unlock commands in the CLI.
 
 You can run the full 5-step walkthrough in under a minute with synthetic vectors (`python3 examples/demo_synthetic.py`) — no camera, HA instance, or model download needed.
 
-Repo: https://github.com/kaswani29/local-identity-loop
+Repo: https://github.com/kaswani29/local-front-door-ai
 
 ### X Draft #3
 
-**Attachment:** `assets/demo_walkthrough.gif` (from `kaswani29/local-identity-loop`)
+**Attachment:** `assets/demo_walkthrough.gif` (from `kaswani29/local-front-door-ai`)
 
-> Open-sourced `local-identity-loop`: pure Python + SQLite (zero core deps) for correlating Wi-Fi arrivals with camera face embeddings locally.
+> Open-sourced `local-front-door-ai`: a free, 100% local alternative to Wyze Friendly Faces + smart door lock arrival automation (works with Wyze, Frigate, Home Assistant & HomeKit).
 >
-> HMAC-hashed devices, diversity-gated learning, human review before linking visitors, and dry-run/fail-closed by default (no physical unlock in CLI).
+> Pure Python + SQLite core, diversity-gated self-learning face gallery, Wi-Fi/BLE presence fusion, human review, and fail-closed dry-run by default.
+>
+> Try the 1-minute demo without a camera: https://github.com/kaswani29/local-front-door-ai
 >
 > Runs a synthetic demo in <1 min: https://github.com/kaswani29/local-identity-loop
