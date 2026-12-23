@@ -54,7 +54,10 @@ All runs below are on our native **CUDA 12.8 `61-real` + `-march=native` Skylake
 
 ---
 
-### 4. Open-Source Repos (All Public, Apache-2.0, Raw JSONs & Charts Included)
+### 4. Open-Source Repos & Upstream `llama.cpp` PRs (All Public, Apache-2.0, Raw JSONs & Charts Included)
+- **Upstream `llama.cpp` PR `#35646` (Track 1 — Loop-Weighted MoE Cache):** https://github.com/ggml-org/llama.cpp/pull/35646
+- **Staged Track 2 Branch (`sm_61` Grouped `Q8_0` DP4A FlashAttention, +69% / 4.01 TFLOPS — queued next per 1-open-PR rule):** https://github.com/kaswani29/llama.cpp/tree/cuda-pascal-sm61-fattn-tile-dp4a
+- **GTX 1070 Benchmark Data on PR `#27721`:** https://github.com/ggml-org/llama.cpp/pull/27721#issuecomment-7979378141
 - **Full Benchmarks, 4 Charts, `llama-swap.yaml`, NOCA Setup & Raw JSONs:** https://github.com/kaswani29/gtx1070-local-ai-noca
 - **Auto-Tuner CLI for 8–16 GB GPUs (`llama-swap.yaml` exporter + CUDA 12.8 `sm_61` build script):** https://github.com/kaswani29/pascal-moe-tuner
 - **486 KB Native Swift 6 Apple M4 ANE Drop-In `noca/parser` (33–123 ms/frame):** https://github.com/kaswani29/apple-noca-parser
