@@ -30,6 +30,9 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 ### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
 ![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
+### Dec 2026 Showdown: M4 `Splash 1.9.1 + DFlash2` vs. `MoEShift alpha.12` vs. GTX 1070 (Track 3D, `Loyal-6GB`, `Muse-Glimmer-1.5` 8 GB)
+![M4 Splash vs MoEShift vs GTX 1070](charts/chart5_m4_splash_vs_gtx1070.png)
+
 ### Honest Novel-Prompt & `-lm none` vs `-lm auto` Benchmarks (`build-winner`)
 ![Honest Novel-Prompt Benchmarks](assets/chart4_novel_prompt_honest.png)
 
@@ -75,8 +78,8 @@ Sharing the base `mmproj-F16.gguf` and `dflash-Qwen4-35B-A3B-Q4_K_M.gguf` draft 
 - Now also upgraded in [`configs/llama-swap.yaml`](configs/llama-swap.yaml) to stacked `--spec-type draft-dflash,ngram-cache`.
 
 ### Comparison vs. Base Apple M4 Mac mini (24 GB Unified Memory)
-- **Apple M4 Mac mini (24 GB, MoEShift SSD streaming):** `Qwen4-35B-A3B` runs at **11.96 tok/s**.
-- **2016 GTX 1070 + 48 GB DDR4-2133 PC (`ubuntu-gpu`):** `Qwen4-35B-A3B` runs at **20.36 tok/s baseline → 32.19 tok/s (DFlash) → 33.34 tok/s (DFlash + ngram-cache)** (**2.79× faster than the M4 Mac mini!**) because all 33 GB of MoE experts stay resident in 48 GB RAM while hot experts + attention + KV cache + DFlash run in the GTX 1070's 256 GB/s GDDR5 VRAM.
+- **Apple M4 Mac mini (24 GB, MoEShift SSD streaming):** `Qwen4-35B-A3B` runs at **11.96 tok/s**. *(Dec 2026 update: with `Splash 1.9.1 + DFlash2`, the M4 jumps to **27.44 tok/s novel** on the exact same 33 GB `UD-Q4_K_M` — see the full head-to-head table below!)*
+- **2016 GTX 1070 + 48 GB DDR4-2133 PC (`ubuntu-gpu`):** `Qwen4-35B-A3B` runs at **20.36 tok/s baseline → 32.19 tok/s (DFlash) → 33.34 tok/s (DFlash + ngram-cache)** (**2.79× faster than M4 MoEShift**) on warm repeats (**43.2 tok/s** on Track 3D), and **22.24 tok/s** on strictly novel prompts — all because 33 GB of MoE experts stay resident in 48 GB RAM while hot experts + attention + KV cache + DFlash run in the GTX 1070's 256 GB/s GDDR5 VRAM.
 
 ---
 
@@ -140,6 +143,40 @@ Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (
 | **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
 | **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
 | **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
+
+---
+
+## `Loyal-6GB` (26.9B Dense Ternary `TQ1_0` — 100% in 8 GB VRAM up to 32K!)
+
+Using [`LoyalAI/loyal-6gb`](https://huggingface.co/LoyalAI/loyal-6gb) (`loyal-6gb.gguf`, **5.74 GiB**, SHA-256 `fd6c4ab8...c079` verified — rotated ternary `TQ1_0` + explicit-post Hadamard on `Qwen3.8-27B` hybrid Gated DeltaNet + full attention) built on `llama.cpp` `1f1e6cb` + `runtime/llama-cpp-explicit-post.patch` (`-DCMAKE_CUDA_ARCHITECTURES=61-real -DGGML_OPENMP=OFF`), the **entire 26.9B dense model fits 100% inside GTX 1070 8 GB VRAM even at 32K context** (`-ngl 99 -fa on -ctk q8_0 -ctv q8_0`). Raw capture: [`results/loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json).
+
+| Context Arm | Load Time | Idle / Peak VRAM (of 8 GB) | Novel Mean (`pp` / `tg`) | Long-Ctx Needle (`pp` / `tg`) | Needle | Quality Checks |
+|---|---:|---:|---:|---:|:---:|---|
+| **8K** (`-c 8192`) | **2.87 s** | 6,163 / **6,513 MiB** | `22.16` / **`6.70 tok/s`** *(6.64–6.78)* | `6,910 tok`: **`70.55 pp` / `6.33 tg`** | **PASS** *(warm delta `4.20 s`)* | **2/2** OpenAI tool-calling PASS, **10/10** `merge_intervals` coding tests PASS |
+| **16K** (`-c 16384`) | **3.01 s** | 6,455 / **6,805 MiB** | — | `14,684 tok`: **`65.42 pp` / `6.03 tg`** | **PASS** *(warm delta `4.46 s`)* | `106.6 W` mean GPU power (`84 °C` max) |
+| **32K** (`-c 32768`) | **3.01 s** | 7,079 / **7,429 MiB** | Smoke: `19.65` / **`6.50 tok/s`** | — | — | **763 MiB free VRAM** at 32K context |
+
+*Note:* Because `Loyal-6GB` runs 100% compute-bound on the GTX 1070 (zero DDR4 offloading), GPU power rises to `105–133 W` mean (`156 W` peak) vs. `33–44 W` on CPU-offloaded MoEs — trading raw token speed for **true 26.9B dense quality, 100% 8K/16K needle retrieval, 2/2 exact tool schemas, and 10/10 coding accuracy with zero system RAM dependency**.
+
+---
+
+## M4 Mac mini (24 GB) `Splash 1.9.1 + DFlash2` vs. `MoEShift 0.1.0-alpha.12` vs. 2016 GTX 1070
+
+Re-tested on the **exact same 3 distinct never-repeated coding prompts** (`p1_intervals`, `p2_sql_dau`, `p3_asyncio_pool`, `temp=0`, `max_tokens=160`) + 4K needle-in-a-haystack check on the Apple M4 Mac mini (10c CPU / 10c GPU / 16c ANE, 24 GB Unified Memory, `17.76 GiB` recommended max working set, macOS `26.5.2`). Raw capture: [`results/m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json).
+
+| Machine & Engine | Model & Quant | Novel Mean `tg` | Novel `pp` / TTFT | 4K–5K Long-Ctx (`pp` / `tg`) | Needle | Draft Accept | Memory Footprint |
+|---|---|---:|---:|---:|:---:|---:|---|
+| **M4 · `MoEShift alpha.8`** *(prior ref)* | `Qwen4-35B-A3B` (`UD-Q4_K_M`, 33 GB) | `11.96 tok/s` | — | — | — | — | SSD streaming |
+| **M4 · `MoEShift alpha.12`** *(default `t=8`)* | `Qwen4-35B-A3B` (`UD-Q4_K_M`, 33 GB) | `10.15 tok/s` *(9.67–10.68)* | `10.74` / `10.30 s` | `160.2` / `9.11 tok/s` | PASS | — | `6.12 GB` host RSS |
+| **M4 · `MoEShift alpha.12`** *(tuned `t=10`)* | `Qwen4-35B-A3B` (`UD-Q4_K_M`, 33 GB) | `11.40 tok/s` *(11.01–11.69)* | `14.47` / `5.09 s` | `192.7` / `9.78 tok/s` | PASS | — | `6.12 GB` host RSS |
+| **GTX 1070 · `Track 3D`** *(llama.cpp)* | `Qwen4-35B-A3B` (`UD-Q4_K_M`, 33 GB) | `22.24 tok/s` *(43.2 warm)* | — | `283.2` / `18.46 tok/s` | PASS | `dflash+ngram` | 7.7 GB VRAM + 48 GB DDR4 (`44 W`) |
+| **M4 · `Splash 1.9.1 + DFlash2`** | `Qwen4-35B-A3B` (`UD-Q4_K_M`, 33 GB) | **`27.44 tok/s`** *(24.58–29.81)* | `29.52` / `2.02 s` | **`470.5` / `20.76 tok/s`** | **PASS** | **`53.1%` / `64.2%`** | `1.47 GB` RSS + `15.18 GB` Metal (`16.65 GB` total)* |
+| **M4 · `Splash 1.9.1 + DFlash2`** | `Inkling-2-Mini` (`UD-IQ3_XXS`, 11.7 GB) | **`42.88 tok/s`** *(41.20–44.24)* | **`174.1` / `0.43 s`** | **`310.3` / `45.12 tok/s`** *(5,085 tok)* | **PASS** | **`55.0%` / `60.7%`** | `0.75 GB` RSS + `14.23 GB` Metal (`14.98 GB` total)* |
+| **GTX 1070 · `Track 3D`** *(llama.cpp)* | `Inkling-2-Mini` (`UD-Q4_K_XL`, 16.4 GB) | `19.40 tok/s` | — | `21.83 tok/s` *(8K)* | PASS | `dspark` | 7.8 GB VRAM + 48 GB DDR4 (`34 W`) |
+
+*\*`Splash 1.9.1` reports Metal private buffers separately from POSIX RSS; both `Qwen4` (`4,456/10,240` experts cached in Metal + PLE SSD streaming) and `Inkling-2-Mini` (`100%` RAM-resident) triggered macOS `memory_pressure: warning` on 24 GB while staying thermally `nominal`. Note: `Inkling-2-Mini` compares `UD-IQ3_XXS` (M4, 100% RAM) vs. `UD-Q4_K_XL` (GTX 1070).*
+
+**Key Dec 2026 takeaway:** On the **exact same 33 GB `Qwen4-35B-A3B-UD-Q4_K_M`**, **`Splash 1.9.1 + DFlash2` delivers a `2.41×` speedup over tuned `MoEShift alpha.12`** (`11.40 → 27.44 tok/s` novel, `470.5 pp` / `20.76 tg` @ 4K) — **beating our Track 3D GTX 1070 by `+23.4%` on novel prompts** (`27.44` vs `22.24 tok/s`)! The 2016 GTX 1070 still wins on warm repeats (`43.2 tok/s`), `Gemma-4-26B` (`28.13 tok/s` novel, `328 pp` @ 8.7K), and **95B `NemoChonk`** (`16.40 tok/s`), and stays whisper-quiet at `34–44 W` with plenty of 48 GB RAM headroom. *(Compatibility note: Google AI Edge LiteRT's Apple Core AI NPU backend for Gemma 4 E2B strictly requires **macOS 27+** and cannot run natively on macOS `26.5.2`; `Splash 1.9.1` uses the private ANE framework on macOS `26.4+`.)*
 
 ---
 
@@ -260,7 +297,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json))
 
 ---
 

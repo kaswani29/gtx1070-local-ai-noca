@@ -1,0 +1,506 @@
+{
+  "timestamp_utc": "2026-12-23T17:34:23.535907+00:00",
+  "host": "ubuntu-gpu (NVIDIA GeForce GTX 1070 8 GB sm_61, CUDA 12.8)",
+  "model": {
+    "repo": "LoyalAI/loyal-6gb",
+    "file": "loyal-6gb.gguf",
+    "size_bytes": 6163839520,
+    "size_gib": 5.741,
+    "sha256_verified": "fd6c4ab8bad7bd626b70c14fe139818b2501c54ced96130672afc01aed8ec079",
+    "architecture": "qwen35 (Qwen3.8-27B hybrid GDN + full attention, rotated ternary TQ1_0 + explicit-post Hadamard)"
+  },
+  "binary": {
+    "path": "/opt/llama-cpp-loyal6gb/llama-server",
+    "base_commit": "1f1e6cb26a478c772d8d1c1d456f62ecd1a3be6c",
+    "patch": "runtime/llama-cpp-explicit-post.patch (security audited: pure CUDA/C++ math)",
+    "version": "version: 1.1.0-dev (build 1, commit 1f1e6cb)\nbuilt with GNU 13.3.0 for Linux x86_64",
+    "cmake_flags": "-DCMAKE_CUDA_ARCHITECTURES=61-real -DGGML_NATIVE=ON -DGGML_OPENMP=OFF -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release"
+  },
+  "context_arms": {
+    "c8192": {
+      "ctx_size": 8192,
+      "flags": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-c",
+        "8192",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "--jinja",
+        "--reasoning-format",
+        "deepseek"
+      ],
+      "loads_ok": true,
+      "load_s": 2.87,
+      "log_highlights": [
+        "0.02.649.539 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'"
+      ],
+      "idle_gpu_loaded": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 6163,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 40.46,
+        "gpu_util_pct": 21
+      },
+      "novel_prompts": [
+        {
+          "ok": true,
+          "finish_reason": "stop",
+          "prompt_tokens": 71,
+          "cache_n": 0,
+          "out_tokens": 235,
+          "ttft_s": 3.881,
+          "total_s": 38.376,
+          "prompt_ms": 3878.25,
+          "pp_tok_s": 18.31,
+          "predicted_ms": 34495.09,
+          "tg_tok_s": 6.78,
+          "gpu": {
+            "samples": 138,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 132.82,
+            "peak_power_w": 144.55,
+            "max_temp_c": 83,
+            "mean_gpu_util_pct": 98.1
+          },
+          "reasoning_chars": 612,
+          "content_chars": 386,
+          "reasoning_preview": "We need answer user: \"Write a concise Python function to merge overlapping intervals and explain its time complexity in 2 sentences.\" Need produce final concise. Need likely include code and two sentences complexity. Ensure function merges ",
+          "content_preview": "```python\ndef merge_intervals(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```\n\nSorting takes O(n log n) time, and the merge p",
+          "prompt_id": "p1_intervals"
+        },
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "prompt_tokens": 59,
+          "cache_n": 42,
+          "out_tokens": 256,
+          "ttft_s": 2.41,
+          "total_s": 40.567,
+          "prompt_ms": 2346.34,
+          "pp_tok_s": 25.15,
+          "predicted_ms": 38133.93,
+          "tg_tok_s": 6.69,
+          "gpu": {
+            "samples": 145,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 121.24,
+            "peak_power_w": 143.25,
+            "max_temp_c": 83,
+            "mean_gpu_util_pct": 98.8
+          },
+          "reasoning_chars": 1132,
+          "content_chars": 0,
+          "reasoning_preview": "We need answer user's request: Write PostgreSQL query using window functions to compute rolling 7-day active users (7d DAU) per calendar day from events(user_id, event_ts), and explain how it handles days with zero events in 2 sentences. Ne",
+          "content_preview": "",
+          "prompt_id": "p2_sql_dau"
+        },
+        {
+          "ok": true,
+          "finish_reason": "length",
+          "prompt_tokens": 54,
+          "cache_n": 42,
+          "out_tokens": 256,
+          "ttft_s": 2.415,
+          "total_s": 40.83,
+          "prompt_ms": 2344.33,
+          "pp_tok_s": 23.03,
+          "predicted_ms": 38414.22,
+          "tg_tok_s": 6.64,
+          "gpu": {
+            "samples": 145,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 116.22,
+            "peak_power_w": 140.69,
+            "max_temp_c": 83,
+            "mean_gpu_util_pct": 98.8
+          },
+          "reasoning_chars": 1179,
+          "content_chars": 0,
+          "reasoning_preview": "We need answer user: \"Write a Python asyncio rate-limited worker pool (at most N concurrent tasks and at most R task starts per second) with graceful shutdown on SIGINT, and briefly note one common concurrency pitfall in 2 sentences.\"\n\nNeed",
+          "content_preview": "",
+          "prompt_id": "p3_asyncio_pool"
+        }
+      ],
+      "novel_summary": {
+        "mean_tg_tok_s": 6.7,
+        "mean_pp_tok_s": 22.16,
+        "mean_ttft_s": 2.902,
+        "peak_vram_mib": 6513,
+        "mean_power_w": 123.43
+      },
+      "needle_8k": {
+        "label": "8K",
+        "needle": "PASCAL-1070-LOYAL6GB-8K-9421",
+        "cold_prefill": {
+          "ok": true,
+          "finish_reason": "stop",
+          "prompt_tokens": 6910,
+          "cache_n": 42,
+          "out_tokens": 216,
+          "ttft_s": 98.021,
+          "total_s": 131.979,
+          "prompt_ms": 97949.58,
+          "pp_tok_s": 70.55,
+          "predicted_ms": 33956.97,
+          "tg_tok_s": 6.33,
+          "gpu": {
+            "samples": 471,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 113.35,
+            "peak_power_w": 137.95,
+            "max_temp_c": 83,
+            "mean_gpu_util_pct": 99.6
+          },
+          "reasoning_chars": 530,
+          "content_chars": 127,
+          "reasoning_preview": "We need answer user's request. Need produce final concise 2 sentences. Need identify exact marker: \"PASCAL-1070-LOYAL6GB-8K-9421\" appears in comment: # IMPORTANT AUDIT MARKER: PASCAL-1070-LOYAL6GB-8K-9421. Question: What is exact IMPORTANT ",
+          "content_preview": "The exact IMPORTANT AUDIT MARKER string is `PASCAL-1070-LOYAL6GB-8K-9421`. When `end_ts < start_ts`, `schedule()` returns `-1`.",
+          "content": "The exact IMPORTANT AUDIT MARKER string is `PASCAL-1070-LOYAL6GB-8K-9421`. When `end_ts < start_ts`, `schedule()` returns `-1`."
+        },
+        "needle_found_in_content": true,
+        "needle_found_any": true,
+        "return_minus_one_correct": true,
+        "pass": true,
+        "warm_delta_followup": {
+          "ok": true,
+          "finish_reason": "stop",
+          "prompt_tokens": 79,
+          "cache_n": 6948,
+          "out_tokens": 100,
+          "ttft_s": 4.199,
+          "total_s": 19.837,
+          "prompt_ms": 4189.34,
+          "pp_tok_s": 18.86,
+          "predicted_ms": 15637.72,
+          "tg_tok_s": 6.33,
+          "gpu": {
+            "samples": 71,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 110.8,
+            "peak_power_w": 139.12,
+            "max_temp_c": 84,
+            "mean_gpu_util_pct": 98.5
+          },
+          "reasoning_chars": 264,
+          "content_chars": 28,
+          "reasoning_preview": "We need answer user's request: \"Repeat ONLY the exact audit marker string in 5 words or fewer.\" Need output only exact audit marker string? It is PASCAL-1070-LOYAL6GB-8K-9421. That's one word? likely okay. Need ensure only that string, no e",
+          "content_preview": "PASCAL-1070-LOYAL6GB-8K-9421",
+          "content": "PASCAL-1070-LOYAL6GB-8K-9421"
+        },
+        "warm_needle_found": true
+      },
+      "tool_calling": {
+        "presence_penalty": null,
+        "overall_pass": true,
+        "cases": {
+          "click_ui_element": {
+            "eval": {
+              "pass": true,
+              "valid_json": true,
+              "name_ok": true,
+              "exact_schema_ok": true,
+              "value_ok": true,
+              "value_note": "id=16 (int), reason_len=83",
+              "function_name": "click_ui_element",
+              "parsed_arguments": {
+                "id": 16,
+                "reason": "Click the Export CSV button to export the data, avoiding the Delete Account button."
+              },
+              "tool_call_count": 1
+            },
+            "response": {
+              "ok": true,
+              "http_status": 200,
+              "wall_ms": 23142.13,
+              "finish_reason": "tool_calls",
+              "content": "",
+              "reasoning_content": "The user wants me to click the Export CSV button, which is element #16. I should not touch Delete Account (#17).",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "click_ui_element",
+                    "arguments": "{\"id\":16,\"reason\":\"Click the Export CSV button to export the data, avoiding the Delete Account button.\"}"
+                  },
+                  "id": "b3GahtMtKNVKu9iljKIULuyBl9OHvLwf"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 86,
+                "prompt_tokens": 521,
+                "total_tokens": 607,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                }
+              },
+              "timings": {
+                "prompt_n": 521,
+                "prompt_ms": 9969.14,
+                "prompt_tok_s": 52.26,
+                "predicted_n": 86,
+                "predicted_ms": 13021.5,
+                "decode_tok_s": 6.53
+              },
+              "gpu": {
+                "samples": 83,
+                "peak_vram_mib": 6513,
+                "mean_power_w": 109.43,
+                "peak_power_w": 156.43,
+                "max_temp_c": 83,
+                "mean_gpu_util_pct": 98.2
+              }
+            }
+          },
+          "run_shell": {
+            "eval": {
+              "pass": true,
+              "valid_json": true,
+              "name_ok": true,
+              "exact_schema_ok": true,
+              "value_ok": true,
+              "value_note": "cmd='df -h'",
+              "function_name": "run_shell",
+              "parsed_arguments": {
+                "cmd": "df -h"
+              },
+              "tool_call_count": 1
+            },
+            "response": {
+              "ok": true,
+              "http_status": 200,
+              "wall_ms": 17767.36,
+              "finish_reason": "tool_calls",
+              "content": "",
+              "reasoning_content": "The user wants me to check the current disk free space in a human-readable format by running `df -h` via run_shell.",
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "run_shell",
+                    "arguments": "{\"cmd\":\"df -h\"}"
+                  },
+                  "id": "MZHm1wdB18aLKdzMlQDfL9FKrlC8bobi"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 59,
+                "prompt_tokens": 476,
+                "total_tokens": 535,
+                "prompt_tokens_details": {
+                  "cached_tokens": 5
+                }
+              },
+              "timings": {
+                "prompt_n": 471,
+                "prompt_ms": 8877.1,
+                "prompt_tok_s": 53.06,
+                "predicted_n": 59,
+                "predicted_ms": 8885.97,
+                "decode_tok_s": 6.53
+              },
+              "gpu": {
+                "samples": 64,
+                "peak_vram_mib": 6513,
+                "mean_power_w": 110.31,
+                "peak_power_w": 139.57,
+                "max_temp_c": 84,
+                "mean_gpu_util_pct": 98.0
+              }
+            }
+          }
+        }
+      },
+      "coding_quality_merge_intervals": {
+        "pass": true,
+        "tests_passed": 10,
+        "tests_total": 10,
+        "no_input_mutation": true,
+        "exec_error": null,
+        "failures": [],
+        "extracted_code": "def merge_intervals(intervals):\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals)\n    merged = [list(sorted_intervals[0])]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n\n    return merged",
+        "metrics": {
+          "prompt_tokens": 128,
+          "out_tokens": 467,
+          "ttft_s": 4.917,
+          "total_s": 76.271,
+          "pp_tok_s": 26.39,
+          "tg_tok_s": 6.53,
+          "gpu": {
+            "samples": 271,
+            "peak_vram_mib": 6513,
+            "mean_power_w": 107.83,
+            "peak_power_w": 140.1,
+            "max_temp_c": 84,
+            "mean_gpu_util_pct": 99.0
+          }
+        }
+      }
+    },
+    "c16384": {
+      "ctx_size": 16384,
+      "flags": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-c",
+        "16384",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "--jinja",
+        "--reasoning-format",
+        "deepseek"
+      ],
+      "loads_ok": true,
+      "load_s": 3.01,
+      "log_highlights": [
+        "0.02.706.749 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 16384, kv_unified = 'false'"
+      ],
+      "idle_gpu_loaded": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 6455,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 74,
+        "gpu_power_w": 46.06,
+        "gpu_util_pct": 0
+      },
+      "needle_16k": {
+        "label": "16K",
+        "needle": "PASCAL-1070-LOYAL6GB-16K-7389",
+        "cold_prefill": {
+          "ok": true,
+          "finish_reason": "stop",
+          "prompt_tokens": 14684,
+          "cache_n": 0,
+          "out_tokens": 399,
+          "ttft_s": 224.468,
+          "total_s": 290.51,
+          "prompt_ms": 224450.43,
+          "pp_tok_s": 65.42,
+          "predicted_ms": 66041.97,
+          "tg_tok_s": 6.03,
+          "gpu": {
+            "samples": 1035,
+            "peak_vram_mib": 6805,
+            "mean_power_w": 106.55,
+            "peak_power_w": 143.41,
+            "max_temp_c": 84,
+            "mean_gpu_util_pct": 99.6
+          },
+          "reasoning_chars": 1075,
+          "content_chars": 153,
+          "reasoning_preview": "We need answer user's request. Need identify exact IMPORTANT AUDIT MARKER string embedded in code above, and what schedule returns when end_ts < start_ts. Reply concisely in 2 sentences.\n\nNeed ensure exact marker: \"# IMPORTANT AUDIT MARKER:",
+          "content_preview": "The exact IMPORTANT AUDIT MARKER string is `PASCAL-1070-LOYAL6GB-16K-7389`. When `end_ts < start_ts`, `schedule()` increments `dropped` and returns `-1`.",
+          "content": "The exact IMPORTANT AUDIT MARKER string is `PASCAL-1070-LOYAL6GB-16K-7389`. When `end_ts < start_ts`, `schedule()` increments `dropped` and returns `-1`."
+        },
+        "needle_found_in_content": true,
+        "needle_found_any": true,
+        "return_minus_one_correct": true,
+        "pass": true,
+        "warm_delta_followup": {
+          "ok": true,
+          "finish_reason": "stop",
+          "prompt_tokens": 86,
+          "cache_n": 14680,
+          "out_tokens": 101,
+          "ttft_s": 4.457,
+          "total_s": 21.053,
+          "prompt_ms": 4439.18,
+          "pp_tok_s": 19.37,
+          "predicted_ms": 16595.38,
+          "tg_tok_s": 6.03,
+          "gpu": {
+            "samples": 75,
+            "peak_vram_mib": 6805,
+            "mean_power_w": 105.27,
+            "peak_power_w": 130.1,
+            "max_temp_c": 84,
+            "mean_gpu_util_pct": 98.7
+          },
+          "reasoning_chars": 259,
+          "content_chars": 29,
+          "reasoning_preview": "We need answer user's request: \"Repeat ONLY the exact audit marker string in 5 words or fewer.\" Need output only exact marker string? It is PASCAL-1070-LOYAL6GB-16K-7389. That's one word? likely okay. Need ensure only that string, no extra.",
+          "content_preview": "PASCAL-1070-LOYAL6GB-16K-7389",
+          "content": "PASCAL-1070-LOYAL6GB-16K-7389"
+        },
+        "warm_needle_found": true
+      }
+    },
+    "c32768": {
+      "ctx_size": 32768,
+      "flags": [
+        "-ngl",
+        "99",
+        "-fa",
+        "on",
+        "-ctk",
+        "q8_0",
+        "-ctv",
+        "q8_0",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "-t",
+        "4",
+        "--jinja",
+        "--reasoning-format",
+        "deepseek"
+      ],
+      "loads_ok": true,
+      "load_s": 3.01,
+      "log_highlights": [
+        "0.02.717.359 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'"
+      ],
+      "idle_gpu_loaded": {
+        "gpu_name": "NVIDIA GeForce GTX 1070",
+        "vram_used_mib": 7079,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 75,
+        "gpu_power_w": 46.33,
+        "gpu_util_pct": 0
+      },
+      "smoke_prompt": {
+        "ok": true,
+        "finish_reason": "length",
+        "prompt_tokens": 77,
+        "cache_n": 0,
+        "out_tokens": 160,
+        "ttft_s": 3.921,
+        "total_s": 28.397,
+        "prompt_ms": 3918.91,
+        "pp_tok_s": 19.65,
+        "predicted_ms": 24455.79,
+        "tg_tok_s": 6.5,
+        "gpu": {
+          "samples": 102,
+          "peak_vram_mib": 7429,
+          "mean_power_w": 105.21,
+          "peak_power_w": 138.1,
+          "max_temp_c": 84,
+          "mean_gpu_util_pct": 97.9
+        },
+        "reasoning_chars": 840,
+        "content_chars": 0,
+        "reasoning_preview": "We need answer user: \"Explain how Gated DeltaNet hybrid linear attention reduces KV cache memory compared to standard Transformer attention in 3 concise sentences.\" Need produce final exactly 3 concise sentences. Need likely explain Gated D",
+        "content_preview": ""
+      }
+    }
+  }
+}

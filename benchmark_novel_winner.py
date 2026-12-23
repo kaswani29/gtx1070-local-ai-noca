@@ -21,7 +21,7 @@ PORT = 5999
 BASE_URL = f"http://ubuntu-gpu.local:{PORT}/v1"
 HEALTH_URL = f"http://ubuntu-gpu.local:{PORT}/health"
 BINARY = "/opt/llama-cpp/llama-server"
-OUT_PATH = Path("/Users/macmini/local_model/results/novel_prompt_winner.json")
+OUT_PATH = Path(__file__).resolve().parent / "results/novel_prompt_winner.json"
 
 # 3 genuinely distinct coding/reasoning prompts — NEVER repeated within an arm!
 NOVEL_PROMPTS = [

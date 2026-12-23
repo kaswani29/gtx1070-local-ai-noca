@@ -16,7 +16,7 @@ SSH_HOST = "ubuntu-gpu"
 PORT = 5999
 BASE_URL = f"http://ubuntu-gpu.local:{PORT}/v1"
 HEALTH_URL = f"http://ubuntu-gpu.local:{PORT}/health"
-OUT_PATH = Path("/Users/macmini/local_model/results/bonus_tuning.json")
+OUT_PATH = Path(__file__).resolve().parent / "results/bonus_tuning.json"
 
 SHORT_PROMPT = [
     {

@@ -202,7 +202,7 @@ def build_chart4_novel_honest(novel_data: dict, theme: dict[str, str]) -> tuple[
 
 
 def main() -> int:
-    root = Path("/Users/macmini/local_model")
+    root = Path(__file__).resolve().parent.parent
     novel_data = json.loads((root / "results/novel_prompt_winner.json").read_text())
     svg_str, w, h = build_chart4_novel_honest(novel_data, THEMES["dark"])
     out_dir = root / "assets"

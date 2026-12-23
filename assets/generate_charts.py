@@ -2,7 +2,7 @@
 """
 Benchmark Progression Tracker & Publication-Grade Chart Generator.
 
-Reads raw benchmark JSON files from `/Users/macmini/local_model/results/`
+Reads raw benchmark JSON files from `results/`
 (baseline_*.json, optimized_all5.json, plus any --extra-results JSON files)
 together with the editable `optimization_history.json` ledger, and generates
 crisp SVG + 2x Retina PNG charts suitable for GitHub READMEs and r/LocalLLaMA:
@@ -1456,7 +1456,7 @@ def main() -> int:
     parser.add_argument(
         "--results-dir",
         type=Path,
-        default=Path("/Users/macmini/local_model/results"),
+        default=script_dir.parent / "results",
         help="Directory containing baseline_*.json and optimized_all5.json.",
     )
     parser.add_argument(

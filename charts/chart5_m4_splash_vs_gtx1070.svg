@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="810" viewBox="0 0 1280 810">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">    <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#111827"/>  </linearGradient>
+</defs>
+<rect width="1280" height="810" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+<text x="36" y="46" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="23.5" font-weight="700">Dec 2026 Showdown: M4 Splash 1.9.1 vs. MoEShift vs. 2016 GTX 1070 (8 GB)</text>
+<text x="36" y="72" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.2">100% honest never-repeated novel prompts (intervals, SQL 7d DAU, asyncio pool) — same 33 GB Qwen4-35B-A3B + dense 8 GB VRAM winners</text>
+<rect x="964" y="24" width="284" height="36" rx="18" fill="#0F2E24" stroke="#10B981" stroke-width="1.2"/>
+<text x="1106" y="47" text-anchor="middle" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">M4 24GB · GTX 1070 · 100% Needle</text>
+<rect x="32" y="96" width="590" height="628" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="52" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">A. Same 33 GB Qwen4-35B-A3B (UD-Q4_K_M)</text>
+<text x="52" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12">Splash 1.9.1 + DFlash2 jumps 2.41× over tuned MoEShift alpha.12</text>
+<rect x="52" y="162" width="12" height="12" rx="3" fill="#34D399"/><text x="70" y="172" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Novel 3-Prompt Mean (tok/s)</text><rect x="267" y="162" width="12" height="12" rx="3" fill="#22D3EE"/><text x="285" y="172" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">4K Long-Context Decode (tok/s)</text>
+<line x1="54.0" y1="190" x2="54.0" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="54.0" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">0</text>
+<line x1="185.2" y1="190" x2="185.2" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="185.2" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">10</text>
+<line x1="316.5" y1="190" x2="316.5" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="316.5" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">20</text>
+<line x1="447.8" y1="190" x2="447.8" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="447.8" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">30</text>
+<text x="264.0" y="711" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Decode Throughput (tok/s, higher is better)</text>
+<text x="54" y="210" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">M4 MoEShift alpha.12 (default)</text>
+<text x="602" y="210" text-anchor="end" fill="#94A3B8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">default config</text>
+<text x="54" y="226" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11">t=8, SSD streaming, 6.1 GB RSS</text>
+<text x="602" y="226" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4K pp: 160 tok/s</text>
+<rect x="54" y="236" width="133.2" height="21" rx="4" fill="#64748B"/>
+<text x="195.2" y="251" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">10.15 tok/s novel</text>
+<rect x="54" y="262" width="119.6" height="19" rx="4" fill="#475569" fill-opacity="0.9"/>
+<text x="181.6" y="276" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">9.11 tok/s @ 4K</text>
+<text x="54" y="326" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">M4 MoEShift alpha.12 (tuned)</text>
+<text x="602" y="326" text-anchor="end" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">old alpha.8: 11.96</text>
+<text x="54" y="342" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11">t=10, PREFETCH_READ=0, 6.1 GB RSS</text>
+<text x="602" y="342" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4K pp: 193 tok/s</text>
+<rect x="54" y="352" width="149.6" height="21" rx="4" fill="#64748B"/>
+<text x="211.6" y="367" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">11.40 tok/s novel</text>
+<rect x="54" y="378" width="128.4" height="19" rx="4" fill="#475569" fill-opacity="0.9"/>
+<text x="190.4" y="392" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">9.78 tok/s @ 4K</text>
+<text x="54" y="442" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">GTX 1070 Track 3D (llama.cpp)</text>
+<text x="602" y="442" text-anchor="end" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">43.2 warm repeat</text>
+<text x="54" y="458" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11">cache 4G, -lm none, dflash+ng, 44 W</text>
+<text x="602" y="458" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4K pp: 283 tok/s</text>
+<rect x="54" y="468" width="291.9" height="21" rx="4" fill="#38BDF8"/>
+<text x="353.9" y="483" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">22.24 tok/s novel</text>
+<rect x="54" y="494" width="242.3" height="19" rx="4" fill="#0284C7" fill-opacity="0.9"/>
+<text x="304.3" y="508" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">18.46 tok/s @ 4K</text>
+<rect x="44" y="538" width="566" height="106" rx="9" fill="#0F2E24" fill-opacity="0.48" stroke="#10B981" stroke-width="1.2"/>
+<text x="54" y="558" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">M4 Splash 1.9.1 + DFlash2</text>
+<text x="602" y="558" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700">2.41× vs MoEShift</text>
+<text x="54" y="574" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11">43% Metal cache + PLE SSD, 16.7 GB</text>
+<text x="602" y="574" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8">4K pp: 471 tok/s</text>
+<rect x="54" y="584" width="360.2" height="21" rx="4" fill="#34D399"/>
+<text x="422.2" y="599" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">27.44 tok/s novel</text>
+<rect x="54" y="610" width="272.5" height="19" rx="4" fill="#22D3EE" fill-opacity="0.9"/>
+<text x="334.5" y="624" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">20.76 tok/s @ 4K</text>
+<rect x="640" y="96" width="608" height="628" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="660" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">B. Full Lineup: M4 Splash vs. GTX 1070 (Novel Mean)</text>
+<text x="660" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.8">Includes 100%-RAM Inkling-2-Mini (M4) &amp; 100%-8GB-VRAM 27B–30B dense models</text>
+<line x1="662.0" y1="164" x2="662.0" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="662.0" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">0</text>
+<line x1="752.6" y1="164" x2="752.6" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="752.6" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">10</text>
+<line x1="843.2" y1="164" x2="843.2" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="843.2" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">20</text>
+<line x1="933.9" y1="164" x2="933.9" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="933.9" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">30</text>
+<line x1="1024.5" y1="164" x2="1024.5" y2="674" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1024.5" y="692" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">40</text>
+<text x="879.5" y="711" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Honest 3-Prompt Novel Mean Decode (tok/s)</text>
+<text x="662" y="184" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">M4 Splash 1.9.1 · Inkling-2-Mini</text>
+<text x="1228" y="184" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">14.98 GB unified</text>
+<rect x="662" y="193" width="388.6" height="21" rx="4" fill="#34D399"/>
+<text x="1058.6" y="208" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">42.88 tok/s</text>
+<text x="662" y="228" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">UD-IQ3_XXS · 100% RAM · 45.1 @ 5K · 0.43s TTFT</text>
+<text x="662" y="254" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">GTX 1070 · Gemma-4-26B-A4B</text>
+<text x="1228" y="254" text-anchor="end" fill="#22D3EE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">15.6 GB · 36.8 W</text>
+<rect x="662" y="263" width="254.9" height="21" rx="4" fill="#22D3EE"/>
+<text x="924.9" y="278" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">28.13 tok/s</text>
+<text x="662" y="298" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">-ncmoe 20 + mtp · 328 pp / 23.9 @ 8.7K</text>
+<text x="662" y="324" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">M4 Splash 1.9.1 · Qwen4-35B-A3B</text>
+<text x="1228" y="324" text-anchor="end" fill="#10B981" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">+23.4% vs 1070</text>
+<rect x="662" y="333" width="248.7" height="21" rx="4" fill="#10B981"/>
+<text x="918.7" y="348" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">27.44 tok/s</text>
+<text x="662" y="368" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">UD-Q4_K_M · DFlash2 53–64% acc · 471 pp</text>
+<text x="662" y="394" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">GTX 1070 · Qwen4-35B-A3B (3D)</text>
+<text x="1228" y="394" text-anchor="end" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">48 GB DDR4 · 44 W</text>
+<rect x="662" y="403" width="201.5" height="21" rx="4" fill="#38BDF8"/>
+<text x="871.5" y="418" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">22.24 tok/s</text>
+<text x="662" y="438" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">UD-Q4_K_M · dflash+ng · 283 pp @ 4K</text>
+<text x="662" y="464" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">GTX 1070 · Inkling-2-Mini (3D)</text>
+<text x="1228" y="464" text-anchor="end" fill="#818CF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">16.4 GB · 34.1 W</text>
+<rect x="662" y="473" width="175.8" height="21" rx="4" fill="#818CF8"/>
+<text x="845.8" y="488" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">19.40 tok/s</text>
+<text x="662" y="508" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">UD-Q4_K_XL · dspark · 21.8 @ 8K</text>
+<text x="662" y="534" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">GTX 1070 · Muse-Glimmer-1.5 8GB</text>
+<text x="1228" y="534" text-anchor="end" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">3.2× vs Q4 (3.17)</text>
+<rect x="662" y="543" width="92.1" height="21" rx="4" fill="#F59E0B"/>
+<text x="762.1" y="558" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">10.16 tok/s</text>
+<text x="662" y="578" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">IQ2_XXS_RXS · 32K VRAM · 9.6 @ 32K</text>
+<text x="662" y="604" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">GTX 1070 · Loyal-6GB (26.9B Dense)</text>
+<text x="1228" y="604" text-anchor="end" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">100% 8 GB VRAM</text>
+<rect x="662" y="613" width="60.7" height="21" rx="4" fill="#A78BFA"/>
+<text x="730.7" y="628" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">6.70 tok/s</text>
+<text x="662" y="648" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8">TQ1_0 · 7429 MiB @ 32K · 10/10 code</text>
+<rect x="32" y="738" width="1216" height="52" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+<text x="50" y="760" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.3" font-weight="700">Key Takeaway:</text>
+<text x="148" y="760" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.2">Splash 1.9.1 + DFlash2 puts a 24 GB M4 Mac mini ahead of a 2016 GTX 1070 on novel Qwen4-35B (27.4 vs 22.2 tok/s, +23.4%) and hits 42.9 tok/s on RAM-resident Inkling.</text>
+<text x="50" y="778" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">On the 8 GB GTX 1070 (+48 GB DDR4), MoEs hit 16.4 tok/s (95B) &amp; 28.1 tok/s (Gemma-4 @ 37W); dense 30B Muse-Glimmer (10.2) &amp; 26.9B Loyal-6GB (6.7) fit 100% in VRAM at 32K ctx.</text>
+</svg>

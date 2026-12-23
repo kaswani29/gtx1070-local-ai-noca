@@ -161,7 +161,7 @@ def strip_internal(res: dict) -> dict:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default=DEFAULT_BASE_URL)
-    ap.add_argument("--out", default="/Users/macmini/local_model/results/long_context.json")
+    ap.add_argument("--out", default=str(Path(__file__).resolve().parent / "results/long_context.json"))
     args = ap.parse_args()
 
     out_path = Path(args.out)

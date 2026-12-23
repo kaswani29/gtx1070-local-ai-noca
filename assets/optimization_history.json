@@ -10,7 +10,7 @@
     "stack": "Native llama.cpp build-winner (5c9cd37 + native sm_61 + Skylake AVX2 + Track 1 Loop MoE Cache + Track 2 fattn-tile DP4A) + llama-swap v285",
     "reference_client": "Apple M4 Mac mini (24 GB Unified Memory)"
   },
-  "results_dir_default": "/Users/macmini/local_model/results",
+  "results_dir_default": "results",
   "models": [
     {
       "id": "qwen4-35b-a3b",
