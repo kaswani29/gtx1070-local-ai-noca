@@ -30,6 +30,9 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 ### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
 ![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
+### Wave 3: 3-Engine Pascal Showdown (`PolyStrata` `strata-poly` v0.1.66 `sm_61` — **`46.03 tok/s` on 35B Qwen4!**)
+![3 Engines Head-to-Head on a 2016 GTX 1070](charts/chart8_four_engine_showdown.png)
+
 ### Wave 2 Records: `ewhacc/tandem.cpp` v0.7.3 on GTX 1070 (Day 1 → **60 tok/s 26B** & **568 pp / 39.6 tg @ 8K 35B**!)
 ![GTX 1070 Full Progression through Wave 2 tandem.cpp v0.7.3](charts/chart7_tandem_v073_records.png)
 
@@ -149,6 +152,33 @@ Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (
 | **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
 | **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
 | **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
+
+---
+
+## Wave 3: `PolyStrata` (`strata-poly` `sm_61`) — `46.03 tok/s` on 35B Qwen4 & The 4-Engine Pascal Showdown
+
+Building [`simplexai-labs/PolyStrata`](https://github.com/simplexai-labs/PolyStrata) `v0.1.66` (`a6dad14`, `-DSTRATA_EXPERIMENTAL_SM60=ON`, CUDA 12.8 `sm_61`) into `/opt/polystrata` shattered our 35B novel-decode ceiling on a 2016 GTX 1070 8 GB — **reaching `46.03 tok/s` novel mean (`40.9–52.0 tok/s`!) on `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`**, while proving **no single engine wins every model on Pascal**. Raw capture: [`results/polystrata_wave3_gtx1070.json`](results/polystrata_wave3_gtx1070.json) · chart: [`charts/chart8_four_engine_showdown.png`](charts/chart8_four_engine_showdown.png).
+
+| Model & Quant (`PolyStrata` `strata-poly` v0.1.66) | Novel Mean `tg` (vs. Best Prior) | 8K Needle (`pp` / `tg` · Warm Δ) | Coding (10/10) | VRAM (decode / peak) | Verdict |
+|---|---:|---:|---:|---:|---|
+| **`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`** *(PLE 100% RAM)* | **`46.03 tok/s`** *(`40.9–52.0`; **+50.3%** vs `tandem.cpp` MTP `30.62`, **+42.6%** vs DFlash `32.29`, **+107%** vs T3D `22.24`!)* | `257.9 pp` / `30.5 tg` *(`f32=1`: `32.6 tg`)* · `22.4` warm Δ | **PASS (`39.0 tg`)** | `7,916` / `7,950 MiB` | **NEW 35B DECODE CROWN** (`qwen4-fast` @ 16K: `35.4 tg`) |
+| **`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`** *(cold HDD PLE)* | `11.77 tok/s` *(`8.5–16.5`, **-74%**)* | `245.6 pp` / `10.3 tg` · `8.3` warm Δ | PASS (`13.1 tg`) | `7,916` / `7,940 MiB` | **HDD footgun:** prewarm shard 2 into RAM! |
+| **`Qwen4-35B-A3B-UD-Q4_K_M`** | `6.50 tok/s` *(`6.0–7.3`)* | `136.8 pp` / `8.7 tg` · `11.4` warm Δ | PASS (`14.1 tg`) | `7,932` / `7,968 MiB` | **Negative:** only `23.8%` experts (`2,496/10,496`) fit in 8 GB |
+| **`Gemma-4-26B-A4B-Heretic-IQ2_S`** *(FP16 KV only)* | `21.97 tok/s` *(`20.5–23.8`, **-63.3%** / `2.7×` slower vs `tandem.cpp` `59.82`)* | `311.7 pp` / `19.0 tg` · `17.1` warm Δ | PASS (`19.8 tg`) | `7,922 MiB` | **Negative:** `--kv q8_0` unsupported on `gemma4` |
+| **`Inkling-2-Mini-IQ2_S`** *(DSpark / solo)* | `7.63 tok/s` DSpark / `10.13 tok/s` solo *(**3.9×` slower** vs Track 3D `29.83`)* | `155.2 pp` / `7.8 tg` *(solo: `9.8 tg`)* | PASS (`7.7` / `10.0`) | `8,008` / `7,908 MiB` | **Negative:** `98.6%` cache hit, but `WIDE_MMA` needs `sm_80+` |
+
+**Key Engineering Findings from Wave 3:**
+- **Spinning-HDD PLE Footgun (`46.03 → 11.77 tok/s`):** Without prewarming `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`'s 10.73 GiB PLE shard into RAM page cache (`MADV_RANDOM` mmap), decode collapses **-74%** on a 2 TB HDD. Running `cat shard2 > /dev/null` restores 100% RAM residency and full **`46.03 tok/s`** — wired directly into `/opt/polystrata/run-qwen4-iq3xxs.sh` (live 16K `llama-swap` smoke-verified at `7,829 MiB` VRAM, `0 MiB` idle).
+- **Forensic `gemm_f32_parity` + `STRATA_DENSE_F32=1` Finding:** `gemm_f32_parity` passed **5,201 / 5,201 bitwise equal** on CUDA 12.8 `sm_61` at up to **1.59× faster** than FP16 cuBLAS (`gdn_qkv T=2048`: `35.02 → 21.98 ms`). However, symbol inspection + controlled A/B runs (`46.03` vs `43.90` on Qwen4, `21.97` vs `21.97` on Gemma-4) prove `STRATA_DENSE_F32=1` is currently wired **only in `strata` (Flash-Next)**, not `strata-poly`.
+
+### 4-Engine Production `llama-swap.yaml` Routing Summary
+
+| Production Engine | Routed Model(s) / Alias | Headline Verified GTX 1070 Performance | Why This Engine Wins |
+|---|---|---|---|
+| **`PolyStrata` `strata-poly` v0.1.66** | `qwen4-35b-a3b-polystrata` (`qwen4-fast`) | **`46.03 tok/s`** novel (`40.9–52.0`), `39.0` coding, `10/10` | Fastest 35B decode on Pascal once 10.73 GiB PLE shard is RAM-prewarmed |
+| **`tandem.cpp` v0.7.3** | `gemma-4-26b-a4b-tandem` (`gemma4-tandem`), `qwen4-35b-a3b-gsq-rco`, `qwen4-35b-a3b` | **`59.82 tok/s`** 26B (`60.61` live) · **`500.7 pp / 39.6 tg`** @ 8K 35B *(DF: `568.5 pp`)* | VMM slot lending, `q8_0` KV on Gemma-4, ~2× faster 8K prefill + `mmproj` vision |
+| **Track 3D `/opt/llama-cpp`** | `inkling-2-mini`, `nemochonk-nano-95b-a7b`, `muse-glimmer-1.5-uncensored` | **`29.83 / 32.38 tok/s`** Inkling · **`16.40 tok/s`** 95B · **`10.16 tok/s`** Muse | Best looped-MoE (`DSpark` + Track 1), 95B (`GGML_OPENMP=OFF`), & 8 GB dense |
+| **`/opt/llama-cpp-loyal6gb`** | `loyal-6gb` (26.9B dense `TQ1_0`) | **`6.70 tok/s`** novel, `6.5–7.4 GiB` VRAM up to 32K, `10/10` code | Explicit-post Hadamard patch keeps 26.9B dense 100% in 8 GB VRAM |
 
 ---
 
@@ -338,7 +368,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json), [`tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json), [`tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json), [`polystrata_wave3_gtx1070.json`](results/polystrata_wave3_gtx1070.json))
 
 ---
 

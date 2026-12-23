@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="896" viewBox="0 0 1300 896">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">    <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#111827"/>  </linearGradient>
+  <pattern id="hatchWarn" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">    <rect width="8" height="8" fill="#78350F" fill-opacity="0.55"/>    <line x1="0" y1="0" x2="0" y2="8" stroke="#F59E0B" stroke-width="2.2" stroke-opacity="0.65"/>  </pattern>
+</defs>
+<rect width="1300" height="896" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+<text x="34" y="44" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="22.5" font-weight="700">3 Engines Head-to-Head on a 2016 GTX 1070 (8 GB)</text>
+<text x="34" y="69" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.6">Pascal sm_61 (0 Tensor Cores) + 48 GB DDR4 · Never-repeated novel prompts (temp=0) · No single engine wins everything</text>
+<rect x="916" y="23" width="350" height="36" rx="18" fill="#1E1B4B" stroke="#7C3AED" stroke-width="1.3"/>
+<text x="1091" y="46" text-anchor="middle" fill="#DDD6FE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.8" font-weight="700">46.0 tok/s 35B · 59.8 tok/s 26B</text>
+<rect x="34" y="86" width="12" height="12" rx="3" fill="#38BDF8"/><text x="52" y="96" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="500">Custom Track 3D llama.cpp (/opt/llama-cpp)</text>
+<rect x="358" y="86" width="12" height="12" rx="3" fill="#34D399"/><text x="376" y="96" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="500">tandem.cpp v0.7.3 (/opt/tandem-cpp)</text>
+<rect x="652" y="86" width="12" height="12" rx="3" fill="#A78BFA"/><text x="670" y="96" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="500">PolyStrata strata-poly v0.1.66 (/opt/polystrata)</text>
+<rect x="1002" y="86" width="12" height="12" rx="3" fill="#F59E0B"/><text x="1020" y="96" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="500">Cold-HDD PLE footgun / M4 ref</text>
+<rect x="34" y="116" width="608" height="304" rx="12" fill="#161B22" stroke="#059669" stroke-width="1.2"/>
+<text x="54" y="146" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.4" font-weight="700">A. Gemma-4-26B-A4B (IQ2_S + MTP)</text>
+<text x="54" y="165" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.1">Novel mean decode (tok/s) · 3 distinct prompts, temp=0, max 256</text>
+<rect x="472.8" y="131" width="151.2" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+<text x="548.4" y="147" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">CROWN: tandem.cpp</text>
+<line x1="222.0" y1="182" x2="222.0" y2="342" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="222.0" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">0</text>
+<line x1="288.2" y1="182" x2="288.2" y2="342" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="288.2" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">15</text>
+<line x1="354.4" y1="182" x2="354.4" y2="342" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="354.4" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">30</text>
+<line x1="420.5" y1="182" x2="420.5" y2="342" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="420.5" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">45</text>
+<line x1="486.7" y1="182" x2="486.7" y2="342" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="486.7" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">60</text>
+<text x="212" y="218.2" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700">tandem v0.7.3 + MTP</text>
+<rect x="222" y="198.0" width="263.9" height="28.0" rx="4" fill="#34D399" fill-opacity="0.98" />
+<rect x="490.9" y="200.0" width="96.4" height="24.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="493.9" y="218.2" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">59.82 tok/s ★</text>
+<text x="212" y="262.7" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">Track 3D W1 + MTP</text>
+<rect x="222" y="244.0" width="242.0" height="26.0" rx="4" fill="#38BDF8" fill-opacity="0.86" />
+<rect x="469.0" y="246.0" width="82.8" height="22.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="472.0" y="262.7" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">54.86 tok/s</text>
+<text x="212" y="308.7" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata (FP16 KV*)</text>
+<rect x="222" y="290.0" width="96.9" height="26.0" rx="4" fill="#A78BFA" fill-opacity="0.86" />
+<rect x="323.9" y="292.0" width="103.2" height="22.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="326.9" y="308.7" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">21.97 (-63.3%)</text>
+<rect x="52" y="370" width="572" height="34" rx="7" fill="#1C2128" stroke="#30363D" stroke-width="0.9"/>
+<text x="64" y="391" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.6"><tspan fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="700">tandem live: 60.61</tspan> · 8K: 477.6 pp / 52.1 tg · *PolyStrata lacks q8_0 KV on gemma4 (311.7 pp / 19.0 tg)</text>
+<rect x="658" y="116" width="608" height="304" rx="12" fill="#161B22" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="678" y="146" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.4" font-weight="700">B. Qwen4-35B-A3B Novel Decode (IQ3_XXS)</text>
+<text x="678" y="165" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.1">Same GSQ-RCO weights · RAM-prewarmed PLE vs cold spinning HDD</text>
+<rect x="1096.8" y="131" width="151.2" height="24" rx="12" fill="#2E1065" stroke="#8B5CF6" stroke-width="1"/>
+<text x="1172.4" y="147" text-anchor="middle" fill="#DDD6FE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">CROWN: PolyStrata</text>
+<line x1="846.0" y1="182" x2="846.0" y2="344" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="846.0" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">0</text>
+<line x1="922.6" y1="182" x2="922.6" y2="344" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="922.6" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">15</text>
+<line x1="999.2" y1="182" x2="999.2" y2="344" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="999.2" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">30</text>
+<line x1="1075.8" y1="182" x2="1075.8" y2="344" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1075.8" y="358" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">45</text>
+<text x="836" y="209.3" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700">PolyStrata (PLE RAM)</text>
+<rect x="846" y="192.0" width="235.1" height="24.0" rx="4" fill="#A78BFA" fill-opacity="0.98" />
+<rect x="1086.1" y="194.0" width="110.0" height="20.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="1089.1" y="209.3" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">46.03 ★ (pk 52)</text>
+<text x="836" y="240.8" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">tandem v0.7.3 + DF</text>
+<rect x="846" y="225.0" width="164.9" height="22.0" rx="4" fill="#34D399" fill-opacity="0.86" />
+<rect x="1015.9" y="227.0" width="82.8" height="18.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="1018.9" y="240.8" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">32.29 tok/s</text>
+<text x="836" y="271.8" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">tandem v0.7.3 + MTP</text>
+<rect x="846" y="256.0" width="156.4" height="22.0" rx="4" fill="#34D399" fill-opacity="0.86" />
+<rect x="1007.4" y="258.0" width="82.8" height="18.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="1010.4" y="271.8" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">30.62 tok/s</text>
+<text x="836" y="302.8" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">Track 3D W1 + MTP</text>
+<rect x="846" y="287.0" width="79.3" height="22.0" rx="4" fill="#38BDF8" fill-opacity="0.86" />
+<rect x="930.3" y="289.0" width="82.8" height="18.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="933.3" y="302.8" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">15.53 tok/s</text>
+<text x="836" y="332.4" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata (cold HDD!)</text>
+<rect x="846" y="318.0" width="60.1" height="20.0" rx="4" fill="url(#hatchWarn)" fill-opacity="0.86" stroke="#F59E0B" stroke-width="1.2"/>
+<rect x="911.1" y="320.0" width="130.4" height="16.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="914.1" y="332.4" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">11.77 (-74% trap!)</text>
+<rect x="676" y="370" width="572" height="34" rx="7" fill="#1C2128" stroke="#30363D" stroke-width="0.9"/>
+<text x="688" y="391" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5"><tspan fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="700">+50.3% vs MTP</tspan> · 10/10 code (39.0) · 7916 MiB · UD-Q4_K_M: tandem 29.88 vs Poly 6.50</text>
+<rect x="34" y="438" width="608" height="304" rx="12" fill="#161B22" stroke="#059669" stroke-width="1.2"/>
+<text x="54" y="468" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.4" font-weight="700">C. Qwen4-35B-A3B @ 8K Context (IQ3_XXS)</text>
+<text x="54" y="487" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.1">100% 8K needle PASS on all 3 engines · Cold prefill (pp) &amp; decode (tg)</text>
+<rect x="472.8" y="453" width="151.2" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+<text x="548.4" y="469" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">CROWN: tandem.cpp</text>
+<text x="54" y="516" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">8K PREFILL (pp, tok/s)</text>
+<line x1="451.7" y1="524" x2="451.7" y2="600" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="451.7" y="516" text-anchor="middle" fill="#FBBF24" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.3" font-weight="600">M4 4K: 471</text>
+<text x="202" y="539.7" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700">tandem DF / MTP</text>
+<rect x="212" y="526.0" width="289.6" height="19.0" rx="4" fill="#34D399" fill-opacity="0.98" />
+<rect x="506.6" y="528.0" width="123.6" height="15.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="509.6" y="539.7" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">568.5 ★ (MTP 501)</text>
+<text x="202" y="565.0" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">Track 3D W1 MTP</text>
+<rect x="212" y="552.0" width="164.7" height="18.0" rx="4" fill="#38BDF8" fill-opacity="0.86" />
+<rect x="381.7" y="554.0" width="62.4" height="14.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="384.7" y="565.0" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">323.4 pp</text>
+<text x="202" y="590.0" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata</text>
+<rect x="212" y="577.0" width="131.4" height="18.0" rx="4" fill="#A78BFA" fill-opacity="0.86" />
+<rect x="348.4" y="579.0" width="62.4" height="14.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="351.4" y="590.0" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">257.9 pp</text>
+<line x1="54" y1="605" x2="622" y2="605" stroke="#30363D" stroke-width="0.9"/>
+<text x="54" y="623" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">8K COLD DECODE (tg, tok/s)</text>
+<text x="202" y="644.7" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700">tandem MTP</text>
+<rect x="212" y="631.0" width="269.2" height="19.0" rx="4" fill="#34D399" fill-opacity="0.98" />
+<rect x="486.2" y="633.0" width="69.2" height="15.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="489.2" y="644.7" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">39.6 tg ★</text>
+<text x="202" y="670.0" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata</text>
+<rect x="212" y="657.0" width="221.4" height="18.0" rx="4" fill="#A78BFA" fill-opacity="0.86" />
+<rect x="438.4" y="659.0" width="89.6" height="14.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="441.4" y="670.0" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">30.5–32.6 tg</text>
+<text x="202" y="695.0" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">Track 3D W1 MTP</text>
+<rect x="212" y="682.0" width="169.6" height="18.0" rx="4" fill="#38BDF8" fill-opacity="0.86" />
+<rect x="386.6" y="684.0" width="55.6" height="14.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="389.6" y="695.0" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">25.0 tg</text>
+<text x="54" y="724" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.3">tandem.cpp holds ~2.0× faster 8K prefill + mmproj vision · PolyStrata wins short novel decode (+50.3%)</text>
+<rect x="658" y="438" width="608" height="304" rx="12" fill="#161B22" stroke="#0284C7" stroke-width="1.2"/>
+<text x="678" y="468" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.4" font-weight="700">D. Inkling-2-Mini (IQ2_S, Looped MoE)</text>
+<text x="678" y="487" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.1">Novel mean decode (tok/s) · Even at 98.6% PolyStrata cache hit</text>
+<rect x="1112.0" y="453" width="136.0" height="24" rx="12" fill="#0C4A6E" stroke="#0EA5E9" stroke-width="1"/>
+<text x="1180.0" y="469" text-anchor="middle" fill="#BAE6FD" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">CROWN: Track 3D</text>
+<line x1="846.0" y1="504" x2="846.0" y2="664" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="846.0" y="680" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">0</text>
+<line x1="929.3" y1="504" x2="929.3" y2="664" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="929.3" y="680" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">10</text>
+<line x1="1012.7" y1="504" x2="1012.7" y2="664" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1012.7" y="680" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">20</text>
+<line x1="1096.0" y1="504" x2="1096.0" y2="664" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1096.0" y="680" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2">30</text>
+<text x="836" y="534.7" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="700">Track 3D + DSpark</text>
+<rect x="846" y="516.0" width="248.6" height="26.0" rx="4" fill="#38BDF8" fill-opacity="0.98" />
+<rect x="1099.6" y="518.0" width="96.4" height="22.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="1102.6" y="534.7" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">29.83 tok/s ★</text>
+<text x="836" y="573.3" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata (solo)</text>
+<rect x="846" y="556.0" width="84.4" height="24.0" rx="4" fill="#A78BFA" fill-opacity="0.86" />
+<rect x="935.4" y="558.0" width="103.2" height="20.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="938.4" y="573.3" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">10.13 (-66.0%)</text>
+<text x="836" y="611.3" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3" font-weight="400">PolyStrata + DSpark</text>
+<rect x="846" y="594.0" width="63.6" height="24.0" rx="4" fill="#A78BFA" fill-opacity="0.86" />
+<rect x="914.6" y="596.0" width="96.4" height="20.0" rx="3" fill="#161B22" fill-opacity="0.92"/>
+<text x="917.6" y="611.3" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">7.63 (-74.4%)</text>
+<text x="836" y="648" text-anchor="end" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.3">tandem v0.7.3</text>
+<rect x="846" y="632" width="268" height="24" rx="5" fill="#450A0A" stroke="#F87171" stroke-width="1"/>
+<text x="980" y="648" text-anchor="middle" fill="#FCA5A5" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.3" font-weight="700">BROKEN (IMA crash / 0/10 code)</text>
+<rect x="676" y="692" width="572" height="34" rx="7" fill="#1C2128" stroke="#30363D" stroke-width="0.9"/>
+<text x="688" y="713" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.5"><tspan fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="700">Track 3D 8K: 32.38 tg</tspan> · PolyStrata WIDE_MMA needs sm_80+ (no Tensor Cores on GTX 1070)</text>
+<rect x="34" y="760" width="1232" height="112" rx="11" fill="#1C2128" stroke="#30363D" stroke-width="1.1"/>
+<text x="54" y="785" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">4-Engine Production llama-swap.yaml Routing (0 MiB idle VRAM when unloaded):</text>
+<rect x="54" y="796" width="286" height="44" rx="7" fill="#0D1117" stroke="#A78BFA" stroke-width="1"/>
+<text x="66" y="813" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">PolyStrata strata-poly v0.1.66</text>
+<text x="66" y="830" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">qwen4-fast · 46.0 tok/s (PLE RAM)</text>
+<rect x="352" y="796" width="304" height="44" rx="7" fill="#0D1117" stroke="#34D399" stroke-width="1"/>
+<text x="364" y="813" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">tandem.cpp v0.7.3</text>
+<text x="364" y="830" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">gemma4 59.8 · qwen4 8K 501 pp / 39.6 tg</text>
+<rect x="668" y="796" width="328" height="44" rx="7" fill="#0D1117" stroke="#38BDF8" stroke-width="1"/>
+<text x="680" y="813" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">Track 3D /opt/llama-cpp</text>
+<text x="680" y="830" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">inkling 29.8 · nemo-95B 16.4 · muse 10.2</text>
+<rect x="1008" y="796" width="238" height="44" rx="7" fill="#0D1117" stroke="#FBBF24" stroke-width="1"/>
+<text x="1020" y="813" fill="#FBBF24" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">/opt/llama-cpp-loyal6gb</text>
+<text x="1020" y="830" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">loyal-6gb (26.9B) · 6.7 tok/s</text>
+<text x="54" y="859" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.7">Forensic note: gemm_f32_parity passed 5,201 / 5,201 bitwise equal (up to 1.59× vs FP16 cuBLAS) — symbol inspection + A/B runs (46.03 vs 43.90) confirm STRATA_DENSE_F32=1 is wired in strata, not strata-poly.</text>
+</svg>
