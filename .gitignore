@@ -12,3 +12,4 @@ wifi.env
 *.key
 *.pem
 id_ed25519*
+REDDIT_POST.md
