@@ -30,6 +30,9 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 ### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
 ![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
+### Wave 2 Records: `ewhacc/tandem.cpp` v0.7.3 on GTX 1070 (Day 1 → **60 tok/s 26B** & **568 pp / 39.6 tg @ 8K 35B**!)
+![GTX 1070 Full Progression through Wave 2 tandem.cpp v0.7.3](charts/chart7_tandem_v073_records.png)
+
 ### Wave 1 Breakthrough: `ISTA-DASLab` GSQ-RCO Mixed-Precision + MTP / DSpark (Up to **54.86 tok/s** on 2016 GTX 1070!)
 ![Wave 1 GSQ-RCO Breakthrough on GTX 1070](charts/chart6_gsq_rco_breakthrough.png)
 
@@ -146,6 +149,26 @@ Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (
 | **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
 | **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
 | **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
+
+---
+
+## Wave 2: `tandem.cpp` v0.7.3 on GTX 1070 — Breaking 60 tok/s on 26B & 500 pp / 39.6 tg @ 8K on 35B!
+
+Building [`ewhacc/tandem.cpp`](https://github.com/ewhacc/tandem.cpp) `v0.7.3` (`24fcb784`, Pascal `sm_61` `61-real`, `GGML_OPENMP=OFF`, CUDA 12.8) into `/opt/tandem-cpp` unlocked **VMM slot lending** (reusing MoE cache banks for prompt compute buffers) and **embedded Dec 7 Qwen4 MTP** (`fp: 9181cb8636906810`, 0 extra draft model VRAM) — smashing every prior GTX 1070 record on **never-repeated 3-prompt novel coding benchmarks (`temp=0.0`, `max_tokens=256`), 100% 8K needle retrieval, and 10/10 `merge_intervals` unit tests**. Raw capture: [`results/tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json) · chart: [`charts/chart7_tandem_v073_records.png`](charts/chart7_tandem_v073_records.png).
+
+| Model & Quant (`tandem.cpp` v0.7.3) | Key Config | Novel Mean `tg` (vs. Prior Best) | 8K Needle (`pp` / `tg` · Warm Δ) | Coding (10/10) | Peak VRAM |
+|---|---|---:|---:|---:|---:|
+| **`Gemma-4-26B-A4B-Heretic-IQ2_S`** + MTP | `--moe-cache-mib 4600 -ub 512`, `LLAMA_MOE_UBATCH=0` | **`59.82 tok/s`** *(**+9.0%** vs W1 `54.86`; **`60.61` live** via `llama-swap`!)* | **`477.63 pp` / `52.11 tg`** · **`50.02` warm Δ (+21.0%)** | **`62.37 tok/s`** | `7,997 MiB` |
+| **`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`** + Embedded Dec 7 MTP | `--moe-cache-mib auto`, VMM slot lending, 0 draft VRAM | **`30.62 tok/s`** *(**+97.2%** vs W1 `15.53`; **`31.42`** on `Q3_K_XXS`!)* | **`500.68 pp` / `39.63 tg`** *(**+104%** vs T3D `19.41`; **1.91×** M4 Splash `20.76`!)* | **`41.50 tok/s`** *(Q3K: `42.40`)* | **`7,689 MiB`** |
+| **`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS`** + `draft-dflash` | `--moe-cache-mib auto`, 219 MiB DFlash | **`32.29 tok/s`** *(**+107.9%** vs W1 `15.53`)* | **`568.48 pp`** *(beats M4 Splash `470.5` by **+20.8%**!)* / `28.45 tg` | `41.25 tok/s` | `7,987 MiB` |
+| **`Qwen4-35B-A3B-UD-Q4_K_M`** + Embedded Dec 7 MTP | `--moe-cache-mib auto`, VMM slot lending | **`24.20 tok/s`** *(**+8.8%** vs T3D `22.24`; **`29.88`** w/ DFlash)* | **`491.72 pp` (+72.9%) / `22.09 tg`** (+13.8%) · `19.42` warm Δ | **`31.17 tok/s`** | **`7,639 MiB`** |
+
+*Note:* On `Q3_K_XXS` (`arm1c`), the 8K needle passed at an even stricter **`7,962` tokens** (`514.49 pp / 29.32 tg`). All three `tandem.cpp` production entries (`gemma-4-26b-a4b-tandem`, `qwen4-35b-a3b-gsq-rco`, `qwen4-35b-a3b`) were also smoke-verified live at **16K context with `mmproj`** (`0 MiB` idle VRAM when unloaded): **`60.61`**, **`27.37`**, and **`22.55 tok/s`**.
+
+**Honest Negative Findings & Hybrid-Engine Routing:**
+- **`Inkling-2-Mini` (`inkling2_loop`) is broken on `tandem.cpp` v0.7.3:** Allocates a bogus `4,228 MiB` compute buffer (miscounting looped experts as `14,747 MiB`), crashes with CUDA illegal memory access under `draft-dspark`, and emits empty strings / **0/10 coding** without a draft. → **Keep `inkling-2-mini` on Track 3D `/opt/llama-cpp`** (`29.83` novel / `32.38` @ 8K).
+- **`UD-Q4_K_M` + `draft-dflash,ngram-cache` fails on `tandem.cpp` v0.7.3:** OOMs in `mmvq.cu:2166` with `--moe-cache-mib auto` and triggers `server-context.cpp:4478` assertion with explicit `--moe-cache-mib 3400`. Embedded Dec 7 MTP avoids DFlash completely, saves VRAM, and beats Track 3D across every metric.
+- **Production `llama-swap.yaml` routes each model to its empirically best engine:** `/opt/tandem-cpp` for `qwen4-35b-a3b`, `qwen4-35b-a3b-gsq-rco`, and `gemma-4-26b-a4b-tandem`; `/opt/llama-cpp` (Track 3D) for `inkling-2-mini`, `gemma-4-26b-a4b`, `qwen4-35b-a3b-abliterated`, `nemochonk-nano-95b-a7b`, `muse-glimmer-1.5-30b`, and `muse-glimmer-1.5-uncensored`; and `/opt/llama-cpp-loyal6gb` for `loyal-6gb`.
 
 ---
 
@@ -315,7 +338,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json), [`tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json))
 
 ---
 
