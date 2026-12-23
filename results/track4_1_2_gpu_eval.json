@@ -1,0 +1,3200 @@
+{
+  "created_utc": "2026-12-23T01:18:14.756080+00:00",
+  "host": "ubuntu-gpu (ubuntu-gpu.local, EVGA GTX 1070 8GB sm_61, i5-6500 Skylake AVX2)",
+  "runs": {
+    "prebuilt_b13597_qwen4": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 141.71,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 5.75,
+        "total_s": 26.407,
+        "prompt_tok_per_s": 7.21,
+        "gen_tok_per_s": 7.69,
+        "cache_n": 0,
+        "draft_accept_pct": 54.1,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.287,
+          "total_s": 5.114,
+          "prompt_tok_per_s": 24.08,
+          "gen_tok_per_s": 32.49,
+          "cache_n": 37,
+          "draft_accept_pct": 85.4,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.21,
+          "total_s": 5.372,
+          "prompt_tok_per_s": 24.31,
+          "gen_tok_per_s": 30.82,
+          "cache_n": 37,
+          "draft_accept_pct": 83.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.282,
+          "total_s": 4.658,
+          "prompt_tok_per_s": 23.54,
+          "gen_tok_per_s": 35.82,
+          "cache_n": 37,
+          "draft_accept_pct": 83.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 33.04,
+      "short_warm_median_tg": 32.49,
+      "short_warm_max_tg": 35.82,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 67,
+        "gpu_power_w": 44.9,
+        "ram_used_mib": 3246,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44854
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 139,
+          "ttft_s": 56.71,
+          "total_s": 74.631,
+          "prompt_tok_per_s": 140.35,
+          "gen_tok_per_s": 7.7,
+          "cache_n": 13,
+          "draft_accept_pct": 44.2,
+          "preview": "The marker: \"PASCAL-SM61-EVAL-NEEDLE-8192\". schedule() returns the number of queued windows (len(self.windows)) after merging, or -1 if end_ts < start_ts.The audit marker is `PASCAL-SM61-EVAL-NEEDLE-8192`, placed just before the `IntervalSc"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8079,
+          "out_tokens": 34,
+          "ttft_s": 2.666,
+          "total_s": 4.901,
+          "prompt_tok_per_s": 44.86,
+          "gen_tok_per_s": 14.75,
+          "cache_n": 7961,
+          "draft_accept_pct": 55.8,
+          "preview": "The user wants just the needle string in 5 words or fewer.PASCAL-SM61-EVAL-NEEDLE-8192",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.356.994 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)",
+        "2.11.066.009 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "2.20.976.074 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "2.20.976.075 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "2.20.976.075 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "prebuilt_b13597_inkling_3600": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "inkling_3600",
+      "env": {},
+      "load_s": 106.01,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.722,
+        "total_s": 11.956,
+        "prompt_tok_per_s": 14.55,
+        "gen_tok_per_s": 16.81,
+        "cache_n": 0,
+        "draft_accept_pct": 47.9,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.472,
+          "total_s": 8.563,
+          "prompt_tok_per_s": 21.5,
+          "gen_tok_per_s": 19.05,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.415,
+          "total_s": 8.357,
+          "prompt_tok_per_s": 22.22,
+          "gen_tok_per_s": 19.52,
+          "cache_n": 32,
+          "draft_accept_pct": 51.6,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.417,
+          "total_s": 8.014,
+          "prompt_tok_per_s": 22.1,
+          "gen_tok_per_s": 20.36,
+          "cache_n": 32,
+          "draft_accept_pct": 51.6,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 19.64,
+      "short_warm_median_tg": 19.52,
+      "short_warm_max_tg": 20.36,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 68,
+        "gpu_power_w": 44.26,
+        "ram_used_mib": 2585,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45515
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 70.948,
+          "total_s": 78.566,
+          "prompt_tok_per_s": 142.4,
+          "gen_tok_per_s": 20.26,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.678,
+          "total_s": 6.501,
+          "prompt_tok_per_s": 53.07,
+          "gen_tok_per_s": 20.89,
+          "cache_n": 10069,
+          "draft_accept_pct": 72.9,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one token/word. Need answer only that. Ensure exact. No extra words.PASCAL",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.02.896.237 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)",
+        "0.03.237.788 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.37.774.753 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "1.38.104.167 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.44.528.085 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "1.44.528.086 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "1.44.528.086 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "1.44.528.098 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "stock_61real_qwen4": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 37.31,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 3.596,
+        "total_s": 22.441,
+        "prompt_tok_per_s": 11.49,
+        "gen_tok_per_s": 8.44,
+        "cache_n": 0,
+        "draft_accept_pct": 56.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.206,
+          "total_s": 5.651,
+          "prompt_tok_per_s": 25.26,
+          "gen_tok_per_s": 29.19,
+          "cache_n": 37,
+          "draft_accept_pct": 84.1,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.269,
+          "total_s": 6.695,
+          "prompt_tok_per_s": 23.87,
+          "gen_tok_per_s": 24.63,
+          "cache_n": 37,
+          "draft_accept_pct": 74.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.238,
+          "total_s": 4.1,
+          "prompt_tok_per_s": 24.11,
+          "gen_tok_per_s": 40.9,
+          "cache_n": 37,
+          "draft_accept_pct": 93.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 31.57,
+      "short_warm_median_tg": 29.19,
+      "short_warm_max_tg": 40.9,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 67,
+        "gpu_power_w": 44.16,
+        "ram_used_mib": 3332,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44768
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 160,
+          "ttft_s": 54.823,
+          "total_s": 72.105,
+          "prompt_tok_per_s": 145.18,
+          "gen_tok_per_s": 9.2,
+          "cache_n": 13,
+          "draft_accept_pct": 51.0,
+          "preview": "The marker: \"IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192\". The needle string is PASCAL-SM61-EVAL-NEEDLE-8192.  schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of merged/queued windo"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8059,
+          "out_tokens": 64,
+          "ttft_s": 2.683,
+          "total_s": 11.155,
+          "prompt_tok_per_s": 36.98,
+          "gen_tok_per_s": 7.44,
+          "cache_n": 7961,
+          "draft_accept_pct": 36.5,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one token essentially.  Also, I should note my previous answer didn't include the second part (summary of what schedule()",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.28.709.639 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.34.845.375 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.34.845.375 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.34.845.376 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "stock_61real_inkling_3600": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {},
+      "load_s": 22.31,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.157,
+        "total_s": 9.274,
+        "prompt_tok_per_s": 18.85,
+        "gen_tok_per_s": 22.27,
+        "cache_n": 0,
+        "draft_accept_pct": 80.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  We can provide function: def merge_intervals(intervals):     "
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.558,
+          "total_s": 9.539,
+          "prompt_tok_per_s": 13.68,
+          "gen_tok_per_s": 17.36,
+          "cache_n": 32,
+          "draft_accept_pct": 45.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.4,
+          "total_s": 8.5,
+          "prompt_tok_per_s": 23.21,
+          "gen_tok_per_s": 19.16,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.389,
+          "total_s": 8.394,
+          "prompt_tok_per_s": 23.08,
+          "gen_tok_per_s": 19.39,
+          "cache_n": 32,
+          "draft_accept_pct": 47.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 18.64,
+      "short_warm_median_tg": 19.16,
+      "short_warm_max_tg": 19.39,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 73,
+        "gpu_power_w": 45.74,
+        "ram_used_mib": 2499,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45601
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.816,
+          "total_s": 75.424,
+          "prompt_tok_per_s": 149.11,
+          "gen_tok_per_s": 20.14,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.812,
+          "total_s": 6.575,
+          "prompt_tok_per_s": 51.12,
+          "gen_tok_per_s": 21.33,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.944.058 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.15.814.089 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.16.093.888 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.20.430.405 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.20.430.406 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.20.430.409 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.20.430.424 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "stock_61real_gemma4": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "gemma4",
+      "env": {},
+      "load_s": 108.81,
+      "short_cold": {
+        "prompt_tokens": 35,
+        "out_tokens": 160,
+        "ttft_s": 0.963,
+        "total_s": 6.177,
+        "prompt_tok_per_s": 43.41,
+        "gen_tok_per_s": 29.74,
+        "cache_n": 0,
+        "draft_accept_pct": 87.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.307,
+          "total_s": 5.559,
+          "prompt_tok_per_s": 32.68,
+          "gen_tok_per_s": 29.56,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.296,
+          "total_s": 5.444,
+          "prompt_tok_per_s": 32.49,
+          "gen_tok_per_s": 30.16,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.297,
+          "total_s": 5.437,
+          "prompt_tok_per_s": 33.74,
+          "gen_tok_per_s": 30.24,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        }
+      ],
+      "short_warm_mean_tg": 29.99,
+      "short_warm_median_tg": 30.16,
+      "short_warm_max_tg": 30.24,
+      "memory": {
+        "vram_used_mib": 7867,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 41.85,
+        "ram_used_mib": 3007,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45093
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 8769,
+          "out_tokens": 160,
+          "ttft_s": 31.998,
+          "total_s": 38.224,
+          "prompt_tok_per_s": 275.62,
+          "gen_tok_per_s": 25.23,
+          "cache_n": 7,
+          "draft_accept_pct": 74.8,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes (from 0 to 27).     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: R"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8950,
+          "out_tokens": 64,
+          "ttft_s": 2.128,
+          "total_s": 4.83,
+          "prompt_tok_per_s": 92.92,
+          "gen_tok_per_s": 22.24,
+          "cache_n": 8769,
+          "draft_accept_pct": 72.9,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string.     *   Constraint: 5 words or fewer.      *   The string is: `PASCAL-SM61-EVAL-",
+          "needle_found": false
+        }
+      },
+      "log_highlights": [
+        "1.36.448.968 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/gemma-4-26b-a4b/mtp-gemma-4-26B-A4B-it.gguf'"
+      ]
+    },
+    "track1_inkling_3600_p0": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 77.65,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 3.774,
+        "total_s": 11.179,
+        "prompt_tok_per_s": 10.35,
+        "gen_tok_per_s": 20.71,
+        "cache_n": 0,
+        "draft_accept_pct": 80.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  We can provide function: def merge_intervals(intervals):     "
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.403,
+          "total_s": 9.343,
+          "prompt_tok_per_s": 19.86,
+          "gen_tok_per_s": 17.51,
+          "cache_n": 32,
+          "draft_accept_pct": 45.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.421,
+          "total_s": 8.644,
+          "prompt_tok_per_s": 20.71,
+          "gen_tok_per_s": 18.89,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.44,
+          "total_s": 8.528,
+          "prompt_tok_per_s": 23.06,
+          "gen_tok_per_s": 19.26,
+          "cache_n": 32,
+          "draft_accept_pct": 47.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 18.55,
+      "short_warm_median_tg": 18.89,
+      "short_warm_max_tg": 19.26,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 68,
+        "gpu_power_w": 44.26,
+        "ram_used_mib": 2541,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45559
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.72,
+          "total_s": 75.692,
+          "prompt_tok_per_s": 149.22,
+          "gen_tok_per_s": 19.51,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.761,
+          "total_s": 6.544,
+          "prompt_tok_per_s": 51.83,
+          "gen_tok_per_s": 21.23,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.879.769 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.10.083.065 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "1.10.391.397 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.16.927.735 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "1.16.927.736 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "1.16.927.736 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "1.16.927.749 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "track1_inkling_3600_p1": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "1"
+      },
+      "load_s": 5.48,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.091,
+        "total_s": 11.01,
+        "prompt_tok_per_s": 19.38,
+        "gen_tok_per_s": 17.42,
+        "cache_n": 0,
+        "draft_accept_pct": 48.2,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.377,
+          "total_s": 8.111,
+          "prompt_tok_per_s": 24.22,
+          "gen_tok_per_s": 20.08,
+          "cache_n": 32,
+          "draft_accept_pct": 49.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.395,
+          "total_s": 8.387,
+          "prompt_tok_per_s": 23.15,
+          "gen_tok_per_s": 19.59,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.524,
+          "total_s": 8.388,
+          "prompt_tok_per_s": 16.78,
+          "gen_tok_per_s": 19.63,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 19.77,
+      "short_warm_median_tg": 19.63,
+      "short_warm_max_tg": 20.08,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 75,
+        "gpu_power_w": 46.56,
+        "ram_used_mib": 2552,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45548
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.086,
+          "total_s": 74.259,
+          "prompt_tok_per_s": 150.6,
+          "gen_tok_per_s": 21.52,
+          "cache_n": 12,
+          "draft_accept_pct": 77.6,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.475,
+          "total_s": 6.25,
+          "prompt_tok_per_s": 56.23,
+          "gen_tok_per_s": 21.3,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.701.085 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.640.977 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.921.326 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.04.345.189 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.345.189 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.345.190 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.345.214 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "track1_inkling_2048_p0": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_2048",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 5.17,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.144,
+        "total_s": 12.624,
+        "prompt_tok_per_s": 18.93,
+        "gen_tok_per_s": 14.86,
+        "cache_n": 0,
+        "draft_accept_pct": 47.9,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.47,
+          "total_s": 10.456,
+          "prompt_tok_per_s": 19.68,
+          "gen_tok_per_s": 15.56,
+          "cache_n": 32,
+          "draft_accept_pct": 47.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They say explain its time complexity in 2 sentences. We can include cod"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.451,
+          "total_s": 10.402,
+          "prompt_tok_per_s": 19.71,
+          "gen_tok_per_s": 15.63,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.448,
+          "total_s": 10.484,
+          "prompt_tok_per_s": 19.75,
+          "gen_tok_per_s": 15.49,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 15.56,
+      "short_warm_median_tg": 15.56,
+      "short_warm_max_tg": 15.63,
+      "memory": {
+        "vram_used_mib": 6225,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 73,
+        "gpu_power_w": 45.98,
+        "ram_used_mib": 2513,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45588
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 73.609,
+          "total_s": 82.533,
+          "prompt_tok_per_s": 137.21,
+          "gen_tok_per_s": 17.37,
+          "cache_n": 12,
+          "draft_accept_pct": 73.2,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 4.012,
+          "total_s": 7.492,
+          "prompt_tok_per_s": 48.88,
+          "gen_tok_per_s": 17.35,
+          "cache_n": 10069,
+          "draft_accept_pct": 68.3,
+          "preview": "The user wants me to confirm only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). I should reply with just that string, maybe nothing else",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.720.417 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.490.810 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.774.513 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.04.200.140 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.200.141 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.200.142 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.200.154 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "track1_inkling_2048_p1": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_2048",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "1"
+      },
+      "load_s": 5.22,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.145,
+        "total_s": 12.482,
+        "prompt_tok_per_s": 18.96,
+        "gen_tok_per_s": 15.09,
+        "cache_n": 0,
+        "draft_accept_pct": 48.7,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They say explain its time complexity in 2 sentences. We can include cod"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.523,
+          "total_s": 10.317,
+          "prompt_tok_per_s": 20.33,
+          "gen_tok_per_s": 15.75,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.465,
+          "total_s": 10.342,
+          "prompt_tok_per_s": 19.47,
+          "gen_tok_per_s": 15.73,
+          "cache_n": 32,
+          "draft_accept_pct": 47.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.464,
+          "total_s": 10.355,
+          "prompt_tok_per_s": 19.26,
+          "gen_tok_per_s": 15.71,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 15.73,
+      "short_warm_median_tg": 15.73,
+      "short_warm_max_tg": 15.75,
+      "memory": {
+        "vram_used_mib": 6225,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 74,
+        "gpu_power_w": 46.47,
+        "ram_used_mib": 2533,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45568
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 73.395,
+          "total_s": 82.112,
+          "prompt_tok_per_s": 137.81,
+          "gen_tok_per_s": 17.67,
+          "cache_n": 12,
+          "draft_accept_pct": 73.2,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.996,
+          "total_s": 7.299,
+          "prompt_tok_per_s": 49.02,
+          "gen_tok_per_s": 17.84,
+          "cache_n": 10069,
+          "draft_accept_pct": 72.4,
+          "preview": "The user wants me to confirm only the exact needle string in 5 words or fewer. The needle string is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one word/token. I should reply with just that.  Need to ensure exact string",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.712.252 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.487.260 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.776.438 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.04.200.424 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.200.425 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.200.425 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.200.437 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "track1_qwen4_p0": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 137.83,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 7.588,
+        "total_s": 30.95,
+        "prompt_tok_per_s": 5.42,
+        "gen_tok_per_s": 6.81,
+        "cache_n": 0,
+        "draft_accept_pct": 56.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.208,
+          "total_s": 6.226,
+          "prompt_tok_per_s": 25.13,
+          "gen_tok_per_s": 26.6,
+          "cache_n": 37,
+          "draft_accept_pct": 84.1,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.237,
+          "total_s": 6.979,
+          "prompt_tok_per_s": 23.99,
+          "gen_tok_per_s": 23.58,
+          "cache_n": 37,
+          "draft_accept_pct": 74.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.214,
+          "total_s": 4.164,
+          "prompt_tok_per_s": 24.08,
+          "gen_tok_per_s": 40.28,
+          "cache_n": 37,
+          "draft_accept_pct": 93.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 30.15,
+      "short_warm_median_tg": 26.6,
+      "short_warm_max_tg": 40.28,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 69,
+        "gpu_power_w": 45.29,
+        "ram_used_mib": 3323,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44778
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 160,
+          "ttft_s": 56.56,
+          "total_s": 73.887,
+          "prompt_tok_per_s": 140.68,
+          "gen_tok_per_s": 9.18,
+          "cache_n": 13,
+          "draft_accept_pct": 51.0,
+          "preview": "The marker: \"IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192\". The needle string is PASCAL-SM61-EVAL-NEEDLE-8192.  schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of merged/queued windo"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8059,
+          "out_tokens": 64,
+          "ttft_s": 2.531,
+          "total_s": 10.796,
+          "prompt_tok_per_s": 39.5,
+          "gen_tok_per_s": 7.6,
+          "cache_n": 7961,
+          "draft_accept_pct": 36.5,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one token essentially.  Also, I should note my previous answer didn't include the second part (summary of what schedule()",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "2.00.727.519 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "2.16.023.034 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "2.16.023.035 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "2.16.023.035 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "track1_qwen4_p1": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "1"
+      },
+      "load_s": 7.38,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 1.161,
+        "total_s": 7.55,
+        "prompt_tok_per_s": 36.15,
+        "gen_tok_per_s": 24.88,
+        "cache_n": 0,
+        "draft_accept_pct": 56.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.275,
+          "total_s": 4.601,
+          "prompt_tok_per_s": 25.37,
+          "gen_tok_per_s": 36.21,
+          "cache_n": 37,
+          "draft_accept_pct": 84.1,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.212,
+          "total_s": 5.216,
+          "prompt_tok_per_s": 23.91,
+          "gen_tok_per_s": 31.8,
+          "cache_n": 37,
+          "draft_accept_pct": 74.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.211,
+          "total_s": 4.09,
+          "prompt_tok_per_s": 24.25,
+          "gen_tok_per_s": 41.01,
+          "cache_n": 37,
+          "draft_accept_pct": 93.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 36.34,
+      "short_warm_median_tg": 36.21,
+      "short_warm_max_tg": 41.01,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 70,
+        "gpu_power_w": 45.85,
+        "ram_used_mib": 3239,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44862
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 160,
+          "ttft_s": 34.282,
+          "total_s": 42.265,
+          "prompt_tok_per_s": 232.31,
+          "gen_tok_per_s": 19.88,
+          "cache_n": 13,
+          "draft_accept_pct": 51.0,
+          "preview": "The marker: \"IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192\". The needle string is PASCAL-SM61-EVAL-NEEDLE-8192.  schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of merged/queued windo"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8059,
+          "out_tokens": 64,
+          "ttft_s": 1.533,
+          "total_s": 4.794,
+          "prompt_tok_per_s": 65.37,
+          "gen_tok_per_s": 19.32,
+          "cache_n": 7961,
+          "draft_accept_pct": 36.5,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one token essentially.  Also, I should note my previous answer didn't include the second part (summary of what schedule()",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.04.659.974 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.05.416.234 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.05.416.234 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.05.416.235 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "track1_qwen4_p0_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 5.35,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 1.163,
+        "total_s": 7.564,
+        "prompt_tok_per_s": 35.93,
+        "gen_tok_per_s": 24.84,
+        "cache_n": 0,
+        "draft_accept_pct": 56.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.208,
+          "total_s": 4.605,
+          "prompt_tok_per_s": 25.33,
+          "gen_tok_per_s": 36.18,
+          "cache_n": 37,
+          "draft_accept_pct": 84.1,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.23,
+          "total_s": 5.162,
+          "prompt_tok_per_s": 24.14,
+          "gen_tok_per_s": 32.12,
+          "cache_n": 37,
+          "draft_accept_pct": 74.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.214,
+          "total_s": 4.142,
+          "prompt_tok_per_s": 24.04,
+          "gen_tok_per_s": 40.47,
+          "cache_n": 37,
+          "draft_accept_pct": 93.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 36.26,
+      "short_warm_median_tg": 36.18,
+      "short_warm_max_tg": 40.47,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 68,
+        "gpu_power_w": 44.95,
+        "ram_used_mib": 3630,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44470
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 160,
+          "ttft_s": 34.373,
+          "total_s": 42.385,
+          "prompt_tok_per_s": 231.6,
+          "gen_tok_per_s": 19.84,
+          "cache_n": 13,
+          "draft_accept_pct": 51.0,
+          "preview": "The marker: \"IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192\". The needle string is PASCAL-SM61-EVAL-NEEDLE-8192.  schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of merged/queued windo"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8059,
+          "out_tokens": 64,
+          "ttft_s": 1.539,
+          "total_s": 4.768,
+          "prompt_tok_per_s": 65.15,
+          "gen_tok_per_s": 19.5,
+          "cache_n": 7961,
+          "draft_accept_pct": 36.5,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one token essentially.  Also, I should note my previous answer didn't include the second part (summary of what schedule()",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.04.074.721 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.04.819.431 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.04.819.432 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.819.433 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "track1_inkling_3600_p0_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 10.32,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.081,
+        "total_s": 9.062,
+        "prompt_tok_per_s": 19.46,
+        "gen_tok_per_s": 22.36,
+        "cache_n": 0,
+        "draft_accept_pct": 80.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  We can provide function: def merge_intervals(intervals):     "
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.524,
+          "total_s": 9.13,
+          "prompt_tok_per_s": 14.18,
+          "gen_tok_per_s": 18.07,
+          "cache_n": 32,
+          "draft_accept_pct": 45.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.883,
+          "total_s": 9.023,
+          "prompt_tok_per_s": 8.55,
+          "gen_tok_per_s": 18.65,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.389,
+          "total_s": 8.392,
+          "prompt_tok_per_s": 23.07,
+          "gen_tok_per_s": 19.38,
+          "cache_n": 32,
+          "draft_accept_pct": 47.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 18.7,
+      "short_warm_median_tg": 18.65,
+      "short_warm_max_tg": 19.38,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 72,
+        "gpu_power_w": 45.52,
+        "ram_used_mib": 2484,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45616
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.535,
+          "total_s": 75.145,
+          "prompt_tok_per_s": 149.65,
+          "gen_tok_per_s": 20.29,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.528,
+          "total_s": 6.596,
+          "prompt_tok_per_s": 55.52,
+          "gen_tok_per_s": 19.33,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.723.938 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.01.724.391 I load: special tokens cache size = 60",
+        "0.02.998.007 I impl:      CUDA0 MoE cache size =  3594.22 MiB for 15066.02 MiB of host experts, 95% of the misses on the CPU",
+        "0.03.465.913 I warmup: populated 715/925 MoE cache slots, 3.40 GiB in 0.38 s",
+        "0.03.670.126 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.948.990 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.949.448 I load: special tokens cache size = 60",
+        "0.04.082.484 I sched_shared_parent: the MoE cache uses the parent compute buffers, not sharing them",
+        "0.08.047.550 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.08.047.553 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.08.047.554 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.08.047.565 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true",
+        "0.08.072.744 I srv    load_model: speculative decoding context initialized",
+        "0.19.189.934 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    1     47     47, #gen drafts =     47, #acc drafts =    44, #gen tokens =    140, #acc tokens =   112, #mean acc len = 3.38, #acc rate/pos = (0.936, 0.809, 0.638), dur(b,g,a) = 0.001, 327.209, 0.017 ms",
+        "0.28.397.410 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    2    114    114, #gen drafts =    114, #acc drafts =    88, #gen tokens =    340, #acc tokens =   203, #mean acc len = 2.78, #acc rate/pos = (0.772, 0.588, 0.421), dur(b,g,a) = 0.002, 793.887, 0.046 ms",
+        "0.37.421.214 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    3    180    180, #gen drafts =    180, #acc drafts =   132, #gen tokens =    537, #acc tokens =   295, #mean acc len = 2.64, #acc rate/pos = (0.733, 0.544, 0.361), dur(b,g,a) = 0.003, 1253.983, 0.072 ms",
+        "0.45.814.431 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    4    246    246, #gen drafts =    246, #acc drafts =   178, #gen tokens =    734, #acc tokens =   388, #mean acc len = 2.58, #acc rate/pos = (0.724, 0.528, 0.325), dur(b,g,a) = 0.005, 1714.818, 0.092 ms",
+        "2.01.508.025 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    5    296    296, #gen drafts =    296, #acc drafts =   223, #gen tokens =    884, #acc tokens =   496, #mean acc len = 2.68, #acc rate/pos = (0.753, 0.557, 0.365), dur(b,g,a) = 0.006, 2100.521, 0.114 ms",
+        "2.08.102.386 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    6    317    317, #gen drafts =    317, #acc drafts =   239, #gen tokens =    946, #acc tokens =   538, #mean acc len = 2.70, #acc rate/pos = (0.754, 0.568, 0.375), dur(b,g,a) = 0.007, 2262.697, 0.121 ms",
+        "2.09.006.484 I llama_moe_cache: ubatch <= 8: hits = 214411, misses = 92909 (87978 on the CPU), hit rate = 69.77%, uploaded = 23177.58 MiB",
+        "2.09.006.489 I llama_moe_cache: ubatch  > 8: hits = 2203, misses = 3501 (2895 on the CPU), hit rate = 38.62%, uploaded = 2664.46 MiB",
+        "2.09.006.490 I llama_moe_cache: large batches: 57052 experts copied from the cache, 129089.00 MiB",
+        "2.09.006.491 I llama_moe_cache: CUDA0 compute buffer: 5 layers, 210 slots, filled 3 times"
+      ]
+    },
+    "track1_inkling_3600_p1_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "1"
+      },
+      "load_s": 5.27,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.101,
+        "total_s": 10.991,
+        "prompt_tok_per_s": 19.42,
+        "gen_tok_per_s": 17.44,
+        "cache_n": 0,
+        "draft_accept_pct": 48.2,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.382,
+          "total_s": 8.1,
+          "prompt_tok_per_s": 24.13,
+          "gen_tok_per_s": 20.11,
+          "cache_n": 32,
+          "draft_accept_pct": 49.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.431,
+          "total_s": 8.314,
+          "prompt_tok_per_s": 23.1,
+          "gen_tok_per_s": 19.61,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.403,
+          "total_s": 8.371,
+          "prompt_tok_per_s": 23.27,
+          "gen_tok_per_s": 19.65,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 19.79,
+      "short_warm_median_tg": 19.65,
+      "short_warm_max_tg": 20.11,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 75,
+        "gpu_power_w": 46.72,
+        "ram_used_mib": 2497,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45604
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.362,
+          "total_s": 74.56,
+          "prompt_tok_per_s": 150.18,
+          "gen_tok_per_s": 21.55,
+          "cache_n": 12,
+          "draft_accept_pct": 77.6,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.546,
+          "total_s": 6.638,
+          "prompt_tok_per_s": 55.15,
+          "gen_tok_per_s": 19.22,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.739.142 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.01.739.628 I load: special tokens cache size = 60",
+        "0.02.999.535 I impl: MoE cache loop priority enabled for 20 layers on CUDA0",
+        "0.03.017.638 I impl:      CUDA0 MoE cache size =  3594.22 MiB for 15066.02 MiB of host experts, 95% of the misses on the CPU",
+        "0.03.482.692 I warmup: populated 715/925 MoE cache slots, 3.40 GiB in 0.38 s",
+        "0.03.687.137 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.969.203 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.969.660 I load: special tokens cache size = 60",
+        "0.04.104.457 I sched_shared_parent: the MoE cache uses the parent compute buffers, not sharing them",
+        "0.04.395.857 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.395.858 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.395.859 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.395.889 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true",
+        "0.04.418.725 I srv    load_model: speculative decoding context initialized",
+        "0.16.155.935 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    1     65     65, #gen drafts =     65, #acc drafts =    45, #gen tokens =    193, #acc tokens =    93, #mean acc len = 2.43, #acc rate/pos = (0.692, 0.446, 0.292), dur(b,g,a) = 0.001, 454.610, 0.017 ms",
+        "0.24.257.381 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    2    129    129, #gen drafts =    129, #acc drafts =    90, #gen tokens =    384, #acc tokens =   188, #mean acc len = 2.46, #acc rate/pos = (0.698, 0.465, 0.295), dur(b,g,a) = 0.002, 902.856, 0.034 ms",
+        "0.32.572.240 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    3    194    194, #gen drafts =    194, #acc drafts =   134, #gen tokens =    578, #acc tokens =   281, #mean acc len = 2.45, #acc rate/pos = (0.691, 0.474, 0.284), dur(b,g,a) = 0.002, 1357.872, 0.058 ms",
+        "0.40.877.886 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    4    259    259, #gen drafts =    259, #acc drafts =   178, #gen tokens =    772, #acc tokens =   374, #mean acc len = 2.44, #acc rate/pos = (0.687, 0.479, 0.278), dur(b,g,a) = 0.003, 1812.901, 0.085 ms",
+        "1.55.884.324 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    5    307    307, #gen drafts =    307, #acc drafts =   223, #gen tokens =    915, #acc tokens =   485, #mean acc len = 2.58, #acc rate/pos = (0.726, 0.531, 0.322), dur(b,g,a) = 0.004, 2183.906, 0.105 ms",
+        "2.02.557.732 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    6    328    328, #gen drafts =    328, #acc drafts =   239, #gen tokens =    977, #acc tokens =   527, #mean acc len = 2.61, #acc rate/pos = (0.729, 0.543, 0.335), dur(b,g,a) = 0.005, 2345.764, 0.111 ms",
+        "2.03.387.146 I llama_moe_cache: ubatch <= 8: hits = 227850, misses = 90639 (85820 on the CPU), hit rate = 71.54%, uploaded = 22600.46 MiB",
+        "2.03.387.152 I llama_moe_cache: ubatch  > 8: hits = 2211, misses = 3505 (2898 on the CPU), hit rate = 38.68%, uploaded = 2661.14 MiB",
+        "2.03.387.153 I llama_moe_cache: large batches: 60042 experts copied from the cache, 135391.34 MiB",
+        "2.03.387.155 I llama_moe_cache: CUDA0 compute buffer: 5 layers, 210 slots, filled 3 times"
+      ]
+    },
+    "track1_inkling_2048_p0_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_2048",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "0"
+      },
+      "load_s": 5.06,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.143,
+        "total_s": 12.641,
+        "prompt_tok_per_s": 18.94,
+        "gen_tok_per_s": 14.83,
+        "cache_n": 0,
+        "draft_accept_pct": 47.9,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.461,
+          "total_s": 10.455,
+          "prompt_tok_per_s": 19.78,
+          "gen_tok_per_s": 15.55,
+          "cache_n": 32,
+          "draft_accept_pct": 47.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They say explain its time complexity in 2 sentences. We can include cod"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.455,
+          "total_s": 10.396,
+          "prompt_tok_per_s": 19.69,
+          "gen_tok_per_s": 15.64,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.453,
+          "total_s": 10.473,
+          "prompt_tok_per_s": 19.75,
+          "gen_tok_per_s": 15.51,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 15.57,
+      "short_warm_median_tg": 15.55,
+      "short_warm_max_tg": 15.64,
+      "memory": {
+        "vram_used_mib": 6225,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 74,
+        "gpu_power_w": 46.33,
+        "ram_used_mib": 2456,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45644
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 73.582,
+          "total_s": 82.504,
+          "prompt_tok_per_s": 137.31,
+          "gen_tok_per_s": 17.37,
+          "cache_n": 12,
+          "draft_accept_pct": 73.2,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 4.156,
+          "total_s": 7.641,
+          "prompt_tok_per_s": 47.03,
+          "gen_tok_per_s": 16.97,
+          "cache_n": 10069,
+          "draft_accept_pct": 68.3,
+          "preview": "The user wants me to confirm only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). I should reply with just that string, maybe nothing else",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.718.348 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.01.718.807 I load: special tokens cache size = 60",
+        "0.02.989.973 I impl:      CUDA0 MoE cache size =  2038.93 MiB for 15066.02 MiB of host experts, 95% of the misses on the CPU",
+        "0.03.280.333 I warmup: populated 398/608 MoE cache slots, 1.88 GiB in 0.21 s",
+        "0.03.492.556 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.771.867 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.772.314 I load: special tokens cache size = 60",
+        "0.03.905.351 I sched_shared_parent: the MoE cache uses the parent compute buffers, not sharing them",
+        "0.04.195.769 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.195.771 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.195.771 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.195.796 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true",
+        "0.04.217.946 I srv    load_model: speculative decoding context initialized",
+        "0.17.686.479 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    1     65     65, #gen drafts =     65, #acc drafts =    44, #gen tokens =    194, #acc tokens =    93, #mean acc len = 2.43, #acc rate/pos = (0.677, 0.492, 0.262), dur(b,g,a) = 0.002, 453.621, 0.028 ms",
+        "0.28.143.362 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    2    131    131, #gen drafts =    131, #acc drafts =    89, #gen tokens =    389, #acc tokens =   186, #mean acc len = 2.42, #acc rate/pos = (0.679, 0.473, 0.267), dur(b,g,a) = 0.003, 915.187, 0.057 ms",
+        "0.38.538.951 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    3    196    196, #gen drafts =    196, #acc drafts =   133, #gen tokens =    583, #acc tokens =   279, #mean acc len = 2.42, #acc rate/pos = (0.679, 0.480, 0.265), dur(b,g,a) = 0.004, 1369.722, 0.077 ms",
+        "0.49.013.866 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    4    261    261, #gen drafts =    261, #acc drafts =   180, #gen tokens =    777, #acc tokens =   372, #mean acc len = 2.43, #acc rate/pos = (0.690, 0.479, 0.257), dur(b,g,a) = 0.006, 1824.044, 0.099 ms",
+        "2.11.929.804 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    5    311    311, #gen drafts =    311, #acc drafts =   224, #gen tokens =    926, #acc tokens =   481, #mean acc len = 2.55, #acc rate/pos = (0.720, 0.521, 0.305), dur(b,g,a) = 0.008, 2210.478, 0.113 ms",
+        "2.19.573.373 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    6    332    332, #gen drafts =    332, #acc drafts =   240, #gen tokens =    986, #acc tokens =   522, #mean acc len = 2.57, #acc rate/pos = (0.723, 0.530, 0.319), dur(b,g,a) = 0.009, 2371.948, 0.123 ms",
+        "2.20.283.270 I llama_moe_cache: ubatch <= 8: hits = 190641, misses = 131766 (124853 on the CPU), hit rate = 59.13%, uploaded = 32463.80 MiB",
+        "2.20.283.277 I llama_moe_cache: ubatch  > 8: hits = 1858, misses = 3516 (2966 on the CPU), hit rate = 34.57%, uploaded = 2349.32 MiB",
+        "2.20.283.278 I llama_moe_cache: large batches: 29960 experts copied from the cache, 67609.05 MiB",
+        "2.20.283.293 I llama_moe_cache: CUDA0 compute buffer: 8 layers, 210 slots, filled 3 times"
+      ]
+    },
+    "track1_inkling_2048_p1_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_2048",
+      "env": {
+        "LLAMA_MOE_CACHE_LOOP_PRIORITY": "1"
+      },
+      "load_s": 5.29,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.21,
+        "total_s": 12.482,
+        "prompt_tok_per_s": 18.95,
+        "gen_tok_per_s": 15.06,
+        "cache_n": 0,
+        "draft_accept_pct": 48.7,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They say explain its time complexity in 2 sentences. We can include cod"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.444,
+          "total_s": 10.317,
+          "prompt_tok_per_s": 20.32,
+          "gen_tok_per_s": 15.75,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.473,
+          "total_s": 10.342,
+          "prompt_tok_per_s": 19.45,
+          "gen_tok_per_s": 15.74,
+          "cache_n": 32,
+          "draft_accept_pct": 47.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.523,
+          "total_s": 10.369,
+          "prompt_tok_per_s": 19.23,
+          "gen_tok_per_s": 15.69,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 15.73,
+      "short_warm_median_tg": 15.74,
+      "short_warm_max_tg": 15.75,
+      "memory": {
+        "vram_used_mib": 6225,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 74,
+        "gpu_power_w": 46.33,
+        "ram_used_mib": 2491,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45609
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 73.176,
+          "total_s": 81.979,
+          "prompt_tok_per_s": 138.02,
+          "gen_tok_per_s": 17.61,
+          "cache_n": 12,
+          "draft_accept_pct": 73.2,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 4.003,
+          "total_s": 7.637,
+          "prompt_tok_per_s": 48.95,
+          "gen_tok_per_s": 16.31,
+          "cache_n": 10069,
+          "draft_accept_pct": 72.4,
+          "preview": "The user wants me to confirm only the exact needle string in 5 words or fewer. The needle string is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one word/token. I should reply with just that.  Need to ensure exact string",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.733.602 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.01.734.055 I load: special tokens cache size = 60",
+        "0.02.987.761 I impl: MoE cache loop priority enabled for 20 layers on CUDA0",
+        "0.02.998.385 I impl:      CUDA0 MoE cache size =  2038.93 MiB for 15066.02 MiB of host experts, 95% of the misses on the CPU",
+        "0.03.299.850 I warmup: populated 398/608 MoE cache slots, 1.88 GiB in 0.21 s",
+        "0.03.513.043 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.03.793.924 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.794.380 I load: special tokens cache size = 60",
+        "0.03.927.963 I sched_shared_parent: the MoE cache uses the parent compute buffers, not sharing them",
+        "0.04.218.106 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.218.108 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.218.109 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.218.120 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true",
+        "0.04.240.299 I srv    load_model: speculative decoding context initialized",
+        "0.17.665.789 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    1     65     65, #gen drafts =     65, #acc drafts =    46, #gen tokens =    193, #acc tokens =    94, #mean acc len = 2.45, #acc rate/pos = (0.708, 0.462, 0.277), dur(b,g,a) = 0.001, 453.245, 0.026 ms",
+        "0.27.987.412 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    2    130    130, #gen drafts =    130, #acc drafts =    90, #gen tokens =    387, #acc tokens =   187, #mean acc len = 2.44, #acc rate/pos = (0.692, 0.477, 0.269), dur(b,g,a) = 0.002, 906.417, 0.044 ms",
+        "0.38.327.485 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    3    195    195, #gen drafts =    195, #acc drafts =   134, #gen tokens =    582, #acc tokens =   280, #mean acc len = 2.44, #acc rate/pos = (0.687, 0.482, 0.267), dur(b,g,a) = 0.003, 1359.852, 0.068 ms",
+        "0.48.699.335 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    4    260    260, #gen drafts =    260, #acc drafts =   178, #gen tokens =    776, #acc tokens =   373, #mean acc len = 2.43, #acc rate/pos = (0.685, 0.485, 0.265), dur(b,g,a) = 0.004, 1813.637, 0.092 ms",
+        "2.11.169.555 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    5    310    310, #gen drafts =    310, #acc drafts =   222, #gen tokens =    925, #acc tokens =   482, #mean acc len = 2.55, #acc rate/pos = (0.716, 0.526, 0.313), dur(b,g,a) = 0.005, 2200.559, 0.107 ms",
+        "2.18.810.071 I spec common_specu: statistics     draft-dspark: #calls(b,g,a) =    6    330    330, #gen drafts =    330, #acc drafts =   240, #gen tokens =    983, #acc tokens =   524, #mean acc len = 2.59, #acc rate/pos = (0.727, 0.536, 0.324), dur(b,g,a) = 0.006, 2353.991, 0.112 ms",
+        "2.19.657.538 I llama_moe_cache: ubatch <= 8: hits = 191289, misses = 129033 (122257 on the CPU), hit rate = 59.72%, uploaded = 31833.05 MiB",
+        "2.19.657.545 I llama_moe_cache: ubatch  > 8: hits = 1859, misses = 3520 (2973 on the CPU), hit rate = 34.56%, uploaded = 2336.51 MiB",
+        "2.19.657.546 I llama_moe_cache: large batches: 32182 experts copied from the cache, 72320.50 MiB",
+        "2.19.657.547 I llama_moe_cache: CUDA0 compute buffer: 8 layers, 210 slots, filled 3 times"
+      ]
+    },
+    "track2_qwen4_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 20.32,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 2.487,
+        "total_s": 17.625,
+        "prompt_tok_per_s": 16.63,
+        "gen_tok_per_s": 10.5,
+        "cache_n": 0,
+        "draft_accept_pct": 54.6,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.207,
+          "total_s": 4.386,
+          "prompt_tok_per_s": 24.95,
+          "gen_tok_per_s": 38.38,
+          "cache_n": 37,
+          "draft_accept_pct": 92.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.212,
+          "total_s": 4.018,
+          "prompt_tok_per_s": 21.32,
+          "gen_tok_per_s": 41.73,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.181,
+          "total_s": 3.993,
+          "prompt_tok_per_s": 25.0,
+          "gen_tok_per_s": 41.68,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 40.6,
+      "short_warm_median_tg": 41.68,
+      "short_warm_max_tg": 41.73,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 67,
+        "gpu_power_w": 44.31,
+        "ram_used_mib": 2990,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45110
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 134,
+          "ttft_s": 42.336,
+          "total_s": 56.493,
+          "prompt_tok_per_s": 188.36,
+          "gen_tok_per_s": 9.36,
+          "cache_n": 13,
+          "draft_accept_pct": 43.2,
+          "preview": "The marker: \"PASCAL-SM61-EVAL-NEEDLE-8192\". schedule() returns the number of queued windows (len of merged windows), or -1 if end_ts < start_ts.The audit marker is `PASCAL-SM61-EVAL-NEEDLE-8192`, placed just before the `IntervalScheduler_14"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8076,
+          "out_tokens": 64,
+          "ttft_s": 2.223,
+          "total_s": 8.396,
+          "prompt_tok_per_s": 53.63,
+          "gen_tok_per_s": 10.14,
+          "cache_n": 7961,
+          "draft_accept_pct": 32.4,
+          "preview": "The user wants just the needle string, 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\".  But wait \u2014 should I be careful? The marker says \"IMPORTANT AUDIT MARKER\" \u2014 it's just a string in the",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.11.339.680 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.17.330.814 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.17.330.815 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.17.330.831 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "track2_gemma4_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "gemma4",
+      "env": {},
+      "load_s": 111.68,
+      "short_cold": {
+        "prompt_tokens": 35,
+        "out_tokens": 160,
+        "ttft_s": 0.978,
+        "total_s": 6.397,
+        "prompt_tok_per_s": 44.2,
+        "gen_tok_per_s": 28.49,
+        "cache_n": 0,
+        "draft_accept_pct": 87.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.376,
+          "total_s": 5.587,
+          "prompt_tok_per_s": 30.44,
+          "gen_tok_per_s": 29.46,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.3,
+          "total_s": 5.495,
+          "prompt_tok_per_s": 32.76,
+          "gen_tok_per_s": 29.91,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.291,
+          "total_s": 5.493,
+          "prompt_tok_per_s": 32.81,
+          "gen_tok_per_s": 29.87,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        }
+      ],
+      "short_warm_mean_tg": 29.75,
+      "short_warm_median_tg": 29.87,
+      "short_warm_max_tg": 29.91,
+      "memory": {
+        "vram_used_mib": 7867,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 64,
+        "gpu_power_w": 41.61,
+        "ram_used_mib": 3031,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45070
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 8769,
+          "out_tokens": 160,
+          "ttft_s": 30.954,
+          "total_s": 37.425,
+          "prompt_tok_per_s": 284.84,
+          "gen_tok_per_s": 24.1,
+          "cache_n": 7,
+          "draft_accept_pct": 69.0,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8950,
+          "out_tokens": 64,
+          "ttft_s": 1.992,
+          "total_s": 4.41,
+          "prompt_tok_per_s": 99.29,
+          "gen_tok_per_s": 24.7,
+          "cache_n": 8769,
+          "draft_accept_pct": 72.9,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string.     *   Constraint: 5 words or fewer.      *   The string is: `PASCAL-SM61-EVAL-",
+          "needle_found": false
+        }
+      },
+      "log_highlights": [
+        "1.36.800.679 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/gemma-4-26b-a4b/mtp-gemma-4-26B-A4B-it.gguf'"
+      ]
+    },
+    "track2_qwen4_ramhot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 119.01,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 3.334,
+        "total_s": 17.889,
+        "prompt_tok_per_s": 12.52,
+        "gen_tok_per_s": 10.9,
+        "cache_n": 0,
+        "draft_accept_pct": 54.6,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.209,
+          "total_s": 4.321,
+          "prompt_tok_per_s": 24.94,
+          "gen_tok_per_s": 38.7,
+          "cache_n": 37,
+          "draft_accept_pct": 92.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.178,
+          "total_s": 3.976,
+          "prompt_tok_per_s": 25.36,
+          "gen_tok_per_s": 41.86,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.216,
+          "total_s": 3.965,
+          "prompt_tok_per_s": 25.52,
+          "gen_tok_per_s": 41.97,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 40.84,
+      "short_warm_median_tg": 41.86,
+      "short_warm_max_tg": 41.97,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 65,
+        "gpu_power_w": 44.06,
+        "ram_used_mib": 2978,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45122
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 134,
+          "ttft_s": 44.111,
+          "total_s": 58.388,
+          "prompt_tok_per_s": 180.75,
+          "gen_tok_per_s": 9.26,
+          "cache_n": 13,
+          "draft_accept_pct": 43.2,
+          "preview": "The marker: \"PASCAL-SM61-EVAL-NEEDLE-8192\". schedule() returns the number of queued windows (len of merged windows), or -1 if end_ts < start_ts.The audit marker is `PASCAL-SM61-EVAL-NEEDLE-8192`, placed just before the `IntervalScheduler_14"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8076,
+          "out_tokens": 64,
+          "ttft_s": 2.236,
+          "total_s": 9.221,
+          "prompt_tok_per_s": 52.25,
+          "gen_tok_per_s": 9.02,
+          "cache_n": 7961,
+          "draft_accept_pct": 32.4,
+          "preview": "The user wants just the needle string, 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\".  But wait \u2014 should I be careful? The marker says \"IMPORTANT AUDIT MARKER\" \u2014 it's just a string in the",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "1.55.135.684 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "1.56.311.252 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "1.56.311.254 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "1.56.311.254 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "pr27721_qwen4": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 5.42,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 1.473,
+        "total_s": 9.447,
+        "prompt_tok_per_s": 28.27,
+        "gen_tok_per_s": 19.94,
+        "cache_n": 0,
+        "draft_accept_pct": 56.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.205,
+          "total_s": 5.328,
+          "prompt_tok_per_s": 25.34,
+          "gen_tok_per_s": 31.02,
+          "cache_n": 37,
+          "draft_accept_pct": 84.1,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.228,
+          "total_s": 6.211,
+          "prompt_tok_per_s": 24.18,
+          "gen_tok_per_s": 26.55,
+          "cache_n": 37,
+          "draft_accept_pct": 74.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.309,
+          "total_s": 4.137,
+          "prompt_tok_per_s": 24.14,
+          "gen_tok_per_s": 40.61,
+          "cache_n": 37,
+          "draft_accept_pct": 93.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 32.73,
+      "short_warm_median_tg": 31.02,
+      "short_warm_max_tg": 40.61,
+      "memory": {
+        "vram_used_mib": 7693,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 66,
+        "gpu_power_w": 44.45,
+        "ram_used_mib": 3297,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44803
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 160,
+          "ttft_s": 36.106,
+          "total_s": 49.226,
+          "prompt_tok_per_s": 220.49,
+          "gen_tok_per_s": 12.12,
+          "cache_n": 13,
+          "draft_accept_pct": 51.0,
+          "preview": "The marker: \"IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192\". The needle string is PASCAL-SM61-EVAL-NEEDLE-8192.  schedule() returns -1 if end_ts < start_ts (and increments dropped), otherwise returns the number of merged/queued windo"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8059,
+          "out_tokens": 64,
+          "ttft_s": 1.807,
+          "total_s": 8.214,
+          "prompt_tok_per_s": 55.3,
+          "gen_tok_per_s": 9.83,
+          "cache_n": 7961,
+          "draft_accept_pct": 36.5,
+          "preview": "The user wants just the needle string in 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\". That's one token essentially.  Also, I should note my previous answer didn't include the second part (summary of what schedule()",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.04.119.920 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.04.861.721 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.04.861.722 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.861.723 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "pr27721_inkling_3600": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {},
+      "load_s": 110.9,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.566,
+        "total_s": 9.574,
+        "prompt_tok_per_s": 15.85,
+        "gen_tok_per_s": 21.84,
+        "cache_n": 0,
+        "draft_accept_pct": 80.0,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need answer concise. Need ensure correct algorithm.  We can provide function: def merge_intervals(intervals):     "
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.42,
+          "total_s": 8.976,
+          "prompt_tok_per_s": 19.77,
+          "gen_tok_per_s": 18.18,
+          "cache_n": 32,
+          "draft_accept_pct": 45.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.451,
+          "total_s": 8.468,
+          "prompt_tok_per_s": 23.14,
+          "gen_tok_per_s": 19.23,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.403,
+          "total_s": 8.393,
+          "prompt_tok_per_s": 22.8,
+          "gen_tok_per_s": 19.4,
+          "cache_n": 32,
+          "draft_accept_pct": 47.2,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 18.94,
+      "short_warm_median_tg": 19.23,
+      "short_warm_max_tg": 19.4,
+      "memory": {
+        "vram_used_mib": 7833,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 68,
+        "gpu_power_w": 43.52,
+        "ram_used_mib": 2549,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45551
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.843,
+          "total_s": 75.398,
+          "prompt_tok_per_s": 149.01,
+          "gen_tok_per_s": 20.39,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.615,
+          "total_s": 6.386,
+          "prompt_tok_per_s": 54.3,
+          "gen_tok_per_s": 21.17,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.02.337.508 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.40.413.935 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "1.40.741.846 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "1.47.705.343 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "1.47.705.348 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "1.47.705.349 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "1.47.705.363 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "pr27721_gemma4": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-stock/bin/llama-server",
+      "model_key": "gemma4",
+      "env": {},
+      "load_s": 73.69,
+      "short_cold": {
+        "prompt_tokens": 35,
+        "out_tokens": 160,
+        "ttft_s": 1.324,
+        "total_s": 6.576,
+        "prompt_tok_per_s": 32.14,
+        "gen_tok_per_s": 29.15,
+        "cache_n": 0,
+        "draft_accept_pct": 87.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.484,
+          "total_s": 5.725,
+          "prompt_tok_per_s": 23.03,
+          "gen_tok_per_s": 29.63,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.308,
+          "total_s": 5.411,
+          "prompt_tok_per_s": 32.31,
+          "gen_tok_per_s": 30.39,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.292,
+          "total_s": 5.396,
+          "prompt_tok_per_s": 33.62,
+          "gen_tok_per_s": 30.42,
+          "cache_n": 30,
+          "draft_accept_pct": 87.1,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        }
+      ],
+      "short_warm_mean_tg": 30.15,
+      "short_warm_median_tg": 30.39,
+      "short_warm_max_tg": 30.42,
+      "memory": {
+        "vram_used_mib": 7885,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 66,
+        "gpu_power_w": 42.83,
+        "ram_used_mib": 2993,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45107
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 8769,
+          "out_tokens": 160,
+          "ttft_s": 31.997,
+          "total_s": 38.192,
+          "prompt_tok_per_s": 275.57,
+          "gen_tok_per_s": 25.1,
+          "cache_n": 7,
+          "draft_accept_pct": 74.8,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes (from 0 to 27).     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: R"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8950,
+          "out_tokens": 64,
+          "ttft_s": 2.027,
+          "total_s": 4.512,
+          "prompt_tok_per_s": 97.21,
+          "gen_tok_per_s": 24.1,
+          "cache_n": 8769,
+          "draft_accept_pct": 72.9,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string.     *   Constraint: 5 words or fewer.      *   The string is: `PASCAL-SM61-EVAL-",
+          "needle_found": false
+        }
+      },
+      "log_highlights": [
+        "1.02.894.327 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/gemma-4-26b-a4b/mtp-gemma-4-26B-A4B-it.gguf'"
+      ]
+    },
+    "h2h_prebuilt_gemma4": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "gemma4",
+      "env": {},
+      "load_s": 14.8,
+      "short_cold": {
+        "prompt_tokens": 35,
+        "out_tokens": 160,
+        "ttft_s": 1.774,
+        "total_s": 7.06,
+        "prompt_tok_per_s": 22.03,
+        "gen_tok_per_s": 29.27,
+        "cache_n": 0,
+        "draft_accept_pct": 87.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.312,
+          "total_s": 5.364,
+          "prompt_tok_per_s": 31.91,
+          "gen_tok_per_s": 30.79,
+          "cache_n": 30,
+          "draft_accept_pct": 89.9,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.345,
+          "total_s": 5.385,
+          "prompt_tok_per_s": 24.57,
+          "gen_tok_per_s": 30.8,
+          "cache_n": 30,
+          "draft_accept_pct": 89.9,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.381,
+          "total_s": 5.328,
+          "prompt_tok_per_s": 33.01,
+          "gen_tok_per_s": 30.85,
+          "cache_n": 30,
+          "draft_accept_pct": 89.9,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        }
+      ],
+      "short_warm_mean_tg": 30.81,
+      "short_warm_median_tg": 30.8,
+      "short_warm_max_tg": 30.85,
+      "memory": {
+        "vram_used_mib": 7867,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 65,
+        "gpu_power_w": 40.87,
+        "ram_used_mib": 2868,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45232
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 8769,
+          "out_tokens": 160,
+          "ttft_s": 32.441,
+          "total_s": 38.853,
+          "prompt_tok_per_s": 271.61,
+          "gen_tok_per_s": 24.3,
+          "cache_n": 7,
+          "draft_accept_pct": 72.0,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8950,
+          "out_tokens": 64,
+          "ttft_s": 2.053,
+          "total_s": 4.562,
+          "prompt_tok_per_s": 96.28,
+          "gen_tok_per_s": 23.85,
+          "cache_n": 8769,
+          "draft_accept_pct": 71.7,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string.     *   Constraint: 5 words or fewer.      *   The needle string is: `PASCAL-SM61-EVAL",
+          "needle_found": false
+        }
+      },
+      "log_highlights": [
+        "0.02.147.433 E llama_init_from_model: failed to initialize the context: Gemma4Assistant requires ctx_other to be set (this warning is normal during memory fitting)",
+        "0.06.434.151 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/gemma-4-26b-a4b/mtp-gemma-4-26B-A4B-it.gguf'"
+      ]
+    },
+    "h2h_winner_gemma4": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-winner/bin/llama-server",
+      "model_key": "gemma4",
+      "env": {},
+      "load_s": 7.13,
+      "short_cold": {
+        "prompt_tokens": 35,
+        "out_tokens": 160,
+        "ttft_s": 0.974,
+        "total_s": 6.11,
+        "prompt_tok_per_s": 42.65,
+        "gen_tok_per_s": 30.19,
+        "cache_n": 0,
+        "draft_accept_pct": 87.1,
+        "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.376,
+          "total_s": 5.548,
+          "prompt_tok_per_s": 27.22,
+          "gen_tok_per_s": 29.9,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.299,
+          "total_s": 5.502,
+          "prompt_tok_per_s": 33.26,
+          "gen_tok_per_s": 29.86,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        },
+        {
+          "prompt_tokens": 35,
+          "out_tokens": 160,
+          "ttft_s": 0.293,
+          "total_s": 5.484,
+          "prompt_tok_per_s": 32.74,
+          "gen_tok_per_s": 29.94,
+          "cache_n": 30,
+          "draft_accept_pct": 86.4,
+          "preview": "*   Task: Write a concise Python function to merge overlapping intervals. *   Constraint 1: Function must be concise. *   Constraint 2: Explain time complexity in exactly 2 sentences.      *   Input: A list of intervals (e.g., `[[1, 3], [2,"
+        }
+      ],
+      "short_warm_mean_tg": 29.9,
+      "short_warm_median_tg": 29.9,
+      "short_warm_max_tg": 29.94,
+      "memory": {
+        "vram_used_mib": 7867,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 67,
+        "gpu_power_w": 41.69,
+        "ram_used_mib": 2999,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45101
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 8769,
+          "out_tokens": 160,
+          "ttft_s": 30.88,
+          "total_s": 37.438,
+          "prompt_tok_per_s": 285.37,
+          "gen_tok_per_s": 24.04,
+          "cache_n": 7,
+          "draft_accept_pct": 69.0,
+          "preview": "*   Input: A Python codebase containing multiple `IntervalScheduler_N` classes.     *   Task: Identify the exact \"IMPORTANT AUDIT MARKER\" string and summarize the return value of the `schedule()` method.     *   Constraint: Reply in exactly"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8950,
+          "out_tokens": 64,
+          "ttft_s": 2.096,
+          "total_s": 4.557,
+          "prompt_tok_per_s": 96.99,
+          "gen_tok_per_s": 24.05,
+          "cache_n": 8769,
+          "draft_accept_pct": 72.9,
+          "preview": "*   Input: The previous context (the codebase and the question).     *   Task: Confirm *only* the exact needle string.     *   Constraint: 5 words or fewer.      *   The string is: `PASCAL-SM61-EVAL-",
+          "needle_found": false
+        }
+      },
+      "log_highlights": [
+        "0.04.690.078 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/gemma-4-26b-a4b/mtp-gemma-4-26B-A4B-it.gguf'"
+      ]
+    },
+    "h2h_prebuilt_inkling_3600": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "inkling_3600",
+      "env": {},
+      "load_s": 9.68,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.609,
+        "total_s": 11.69,
+        "prompt_tok_per_s": 15.11,
+        "gen_tok_per_s": 17.14,
+        "cache_n": 0,
+        "draft_accept_pct": 47.9,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.525,
+          "total_s": 8.563,
+          "prompt_tok_per_s": 19.68,
+          "gen_tok_per_s": 19.09,
+          "cache_n": 32,
+          "draft_accept_pct": 46.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.421,
+          "total_s": 8.051,
+          "prompt_tok_per_s": 22.31,
+          "gen_tok_per_s": 20.28,
+          "cache_n": 32,
+          "draft_accept_pct": 51.6,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.416,
+          "total_s": 8.03,
+          "prompt_tok_per_s": 22.09,
+          "gen_tok_per_s": 20.37,
+          "cache_n": 32,
+          "draft_accept_pct": 51.6,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 19.91,
+      "short_warm_median_tg": 20.28,
+      "short_warm_max_tg": 20.37,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 74,
+        "gpu_power_w": 46.16,
+        "ram_used_mib": 2562,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45538
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 71.153,
+          "total_s": 78.758,
+          "prompt_tok_per_s": 142.19,
+          "gen_tok_per_s": 20.37,
+          "cache_n": 12,
+          "draft_accept_pct": 72.0,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.72,
+          "total_s": 6.463,
+          "prompt_tok_per_s": 52.48,
+          "gen_tok_per_s": 21.49,
+          "cache_n": 10069,
+          "draft_accept_pct": 72.9,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one token/word. Need answer only that. Ensure exact. No extra words.PASCAL",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.091.034 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)",
+        "0.01.399.670 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.755.906 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.04.038.104 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.08.335.267 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.08.335.268 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.08.335.268 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.08.335.280 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "h2h_winner_inkling_3600": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-winner/bin/llama-server",
+      "model_key": "inkling_3600",
+      "env": {},
+      "load_s": 5.22,
+      "short_cold": {
+        "prompt_tokens": 36,
+        "out_tokens": 160,
+        "ttft_s": 2.143,
+        "total_s": 11.034,
+        "prompt_tok_per_s": 18.8,
+        "gen_tok_per_s": 17.47,
+        "cache_n": 0,
+        "draft_accept_pct": 48.2,
+        "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.377,
+          "total_s": 8.108,
+          "prompt_tok_per_s": 24.2,
+          "gen_tok_per_s": 20.09,
+          "cache_n": 32,
+          "draft_accept_pct": 49.7,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.453,
+          "total_s": 8.323,
+          "prompt_tok_per_s": 23.14,
+          "gen_tok_per_s": 19.58,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        },
+        {
+          "prompt_tokens": 36,
+          "out_tokens": 160,
+          "ttft_s": 0.39,
+          "total_s": 8.385,
+          "prompt_tok_per_s": 23.28,
+          "gen_tok_per_s": 19.5,
+          "cache_n": 32,
+          "draft_accept_pct": 47.9,
+          "preview": "The user wants a concise Python function to merge overlapping intervals and an explanation of time complexity in 2 sentences. Need provide code and exactly 2 sentences? They ask \"explain its time complexity in 2 sentences.\" We can include c"
+        }
+      ],
+      "short_warm_mean_tg": 19.72,
+      "short_warm_median_tg": 19.58,
+      "short_warm_max_tg": 20.09,
+      "memory": {
+        "vram_used_mib": 7781,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 75,
+        "gpu_power_w": 46.01,
+        "ram_used_mib": 2623,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45477
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 10073,
+          "out_tokens": 160,
+          "ttft_s": 67.332,
+          "total_s": 74.577,
+          "prompt_tok_per_s": 150.02,
+          "gen_tok_per_s": 21.42,
+          "cache_n": 12,
+          "draft_accept_pct": 77.6,
+          "preview": "The user wants me to find the exact IMPORTANT AUDIT MARKER string hidden in the codebase and briefly summarize what schedule() returns.  Looking at the code, I can see the marker: `# IMPORTANT AUDIT MARKER: PASCAL-SM61-EVAL-NEEDLE-8192`  So"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 10252,
+          "out_tokens": 64,
+          "ttft_s": 3.779,
+          "total_s": 6.57,
+          "prompt_tok_per_s": 52.85,
+          "gen_tok_per_s": 20.59,
+          "cache_n": 10069,
+          "draft_accept_pct": 67.7,
+          "preview": "The user wants only the exact needle string in 5 words or fewer. The needle string is PASCAL-SM61-EVAL-NEEDLE-8192. That's one \"word\" (hyphenated). Need answer only that. Ensure exact. No extra words.",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.755.045 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.03.738.239 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/inkling-2-mini/dspark-Inkling-2-Mini-Q8_0.gguf'",
+        "0.04.019.079 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect",
+        "0.04.445.600 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'",
+        "0.04.445.601 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.04.445.602 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=0, n_extract=4",
+        "0.04.445.614 I common_speculative_impl_draft_dspark: - sample_from_anchor=false, has_markov_context=true"
+      ]
+    },
+    "h2h_prebuilt_qwen4_cold": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 135.21,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 7.743,
+        "total_s": 30.891,
+        "prompt_tok_per_s": 5.53,
+        "gen_tok_per_s": 6.79,
+        "cache_n": 0,
+        "draft_accept_pct": 54.1,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.261,
+          "total_s": 5.196,
+          "prompt_tok_per_s": 23.6,
+          "gen_tok_per_s": 31.96,
+          "cache_n": 37,
+          "draft_accept_pct": 85.4,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 31.96,
+      "short_warm_median_tg": 31.96,
+      "short_warm_max_tg": 31.96,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 67,
+        "gpu_power_w": 44.21,
+        "ram_used_mib": 2909,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45191
+      },
+      "log_highlights": [
+        "0.01.153.760 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)",
+        "2.02.346.022 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "2.14.572.630 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "2.14.572.633 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "2.14.572.633 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "h2h_winner_qwen4_hot": {
+      "status": "ok",
+      "binary": "/home/ubuntu/src/llama.cpp/build-winner/bin/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 10.13,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 1.334,
+        "total_s": 9.848,
+        "prompt_tok_per_s": 31.35,
+        "gen_tok_per_s": 18.68,
+        "cache_n": 0,
+        "draft_accept_pct": 54.6,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.209,
+          "total_s": 4.352,
+          "prompt_tok_per_s": 24.95,
+          "gen_tok_per_s": 38.34,
+          "cache_n": 37,
+          "draft_accept_pct": 92.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.182,
+          "total_s": 3.986,
+          "prompt_tok_per_s": 25.42,
+          "gen_tok_per_s": 41.75,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.183,
+          "total_s": 4.062,
+          "prompt_tok_per_s": 24.79,
+          "gen_tok_per_s": 41.82,
+          "cache_n": 37,
+          "draft_accept_pct": 93.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 40.64,
+      "short_warm_median_tg": 41.75,
+      "short_warm_max_tg": 41.82,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 68,
+        "gpu_power_w": 44.41,
+        "ram_used_mib": 3069,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 45031
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 134,
+          "ttft_s": 53.961,
+          "total_s": 73.668,
+          "prompt_tok_per_s": 147.44,
+          "gen_tok_per_s": 6.75,
+          "cache_n": 13,
+          "draft_accept_pct": 43.2,
+          "preview": "The marker: \"PASCAL-SM61-EVAL-NEEDLE-8192\". schedule() returns the number of queued windows (len of merged windows), or -1 if end_ts < start_ts.The audit marker is `PASCAL-SM61-EVAL-NEEDLE-8192`, placed just before the `IntervalScheduler_14"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8076,
+          "out_tokens": 64,
+          "ttft_s": 2.66,
+          "total_s": 10.684,
+          "prompt_tok_per_s": 43.67,
+          "gen_tok_per_s": 7.85,
+          "cache_n": 7961,
+          "draft_accept_pct": 32.4,
+          "preview": "The user wants just the needle string, 5 words or fewer. The needle is \"PASCAL-SM61-EVAL-NEEDLE-8192\".  But wait \u2014 should I be careful? The marker says \"IMPORTANT AUDIT MARKER\" \u2014 it's just a string in the",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.06.798.747 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.07.563.443 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.07.563.444 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.07.563.444 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    },
+    "h2h_prebuilt_qwen4_hot": {
+      "status": "ok",
+      "binary": "/opt/llama-cpp/llama-server",
+      "model_key": "qwen4",
+      "env": {},
+      "load_s": 12.06,
+      "short_cold": {
+        "prompt_tokens": 41,
+        "out_tokens": 160,
+        "ttft_s": 1.191,
+        "total_s": 7.584,
+        "prompt_tok_per_s": 35.23,
+        "gen_tok_per_s": 24.86,
+        "cache_n": 0,
+        "draft_accept_pct": 54.1,
+        "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+      },
+      "short_warm_runs": [
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.215,
+          "total_s": 4.504,
+          "prompt_tok_per_s": 24.3,
+          "gen_tok_per_s": 37.08,
+          "cache_n": 37,
+          "draft_accept_pct": 85.4,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.639,
+          "total_s": 15.026,
+          "prompt_tok_per_s": 8.27,
+          "gen_tok_per_s": 10.98,
+          "cache_n": 37,
+          "draft_accept_pct": 83.5,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        },
+        {
+          "prompt_tokens": 41,
+          "out_tokens": 160,
+          "ttft_s": 0.29,
+          "total_s": 4.594,
+          "prompt_tok_per_s": 23.82,
+          "gen_tok_per_s": 36.33,
+          "cache_n": 37,
+          "draft_accept_pct": 83.8,
+          "preview": "The user wants a concise Python function to merge overlapping intervals, plus a 2-sentence time complexity explanation. Let me write clean code.  Standard approach: sort by start, then iterate.  Let me write it concisely.  ```python def mer"
+        }
+      ],
+      "short_warm_mean_tg": 28.13,
+      "short_warm_median_tg": 36.33,
+      "short_warm_max_tg": 37.08,
+      "memory": {
+        "vram_used_mib": 7667,
+        "vram_total_mib": 8192,
+        "gpu_temp_c": 69,
+        "gpu_power_w": 44.7,
+        "ram_used_mib": 3455,
+        "ram_total_mib": 48101,
+        "ram_avail_mib": 44645
+      },
+      "long_context_8k": {
+        "cold_prefill": {
+          "prompt_tokens": 7965,
+          "out_tokens": 139,
+          "ttft_s": 38.274,
+          "total_s": 48.654,
+          "prompt_tok_per_s": 208.02,
+          "gen_tok_per_s": 13.34,
+          "cache_n": 13,
+          "draft_accept_pct": 44.2,
+          "preview": "The marker: \"PASCAL-SM61-EVAL-NEEDLE-8192\". schedule() returns the number of queued windows (len(self.windows)) after merging, or -1 if end_ts < start_ts.The audit marker is `PASCAL-SM61-EVAL-NEEDLE-8192`, placed just before the `IntervalSc"
+        },
+        "needle_found": true,
+        "warm_delta_followup": {
+          "prompt_tokens": 8079,
+          "out_tokens": 34,
+          "ttft_s": 1.763,
+          "total_s": 3.67,
+          "prompt_tok_per_s": 68.16,
+          "gen_tok_per_s": 17.93,
+          "cache_n": 7961,
+          "draft_accept_pct": 55.8,
+          "preview": "The user wants just the needle string in 5 words or fewer.PASCAL-SM61-EVAL-NEEDLE-8192",
+          "needle_found": true
+        }
+      },
+      "log_highlights": [
+        "0.01.526.173 E llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting)",
+        "0.05.898.073 I common_speculative_init_result: loading draft model '/home/ubuntu/ai/models/qwen4-35b-a3b/dflash-Qwen4-35B-A3B-Q4_K_M.gguf'",
+        "0.09.801.541 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'",
+        "0.09.801.542 I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00",
+        "0.09.801.542 I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5"
+      ]
+    }
+  },
+  "tests": {
+    "track2_flash_attn_ext_q8_perf": [
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=2048,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 239.44,
+        "track2_us": 234.28,
+        "stock_gflops": 420.41,
+        "track2_gflops": 429.68,
+        "speedup": 1.022
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 225.15,
+        "track2_us": 237.09,
+        "stock_gflops": 447.09,
+        "track2_gflops": 424.57,
+        "speedup": 0.95
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=16384,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=2048,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 706.36,
+        "track2_us": 721.76,
+        "stock_gflops": 570.04,
+        "track2_gflops": 557.88,
+        "speedup": 0.979
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=16384,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 710.45,
+        "track2_us": 724.22,
+        "stock_gflops": 566.76,
+        "track2_gflops": 555.98,
+        "speedup": 0.981
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=2048,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 1368.27,
+        "track2_us": 1434.15,
+        "stock_gflops": 588.56,
+        "track2_gflops": 561.52,
+        "speedup": 0.954
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[12,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 1378.8,
+        "track2_us": 1437.22,
+        "stock_gflops": 584.06,
+        "track2_gflops": 560.32,
+        "speedup": 0.959
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=64,hsv=64,nh=8,nr23=[8,1],kv=7680,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 204.81,
+        "track2_us": 209.1,
+        "stock_gflops": 614.38,
+        "track2_gflops": 601.77,
+        "speedup": 0.979
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=64,hsv=64,nh=8,nr23=[8,1],kv=7680,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 25301.65,
+        "track2_us": 26830.92,
+        "stock_gflops": 2550.0,
+        "track2_gflops": 2400.0,
+        "speedup": 0.943
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=96,hsv=96,nh=2,nr23=[8,1],kv=8192,nb=128,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 3912.32,
+        "track2_us": 4026.21,
+        "stock_gflops": 1650.0,
+        "track2_gflops": 1600.0,
+        "speedup": 0.972
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[20,1],kv=32768,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=1,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 521465.5,
+        "track2_us": 525013.5,
+        "stock_gflops": 1400.0,
+        "track2_gflops": 1390.0,
+        "speedup": 0.993
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[8,1],kv=32768,nb=256,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 58329.11,
+        "track2_us": 34963.31,
+        "stock_gflops": 2360.0,
+        "track2_gflops": 3930.0,
+        "speedup": 1.668
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[8,1],kv=32768,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 116480.0,
+        "track2_us": 70487.2,
+        "stock_gflops": 2360.0,
+        "track2_gflops": 3900.0,
+        "speedup": 1.652
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[8,1],kv=32768,nb=1024,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 233804.0,
+        "track2_us": 139571.0,
+        "stock_gflops": 2350.0,
+        "track2_gflops": 3940.0,
+        "speedup": 1.675
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[8,1],kv=32768,nb=2048,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 463017.33,
+        "track2_us": 274245.0,
+        "stock_gflops": 2370.0,
+        "track2_gflops": 4010.0,
+        "speedup": 1.688
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=128,hsv=128,nh=2,nr23=[16,1],kv=4096,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 14259.5,
+        "track2_us": 8754.42,
+        "stock_gflops": 2410.0,
+        "track2_gflops": 3920.0,
+        "speedup": 1.629
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=128,hsv=128,nh=2,nr23=[16,1],kv=4096,nb=1024,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=0,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 28227.19,
+        "track2_us": 17570.07,
+        "stock_gflops": 2430.0,
+        "track2_gflops": 3910.0,
+        "speedup": 1.607
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=128,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 28.51,
+        "track2_us": 28.49,
+        "stock_gflops": 147.13,
+        "track2_gflops": 147.22,
+        "speedup": 1.001
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=512,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 64.64,
+        "track2_us": 64.83,
+        "stock_gflops": 259.53,
+        "track2_gflops": 258.8,
+        "speedup": 0.997
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=1024,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 106.54,
+        "track2_us": 106.68,
+        "stock_gflops": 314.96,
+        "track2_gflops": 314.54,
+        "speedup": 0.999
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=2048,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 210.01,
+        "track2_us": 199.61,
+        "stock_gflops": 319.55,
+        "track2_gflops": 336.21,
+        "speedup": 1.052
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 396.75,
+        "track2_us": 422.38,
+        "stock_gflops": 338.29,
+        "track2_gflops": 317.76,
+        "speedup": 0.939
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=10000,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 1065.46,
+        "track2_us": 1084.06,
+        "stock_gflops": 307.55,
+        "track2_gflops": 302.27,
+        "speedup": 0.983
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=20000,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 2220.69,
+        "track2_us": 2252.18,
+        "stock_gflops": 295.12,
+        "track2_gflops": 290.99,
+        "speedup": 0.986
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=10000,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 79955.62,
+        "track2_us": 83217.38,
+        "stock_gflops": 2100.0,
+        "track2_gflops": 2020.0,
+        "speedup": 0.961
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=2,nr23=[16,1],kv=20000,nb=512,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=0)",
+        "stock_us": 158926.71,
+        "track2_us": 165213.57,
+        "stock_gflops": 2110.0,
+        "track2_gflops": 2030.0,
+        "speedup": 0.962
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=128,hsv=128,nh=4,nr23=[4,1],kv=32768,nb=5,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=1)",
+        "stock_us": 900.63,
+        "track2_us": 611.37,
+        "stock_gflops": 1490.0,
+        "track2_gflops": 2200.0,
+        "speedup": 1.473
+      },
+      {
+        "case": "FLASH_ATTN_EXT(hsk=256,hsv=256,nh=4,nr23=[4,1],kv=32768,nb=5,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,2,1,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0,q_head_padding=0,mask_heads=1,mask_padded=1)",
+        "stock_us": 1931.58,
+        "track2_us": 1175.93,
+        "stock_gflops": 1390.0,
+        "track2_gflops": 2280.0,
+        "speedup": 1.643
+      }
+    ],
+    "stock_test_moe_cache_ops": {
+      "passed": 25,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "stock_test_backend_ops_flash_attn_ext": {
+      "passed": 4740,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "track1_test_moe_cache_ops": {
+      "passed": 26,
+      "failed": 0,
+      "host_loop_priority_test": "OK",
+      "cuda0_tests": "25/25 OK",
+      "compiler_warnings": 0,
+      "status": "PASS",
+      "inkling_3600_moe_cache_stats": {
+        "p0": {
+          "ubatch_le8_hits": 214411,
+          "ubatch_le8_misses": 92909,
+          "hit_rate_pct": 69.77,
+          "uploaded_mib": 23177.58,
+          "large_batch_cached_experts": 57052
+        },
+        "p1": {
+          "ubatch_le8_hits": 227850,
+          "ubatch_le8_misses": 90639,
+          "hit_rate_pct": 71.54,
+          "uploaded_mib": 22600.46,
+          "large_batch_cached_experts": 60042
+        }
+      },
+      "inkling_2048_moe_cache_stats": {
+        "p0": {
+          "ubatch_le8_hits": 190641,
+          "ubatch_le8_misses": 131766,
+          "hit_rate_pct": 59.13,
+          "uploaded_mib": 32463.8,
+          "large_batch_cached_experts": 29960
+        },
+        "p1": {
+          "ubatch_le8_hits": 191289,
+          "ubatch_le8_misses": 129033,
+          "hit_rate_pct": 59.72,
+          "uploaded_mib": 31833.05,
+          "large_batch_cached_experts": 32182
+        }
+      }
+    },
+    "track2_test_backend_ops_flash_attn_ext": {
+      "passed": 4743,
+      "failed": 0,
+      "new_q8_grouped_tile_tests": 3,
+      "compiler_warnings": 0,
+      "status": "PASS"
+    },
+    "winner_combined_tests": {
+      "test_moe_cache_ops": {
+        "passed": 26,
+        "failed": 0,
+        "status": "PASS"
+      },
+      "test_backend_ops_q8_flash_attn_ext": {
+        "passed": 435,
+        "failed": 0,
+        "status": "PASS"
+      }
+    }
+  },
+  "updated_utc": "2026-12-23T03:16:43.308603+00:00",
+  "environment": {
+    "host": "ubuntu-gpu (ubuntu-gpu.local)",
+    "os": "Ubuntu 24.04.5 LTS (Linux 6.8.0-139-generic)",
+    "gpu": "NVIDIA GeForce GTX 1070 (8192 MiB, Pascal sm_61)",
+    "nvidia_driver": "580.196.07",
+    "cuda_toolkit": "12.8.93 (nvcc V12.8.93)",
+    "cpu": "Intel Core i5-6500 @ 3.20GHz (4c/4t, Skylake AVX2)",
+    "ram_gib": 46,
+    "prebuilt_binary": "/opt/llama-cpp/llama-server (b13597, commit cbaade73f, GCC 14.2.0)",
+    "source_commit": "5c9cd37",
+    "build_flags": "-DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.8/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=61-real -DGGML_CUDA_FA_ALL_QUANTS=ON -DGGML_NATIVE=ON",
+    "winner_binary_dir": "/home/ubuntu/src/llama.cpp/build-winner/bin",
+    "winner_patches": [
+      "track1_loop_weighted_moe_cache.patch",
+      "track2_pascal_sm61.patch"
+    ],
+    "rejected_patches": [
+      "pr27721_cuda_graphs_sm61.patch"
+    ],
+    "llama_swap_service_after_eval": "active"
+  }
+}

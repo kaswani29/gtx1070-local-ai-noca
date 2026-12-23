@@ -7,7 +7,7 @@
     "cpu": "Intel Core i5-6500 (4c/4t)",
     "ram": "48 GB DDR4-2133",
     "os": "Ubuntu 24.04.5 LTS Headless (0 MiB GUI VRAM)",
-    "stack": "Native llama.cpp b13597 + llama-swap v285",
+    "stack": "Native llama.cpp build-winner (5c9cd37 + native sm_61 + Skylake AVX2 + Track 1 Loop MoE Cache + Track 2 fattn-tile DP4A) + llama-swap v285",
     "reference_client": "Apple M4 Mac mini (24 GB Unified Memory)"
   },
   "results_dir_default": "/Users/macmini/local_model/results",
@@ -25,7 +25,7 @@
       "draft_method": "draft-dflash",
       "draft_accept_pct": 71.5,
       "baseline_tok_s": 20.36,
-      "optimized_tok_s": 33.34,
+      "optimized_tok_s": 40.64,
       "baseline_vram_mib": 4269,
       "optimized_vram_mib": 7667,
       "gpu_power_w": 44.21,
@@ -101,9 +101,18 @@
         {
           "track": "bonus",
           "label": "+ngram-cache",
-          "sublabel": "dflash+ngram (85% acc)",
+          "sublabel": "dflash+ngram",
           "tok_s": 33.34,
           "vram_mib": 7667,
+          "kind": "step"
+        },
+        {
+          "track": "build-winner",
+          "label": "build-winner",
+          "sublabel": "61-real + DP4A",
+          "flags": "5c9cd37 native sm_61 + Skylake AVX2 + Track 1/2 + -lm none (41.82 peak warm; 13.54 honest novel)",
+          "tok_s": 40.64,
+          "vram_mib": 7711,
           "kind": "best"
         }
       ]
@@ -232,7 +241,7 @@
         {
           "track": "bonus",
           "label": "+cpu-share 0.95",
-          "sublabel": "cache 3600+dspark+0.95",
+          "sublabel": "cpu-share 0.95",
           "tok_s": 20.05,
           "vram_mib": 7781,
           "kind": "best"

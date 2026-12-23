@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">    <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#111827"/>  </linearGradient>
+</defs>
+<rect width="1280" height="790" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+<text x="36" y="46" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">Honest Novel-Prompt Benchmarks on build-winner (GTX 1070 8 GB, sm_61)</text>
+<text x="36" y="72" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5">3 genuinely distinct coding/reasoning prompts (intervals, SQL 7d DAU, asyncio pool) — ZERO repeats — plus 8K/6K long-context needle test</text>
+<rect x="920" y="24" width="328" height="36" rx="18" fill="#0F2E24" stroke="#10B981" stroke-width="1.2"/>
+<text x="1084" y="47" text-anchor="middle" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">5c9cd37 · 61-real · Track 1 + Track 2</text>
+<rect x="32" y="96" width="595" height="610" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="52" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">A. Qwen4-35B-A3B Ablation: -lm auto vs -lm none vs -ncmoe 33</text>
+<text x="52" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12">In-graph MoE cache (-lm none) + stacked dflash,ngram-cache wins every metric</text>
+<rect x="52" y="160" width="12" height="12" rx="3" fill="#34D399"/><text x="70" y="170" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Novel 3-Prompt Mean (tok/s)</text><rect x="267" y="160" width="12" height="12" rx="3" fill="#38BDF8"/><text x="285" y="170" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">8K Long-Context Decode (tok/s)</text>
+<line x1="54.0" y1="186" x2="54.0" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="54.0" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">0</text>
+<line x1="173.4" y1="186" x2="173.4" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="173.4" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">5</text>
+<line x1="292.9" y1="186" x2="292.9" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="292.9" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">10</text>
+<line x1="412.3" y1="186" x2="412.3" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="412.3" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">15</text>
+<text x="269.0" y="694" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Decode Throughput (tok/s, higher is better)</text>
+<text x="54" y="200" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Arm E: -lm auto + dflash,ngram</text>
+<text x="607" y="200" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">8K pp: 144 tok/s</text>
+<rect x="54" y="210" width="154.3" height="20" rx="4" fill="#64748B"/>
+<text x="216.3" y="224" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">6.46 tok/s novel</text>
+<rect x="54" y="236" width="192.3" height="18" rx="4" fill="#0284C7" fill-opacity="0.88"/>
+<text x="254.3" y="249" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">8.05 tok/s @ 8K</text>
+<text x="54" y="294" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Arm B: -lm none + dflash</text>
+<text x="607" y="294" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">8K pp: 166 tok/s</text>
+<rect x="54" y="304" width="182.5" height="20" rx="4" fill="#64748B"/>
+<text x="244.5" y="318" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">7.64 tok/s novel</text>
+<rect x="54" y="330" width="130.9" height="18" rx="4" fill="#0284C7" fill-opacity="0.88"/>
+<text x="192.9" y="343" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">5.48 tok/s @ 8K</text>
+<text x="54" y="388" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Arm C: -ncmoe 33 -lm none</text>
+<text x="607" y="388" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">8K pp: 296 tok/s</text>
+<rect x="54" y="398" width="227.2" height="20" rx="4" fill="#38BDF8"/>
+<text x="289.2" y="412" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">9.51 tok/s novel</text>
+<rect x="54" y="424" width="162.2" height="18" rx="4" fill="#0284C7" fill-opacity="0.88"/>
+<text x="224.2" y="437" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">6.79 tok/s @ 8K</text>
+<text x="54" y="482" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Arm A: -lm auto + dflash</text>
+<text x="607" y="482" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">8K pp: 230 tok/s</text>
+<rect x="54" y="492" width="255.4" height="20" rx="4" fill="#38BDF8"/>
+<text x="317.4" y="506" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">10.69 tok/s novel</text>
+<rect x="54" y="518" width="128.5" height="18" rx="4" fill="#0284C7" fill-opacity="0.88"/>
+<text x="190.5" y="531" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">5.38 tok/s @ 8K</text>
+<rect x="44" y="558" width="571" height="86" rx="8" fill="#0F2E24" fill-opacity="0.45" stroke="#10B981" stroke-width="1"/>
+<text x="54" y="576" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">Arm D: -lm none + dflash,ngram</text>
+<text x="607" y="576" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">8K pp: 286 tok/s</text>
+<rect x="54" y="586" width="323.5" height="20" rx="4" fill="#34D399"/>
+<text x="385.5" y="600" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">13.54 tok/s novel</text>
+<rect x="54" y="612" width="346.4" height="18" rx="4" fill="#22D3EE" fill-opacity="0.88"/>
+<text x="408.4" y="625" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.5">14.50 tok/s @ 8K</text>
+<rect x="648" y="96" width="600" height="610" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="668" y="126" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">B. All 4 Models: Honest Novel Speed &amp; -lm none + cpu-share Trap</text>
+<text x="668" y="146" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Gemma-4 leads novel prompts (28.1 tok/s); -lm none + cpu-share 0.95 traps NemoChonk (-72%)</text>
+<line x1="670.0" y1="172" x2="670.0" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="670.0" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">0</text>
+<line x1="801.2" y1="172" x2="801.2" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="801.2" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">10</text>
+<line x1="932.5" y1="172" x2="932.5" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="932.5" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">20</text>
+<line x1="1063.8" y1="172" x2="1063.8" y2="658" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1063.8" y="676" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11">30</text>
+<text x="880.0" y="694" text-anchor="middle" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5">Honest 3-Prompt Novel Mean Decode (tok/s)</text>
+<text x="670" y="190" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">Gemma-4-26B (-ncmoe 20, -lm none)</text>
+<text x="1228" y="190" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">WINNER · 328 tok/s 8.7K pp</text>
+<rect x="670" y="200" width="369.2" height="24" rx="5" fill="#34D399"/>
+<text x="1047.2" y="217" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">28.13 tok/s</text>
+<text x="1141.2" y="217" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[27.2–29.4]</text>
+<text x="670" y="270" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">Inkling-2-Mini (cpu-share 0.95, -lm auto)</text>
+<text x="1228" y="270" text-anchor="end" fill="#22D3EE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">WINNER · Track 1 Loop (20.6 @10K)</text>
+<rect x="670" y="280" width="242.0" height="24" rx="5" fill="#22D3EE"/>
+<text x="920.0" y="297" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">18.44 tok/s</text>
+<text x="1014.0" y="297" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[17.4–19.1]</text>
+<text x="670" y="350" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">Inkling-2-Mini (cpu-share 0.95, -lm none)</text>
+<text x="1228" y="350" text-anchor="end" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">10K regressed 20.6 -&gt; 10.4</text>
+<rect x="670" y="360" width="233.2" height="24" rx="5" fill="#F59E0B"/>
+<text x="911.2" y="377" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">17.77 tok/s</text>
+<text x="1005.2" y="377" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[15.6–19.6]</text>
+<text x="670" y="430" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">NemoChonk-95B (cpu-share 0.95, -lm auto)</text>
+<text x="1228" y="430" text-anchor="end" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">WINNER · 13.4 @5.7K</text>
+<rect x="670" y="440" width="184.0" height="24" rx="5" fill="#A78BFA"/>
+<text x="862.0" y="457" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">14.02 tok/s</text>
+<text x="956.0" y="457" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[13.1–14.9]</text>
+<rect x="660" y="494" width="576" height="70" rx="8" fill="#33111A" fill-opacity="0.65" stroke="#F43F5E" stroke-width="1"/>
+<text x="670" y="510" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">NemoChonk-95B (cpu-share 0.95, -lm none)</text>
+<text x="1228" y="510" text-anchor="end" fill="#FB7185" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">TRAP (-72% collapse!)</text>
+<rect x="670" y="520" width="50.9" height="24" rx="5" fill="#FB7185"/>
+<text x="728.9" y="537" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">3.88 tok/s</text>
+<text x="822.9" y="537" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[3.8–4.0]</text>
+<text x="670" y="590" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700">Qwen4-35B (cache 4G, -lm none, dflash+ng)</text>
+<text x="1228" y="590" text-anchor="end" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">WINNER · 286 pp / 14.5 @8K</text>
+<rect x="670" y="600" width="177.7" height="24" rx="5" fill="#34D399"/>
+<text x="855.7" y="617" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700">13.54 tok/s</text>
+<text x="949.7" y="617" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.5">[8.1–23.2]</text>
+<rect x="32" y="722" width="1216" height="48" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+<text x="50" y="743" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Key Takeaway:</text>
+<text x="148" y="743" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5">Use -lm none ONLY when --moe-cache-cpu-share is 0 (Qwen4: +110% novel / +80% 8K) or static -ncmoe (Gemma-4: 28.1 novel / 328 pp).</text>
+<text x="50" y="761" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.8">When --moe-cache-cpu-share 0.95 is active on a 4-core CPU (Inkling, NemoChonk), keep -lm auto to avoid 2-free-CPU carry contention &amp; CUDA_Host pinning overhead.</text>
+</svg>

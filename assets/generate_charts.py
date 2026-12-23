@@ -323,7 +323,7 @@ def build_chart1_baseline_vs_optimized(data: dict[str, Any], theme: dict[str, st
     )
     parts.append(
         f'<text x="48" y="80" fill="{theme["text_muted"]}" font-family="{FONT_SANS}" font-size="13">'
-        f'5 Multimodal Vision+Tool Models (26B–95B) · Ubuntu 24.04 Native llama.cpp b13597 · 48 GB DDR4-2133 · Median of 3 Warm Runs</text>'
+        f'5 Multimodal Vision+Tool Models (26B–95B) · Ubuntu 24.04 Native llama.cpp build-winner (5c9cd37 sm_61) · 48 GB DDR4-2133 · Median of 3 Warm Runs</text>'
     )
 
     # Top-right Legend

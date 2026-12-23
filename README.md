@@ -1,16 +1,19 @@
-# Reviving a 2016 GTX 1070 (8 GB) + 48 GB RAM PC into a 33 tok/s Headless Local AI & NVIDIA NOCA Server
+# Reviving a 2016 GTX 1070 (8 GB) + 48 GB RAM PC into a 40 tok/s (Warm) / 28 tok/s (Novel) Headless Local AI & NVIDIA NOCA Server
 
 Turn an old **2016 Pascal GPU (EVGA GTX 1070, 8 GB GDDR5)** + **48 GB DDR4-2133 RAM** desktop into a **100% native, headless Ubuntu 24.04.5 LTS** inference server running **late-2026 frontier MoE models (26B–95B)** over LAN — driving **coding agents** and **NVIDIA NOCA** (Open Computer Agent) desktop/browser automation from an **Apple M4 Mac mini**.
 
-> **Headline result:** After systematic optimization (`--no-mmproj-offload`, GPU MoE expert LRU caching via `--moe-cache-mib`, `--moe-cache-cpu-share 0.95`, static layer pinning `-ncmoe`, and speculative decoding with **stacked `draft-dflash,ngram-cache` / `draft-dspark` / `draft-mtp`**), a 10-year-old 8 GB GTX 1070 runs **`Qwen4-35B-A3B` at 33.34 tok/s** *(33.53 peak — **2.79× faster than a 24 GB Apple M4 Mac mini's 11.96 tok/s**)*, **`Gemma-4-26B-A4B-it` at 30.77 tok/s** *(and **24.5–26.9 tok/s** all the way out to **14.7K context**)*, **`Inkling-2-Mini` at 19.49 tok/s** *(20.05 peak — **2.28× speedup**)*, and a **95-billion-parameter multimodal MoE (`NemoChonk-Nano-95B-A7B`) at 14.91 tok/s** *(15.16 peak)* — all at **33–44 W GPU power**.
-
----
+> **Headline result (`build-winner`: custom `llama.cpp 5c9cd37` + native `sm_61` `61-real` + Skylake AVX2 + Track 1 Loop-Weighted MoE Cache + Track 2 Pascal `fattn-tile` DP4A):**
+> - **Warm-repeat peak speeds:** **`Qwen4-35B-A3B` hits 40.64 tok/s mean** *(41.82 peak — **3.40× faster than a 24 GB Apple M4 Mac mini's 11.96 tok/s**)*, **`Gemma-4-26B-A4B-it` hits 30.77 tok/s**, **`Inkling-2-Mini` hits 19.72–20.05 tok/s** *(and **21.42 tok/s at 10K** with Track 1 loop priority)*, and **95B `NemoChonk-Nano-95B-A7B` hits 14.91–15.16 tok/s** — all at **33–45 W GPU power**.
+> - **100% Honest Never-Repeated Novel-Prompt speeds (3 distinct coding/SQL/asyncio prompts, ZERO repeats!):** Because dynamic MoE caches + `ngram-cache` inflate warm-repeat benchmarks, we also measure strictly novel prompts. On novel prompts, **`Gemma-4-26B-A4B-it` (`-ncmoe 20 -lm none`) is the undisputed all-around king at 28.13 tok/s** *(+ **327.9 tok/s** 8.7K prefill / **23.9 tok/s** 8.7K decode)*, **`Inkling-2-Mini` (`-lm auto` + Track 1) sustains 18.44 tok/s novel & 20.63 tok/s at 10K**, **`NemoChonk-95B` (`-lm auto`) sustains 14.02 tok/s novel**, and **`Qwen4-35B-A3B` (`-lm none` in-graph MoE cache + `dflash,ngram-cache`) jumps 2.1× from 6.46 → 13.54 tok/s novel** *(+ **285.7 tok/s** 8K prefill / **14.50 tok/s** 8K decode)*.
 
 ---
 
 ## Visual Progression Charts
 
-### Baseline vs. Optimized Across All 5 Models (vs. Apple M4 Mac mini)
+### Honest Novel-Prompt & `-lm none` vs `-lm auto` Benchmarks (`build-winner`)
+![Honest Novel-Prompt Benchmarks](assets/chart4_novel_prompt_honest.png)
+
+### Baseline vs. Optimized Across All 5 Models (Warm Repeat vs. Apple M4 Mac mini)
 ![Baseline vs Optimized Benchmarks](assets/chart1_baseline_vs_optimized.png)
 
 ### Step-by-Step Optimization Waterfall (What Change Led to What Gain)
@@ -29,7 +32,7 @@ Turn an old **2016 Pascal GPU (EVGA GTX 1070, 8 GB GDDR5)** + **48 GB DDR4-2133 
 | **Memory** | **48 GB DDR4-2133** (`46 GiB` usable — `~780 MiB` idle!) | 24 GB Unified Memory |
 | **Storage / Net** | 2 TB Seagate HDD (`ST2000DM006`), Intel Wi-Fi 6 AX200 (`wlp4s0`) | macOS + Docker Desktop `29.8.2` |
 | **OS & Driver** | Fresh headless **Ubuntu 24.04.5 LTS Server** (`0 MiB` GUI VRAM) + proprietary **NVIDIA `580.196.07` (CUDA 13.0)** + Persistence Mode | macOS ARM64 |
-| **Inference Stack** | **100% Native** `/opt/llama-cpp/llama-server` (`llama.cpp b13597`, Docker purged!) + **`llama-swap v285`** (`http://ubuntu-gpu.local:8080/v1`) | **NVIDIA NOCA `v0.0.1`** + **OpenShell `v0.1.4`** (`noca router` `:8090` → `ubuntu-gpu.local:8080`) |
+| **Inference Stack** | **100% Native** `/opt/llama-cpp/llama-server` (**`build-winner`**: `llama.cpp 5c9cd37` + native `sm_61` `61-real` + Skylake AVX2 + Track 1 Loop-Weighted MoE Cache + Track 2 Pascal `fattn-tile` DP4A; `b13597` backed up at `/opt/llama-cpp-b13597.bak`) + **`llama-swap v285`** (`http://ubuntu-gpu.local:8080/v1`) | **NVIDIA NOCA `v0.0.1`** + **OpenShell `v0.1.4`** (`noca router` `:8090` → `ubuntu-gpu.local:8080`) |
 
 ---
 
@@ -78,6 +81,35 @@ Measured with [`benchmark_long_context.py`](benchmark_long_context.py) (syntheti
 
 ---
 
+## Custom `build-winner` (`5c9cd37` + Track 1 + Track 2) & Honest Novel-Prompt Benchmarks
+
+To eliminate PTX overhead, optimize Pascal `sm_61` Flash Attention, and fix looped-MoE cache eviction, we built and deployed **`build-winner`** directly to `/opt/llama-cpp/` (original `b13597` backed up at `/opt/llama-cpp-b13597.bak`):
+- **Native `61-real` + Skylake AVX2:** Compiled natively for Pascal `sm_61` and i5-6500 Skylake AVX2 (eliminating generic PTX JIT + dynamic CPU dispatch overhead).
+- **Track 1 — Loop-Weighted MoE Cache Priority (`src/llama-moe-cache.cpp`):** Prioritizes recurrent middle-loop experts on looped MoE architectures (`Inkling-2-Mini`: verified verbatim `MoE cache loop priority enabled for 20 layers on CUDA0`), pushing 10K decode from `20.26` → **`21.42 tok/s`** (`results/track4_1_2_gpu_eval.json`).
+- **Track 2 — Pascal `sm_61` `fattn-tile` DP4A (`ggml/src/ggml-cuda/fattn-tile.cuh`):** Accelerates Flash Attention on Pascal GPUs without Tensor Cores, pushing warm `Qwen4-35B-A3B` decode to **`40.64 tok/s`** (`41.82 peak`, vs `33.04` on prebuilt `b13597`) and `Gemma-4-26B` 8.7K prefill to **`327.94 tok/s`** (+20.5% over `b13597`!).
+
+### 100% Honest Never-Repeated Novel-Prompt Suite (`-lm auto` vs `-lm none` vs `-ncmoe 33`)
+
+Warm-repeat benchmarks can overstate dynamic MoE-cache models (`Qwen4-35B-A3B` hits `40.6 tok/s` repeating the same prompt because its hot experts stay pinned in VRAM). To measure **true real-world throughput**, [`benchmark_novel_winner.py`](benchmark_novel_winner.py) runs **3 completely distinct coding/reasoning prompts** (*Python interval merger*, *PostgreSQL rolling 7-day DAU window function*, *Python `asyncio` rate-limited worker pool with graceful `SIGINT` shutdown*) — **NEVER repeating a prompt** — followed by an 8K/6K needle-in-a-haystack + warm KV-delta turn ([`results/novel_prompt_winner.json`](results/novel_prompt_winner.json)):
+
+| Model & Arm (`build-winner`) | Key Flags | P1 Intervals | P2 SQL 7d DAU | P3 Asyncio Pool | **Novel Mean** | **Novel Median** | Long-Ctx Prefill (`pp`) | Long-Ctx Decode (`tg`) | Warm Delta (`tg` / TTFT) | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **`Qwen4-35B-A3B`** (Arm A) | `--moe-cache-mib 4000 -lm auto` + `dflash` | 19.14 | 6.32 | 6.60 | 10.69 | 6.60 | 229.78 *(8K)* | 5.38 | 8.03 / 1.86s | Baseline |
+| **`Qwen4-35B-A3B`** (Arm B) | `--moe-cache-mib 4000 -lm none` + `dflash` | 9.44 | 6.59 | 6.89 | 7.64 | 6.89 | 166.27 *(8K)* | 5.48 | 7.90 / 2.10s | No ngram hurts |
+| **`Qwen4-35B-A3B`** (Arm C) | `-ncmoe 33 -lm none` + `dflash` | 17.38 | 6.46 | 4.70 | 9.51 | 6.46 | **295.78** *(8K)* | 6.79 | 2.59 / 1.52s | Fast `pp`, slower `tg` |
+| **`Qwen4-35B-A3B`** (Arm E) | `--moe-cache-mib 4000 -lm auto` + `dflash,ngram` | 8.16 | 5.94 | 5.29 | 6.46 | 5.94 | 144.36 *(8K)* | 8.05 | 10.69 / 2.29s | No in-graph cache |
+| **`Qwen4-35B-A3B`** (**Arm D — Deployed**) | **`--moe-cache-mib 4000 -lm none` + `dflash,ngram`** | **23.20** | **9.35** | **8.08** | **13.54** | **9.35** | **285.71** *(8K)* | **14.50** | **14.90 / 1.36s** | **STRICT WINNER (+110% vs Arm E!)** |
+| **`Gemma-4-26B-A4B`** (**Deployed**) | **`-ncmoe 20 -lm none` + `draft-mtp`** | **29.43** | **27.22** | **27.75** | **28.13** | **27.75** | **327.94** *(8.7K)* | **23.91** | 17.45 / 1.77s | **NOVEL-PROMPT KING** |
+| **`Inkling-2-Mini`** (`-lm none`) | `--moe-cache-mib 3600 --moe-cache-cpu-share 0.95 -lm none` + `dspark` | 18.08 | 15.64 | 19.58 | 17.77 | 18.08 | 173.17 *(10K)* | 10.35 | 3.91 / 3.03s | **10K regressed (-50%)** |
+| **`Inkling-2-Mini`** (**Deployed**) | **`--moe-cache-mib 3600 --moe-cache-cpu-share 0.95 -lm auto` + `dspark`** | **17.41** | **19.08** | **18.82** | **18.44** | **18.82** | 148.01 *(10K)* | **20.63** | **18.48 / 3.50s** | **STRICT WINNER (Track 1 Loop)** |
+| **`NemoChonk-95B`** (`-lm none`) | `--moe-cache-mib 2400 --moe-cache-cpu-share 0.95 -lm none` | 3.81 | 3.87 | 3.96 | 3.88 | 3.87 | 160.92 *(5.7K)* | 5.24 | 1.82 / 2.26s | **CATASTROPHIC TRAP (-72%!)** |
+| **`NemoChonk-95B`** (**Deployed**) | **`--moe-cache-mib 2400 --moe-cache-cpu-share 0.95 -lm auto`** | **13.05** | **14.12** | **14.90** | **14.02** | **14.12** | 134.32 *(5.7K)* | **13.44** | **14.18 / 2.80s** | **STRICT WINNER (3.61× faster!)** |
+
+> **Why `-lm none` doubles `Qwen4` (+110% novel / +80% 8K) yet destroys `NemoChonk` (-72%) & `Inkling` 10K (-50%):**
+> Verified with `-lv 4` logs: `-lm none` disables `mmap` and allocates host MoE weights in pinned `CUDA_Host` memory (`19,549 MiB` for Qwen4), unlocking **in-graph MoE cache lookup & fill** (`"ubatches of up to 8 tokens look up and fill the cache within the graph"`). When `--moe-cache-cpu-share` is `0` (`Qwen4`) or static `-ncmoe` (`Gemma-4`), `-lm none` is a massive win. **However**, when `--moe-cache-cpu-share 0.95` is also active on a 4-core CPU (`-t 4`), the in-graph CPU `carry` path explicitly requires leaving 2 CPUs free and pinning 33+ GiB of `CUDA_Host` RAM on 95B creates severe host/PCIe contention — crashing `NemoChonk` from `14.02 → 3.88 tok/s` and halving `Inkling` 10K (`20.63 → 10.35 tok/s`). **Rule of thumb:** deploy `-lm none` on `Qwen4` and `Gemma-4`, and **keep `-lm auto`** on `Inkling` and `NemoChonk`!
+
+---
+
 ## Bonus Tuning Findings (`--moe-cache-cpu-share`, Stacked Speculation, NemoChonk MTP)
 
 We ran a strictly sequential 6-config sweep ([`benchmark_bonus_tuning.py`](benchmark_bonus_tuning.py) → [`results/bonus_tuning.json`](results/bonus_tuning.json)) to test three community-suggested knobs. Honest results — **we only deployed strict winners**:
@@ -113,7 +145,9 @@ We ran a strictly sequential 6-config sweep ([`benchmark_bonus_tuning.py`](bench
    Purging Docker/containerd left idle host RAM at ~780 MiB. Setting `CUDA_CACHE_PATH=/home/ubuntu/ai/nv_cache` (`CUDA_CACHE_MAXSIZE=2147483648`) eliminated the ~15 s per-swap Pascal `sm_61` PTX JIT recompile penalty, and `-np 1 -fa on -ctk q8_0 -ctv q8_0` avoided `llama-server`'s default 4-slot KV cache waste.
 
 ### What Did *Not* Work (Negative Findings & Pitfalls to Avoid)
-- **`--moe-cache-cpu-share 0.95` is NOT universally better:** While it boosted `Inkling-2-Mini` (**17.95 → 20.05 tok/s**, holding **19.93 tok/s** at 10K context) and `NemoChonk-95B` (**14.50 → 15.16 tok/s**), it **severely regressed `Qwen4-35B-A3B` at 8K context** (`pp` dropped **-31%** from `204.7 → 141.3 tok/s`, `tg` dropped **-38%** from `8.02 → 5.00 tok/s`, and delta TTFT regressed to `9.03 s`). Always benchmark per model (`results/bonus_tuning.json`).
+- **`-lm none` + `--moe-cache-cpu-share 0.95` on a 4-core CPU is a catastrophic trap:** While `-lm none` unlocks in-graph MoE cache lookup & fill (`CUDA_Host`) and **more than doubled `Qwen4-35B-A3B`** (`6.46 → 13.54 tok/s` novel, `8.05 → 14.50 tok/s` 8K, `cpu-share=0`), combining `-lm none` with `--moe-cache-cpu-share 0.95` on a 4c/4t i5-6500 (`-t 4`) **collapsed `NemoChonk-95B` by -72%** (`14.02 → 3.88 tok/s`) and **halved `Inkling-2-Mini` 10K decode** (`20.63 → 10.35 tok/s`). Always keep `-lm auto` when `--moe-cache-cpu-share > 0` on 4-core hosts (`results/novel_prompt_winner.json`).
+- **Warm-repeat vs. honest novel-prompt gap on dynamic MoE caches:** Repeating a single prompt lets `Qwen4-35B-A3B` hit **40.64 tok/s** (`41.82 peak`) on `build-winner`, whereas genuinely novel coding/SQL/asyncio prompts run at **13.54 tok/s** (and **14.50 tok/s** at 8K). Conversely, static-pinned **`Gemma-4-26B-A4B`** (`-ncmoe 20 -lm none`) shows almost zero drop (`30.77` warm → **`28.13 tok/s` novel**, **`327.9 tok/s` 8.7K prefill**), and `Inkling-2-Mini` (`18.44 tok/s` novel) and `NemoChonk-95B` (`14.02 tok/s` novel) stay rock-steady!
+- **`--moe-cache-cpu-share 0.95` is NOT universally better:** While it boosted `Inkling-2-Mini` (**17.95 → 20.05 tok/s**, holding **20.63 tok/s** at 10K context) and `NemoChonk-95B` (**14.50 → 15.16 tok/s**), it **severely regressed `Qwen4-35B-A3B` at 8K context** (`pp` dropped **-31%** from `204.7 → 141.3 tok/s`, `tg` dropped **-38%** from `8.02 → 5.00 tok/s`, and delta TTFT regressed to `9.03 s`). Always benchmark per model (`results/bonus_tuning.json`).
 - **Speculative decoding *without* a GPU MoE cache can slow looped MoEs down:** Adding `draft-dspark` to `Inkling-2-Mini` under plain `--cpu-moe` dropped speed from **8.80 → 6.71 tok/s**; only pairing it with `--moe-cache-mib 3600` turned it into a **2.28×** win.
 - **Corrupted upstream `NemoChonk-95B` `mtp.gguf`:** `mudler/NemoChonk-Nano-95B-A7B-Abliterated-APEX-GGUF/mtp.gguf` (SHA-256 `5500a31c...`, verified exact match against Hugging Face ETag) fails to load in `llama.cpp b13597` with `tensor 'token_embd.weight' data is not within the file bounds, model is corrupted or incomplete`. Also note `--moe-cache-mib 800` is too small for even 1 MoE layer on 95B.
 - **Dense `--fit on` + large draft model OOM trap:** On `Muse-Glimmer-1.5-30B`, `--fit on --fit-target 256` packs the base model up to 7.6 GB VRAM *before* loading the 1.8 GB `dflash` draft, causing an immediate `cudaMalloc` OOM. You must reserve headroom explicitly (`--fit-target 2400`).
@@ -179,11 +213,12 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`benchmark_ubuntu_gpu.py`](benchmark_ubuntu_gpu.py) — Reproducible text + vision + VRAM/RAM + speculative acceptance benchmark runner
 - [`benchmark_long_context.py`](benchmark_long_context.py) — 4K / 8K / 14K needle-in-a-haystack, prefill/decode, warm KV-cache delta TTFT, and abliterated smoke test
 - [`benchmark_bonus_tuning.py`](benchmark_bonus_tuning.py) — Sequential tuning sweep (`--moe-cache-cpu-share`, stacked `draft-dflash,ngram-cache`, NemoChonk MTP)
+- [`benchmark_novel_winner.py`](benchmark_novel_winner.py) — Strictly sequential honest novel-prompt + `-lm auto` vs `-lm none` vs `-ncmoe 33` benchmark on `build-winner`
 - [`build_autoinstall.py`](build_autoinstall.py) — Unattended Ubuntu 24.04.5 LTS Server Autoinstall USB generator (Wi-Fi + SSH key + mDNS)
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json))
 
 ---
 
