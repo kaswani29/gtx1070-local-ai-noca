@@ -1,6 +1,20 @@
 # Reviving a 2016 GTX 1070 (8 GB) + 48 GB RAM PC into a 40 tok/s (Warm) / 28 tok/s (Novel) Headless Local AI & NVIDIA NOCA Server
 
+![2-Machine Hybrid Local AI Stack: Apple M4 Mac mini and 2016 GTX 1070 8 GB + 48 GB RAM PC](assets/hero_hybrid_stack.png)
+
 Turn an old **2016 Pascal GPU (EVGA GTX 1070, 8 GB GDDR5)** + **48 GB DDR4-2133 RAM** desktop into a **100% native, headless Ubuntu 24.04.5 LTS** inference server running **late-2026 frontier MoE models (26B–95B)** over LAN — driving **coding agents** and **NVIDIA NOCA** (Open Computer Agent) desktop/browser automation from an **Apple M4 Mac mini**.
+
+### Open-Source Ecosystem & Upstream `llama.cpp` Contributions
+
+| Repo / Upstream Link | What It Does |
+|---|---|
+| **[`kaswani29/gtx1070-local-ai-noca`](https://github.com/kaswani29/gtx1070-local-ai-noca)** | This repo — full benchmarks, honest novel-prompt suite, charts, `llama-swap.yaml`, NOCA setup & raw JSONs |
+| **[`kaswani29/pascal-moe-tuner`](https://github.com/kaswani29/pascal-moe-tuner)** | Zero-dep CLI auto-tuner for 8–16 GB GPUs (`--moe-cache-mib`, `cpu-share`, `-ncmoe`, `dflash`/`dspark`/`mtp` → `llama-swap.yaml`) |
+| **[`kaswani29/apple-noca-parser`](https://github.com/kaswani29/apple-noca-parser)** | 486 KB native Swift 6 Apple M4 ANE drop-in `noca/parser` (*Eyes*: 33–123 ms/frame) |
+| **[`kaswani29/local-identity-loop`](https://github.com/kaswani29/local-identity-loop)** | Companion local agent identity & continuous loop workflow |
+| **[`llama.cpp` PR `#35646`](https://github.com/ggml-org/llama.cpp/pull/35646)** | **Track 1 — Loop-Weighted MoE Cache Priority** (`+6.2%` 8K decode on `Inkling-2-Mini`, `0%` regression on `Qwen4`) |
+| **[`cuda-pascal-sm61-fattn-tile-dp4a`](https://github.com/kaswani29/llama.cpp/tree/cuda-pascal-sm61-fattn-tile-dp4a)** | **Track 2 — Pascal `sm_61` Grouped `Q8_0` DP4A FlashAttention** (`+47%` to `+69%`, up to `4.01 TFLOPS`, 4,743/4,743 PASS) |
+| **[`llama.cpp` PR `#27721` data](https://github.com/ggml-org/llama.cpp/pull/27721#issuecomment-7979378141)** | GTX 1070 CUDA Graphs regression measurements on dynamic MoE-cached `Qwen4` |
 
 > **Headline result (`build-winner`: custom `llama.cpp 5c9cd37` + native `sm_61` `61-real` + Skylake AVX2 + Track 1 Loop-Weighted MoE Cache + Track 2 Pascal `fattn-tile` DP4A):**
 > - **Warm-repeat peak speeds:** **`Qwen4-35B-A3B` hits 40.64 tok/s mean** *(41.82 peak — **3.40× faster than a 24 GB Apple M4 Mac mini's 11.96 tok/s**)*, **`Gemma-4-26B-A4B-it` hits 30.77 tok/s**, **`Inkling-2-Mini` hits 19.72–20.05 tok/s** *(and **21.42 tok/s at 10K** with Track 1 loop priority)*, and **95B `NemoChonk-Nano-95B-A7B` hits 14.91–15.16 tok/s** — all at **33–45 W GPU power**.
@@ -9,6 +23,9 @@ Turn an old **2016 Pascal GPU (EVGA GTX 1070, 8 GB GDDR5)** + **48 GB DDR4-2133 
 ---
 
 ## Visual Progression Charts
+
+### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
+![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
 ### Honest Novel-Prompt & `-lm none` vs `-lm auto` Benchmarks (`build-winner`)
 ![Honest Novel-Prompt Benchmarks](assets/chart4_novel_prompt_honest.png)
