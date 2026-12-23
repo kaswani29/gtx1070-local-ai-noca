@@ -1,64 +1,62 @@
-# Draft Post for `r/LocalLLaMA`
+# Ready-to-Post Draft for `r/LocalLLaMA`
 
 **Suggested Title:**
-> **Revived a 2016 GTX 1070 (8 GB) + 48 GB DDR4-2133 PC: Qwen4-35B-A3B at 33.3 tok/s (2.8× my M4 Mac mini), Gemma-4-26B-A4B at 30.8 tok/s (24.5 tok/s @ 14.7K ctx!), Inkling-2-Mini at 20 tok/s, and NemoChonk-95B at 15 tok/s — powering NVIDIA NOCA over LAN**
+> **Revived a 2016 GTX 1070 (8 GB) + 48 GB DDR4-2133 PC: Honest Novel-Prompt Benchmarks on 5 Late-2026 MoEs (Gemma-4-26B @ 28.1 tok/s, Inkling-2-Mini @ 18.8 tok/s, NemoChonk-95B @ 14.1 tok/s, Qwen4-35B @ 285 pp / 14.5 tg @ 8K) + Two `llama.cpp` Pascal/MoE Patches (+69% Q8_0 FA / 4.01 TFLOPS) + NVIDIA NOCA**
 
 ---
 
 **Post Body:**
 
-I had an old 2016 desktop sitting in a closet for 5 years (**Intel i5-6500, 48 GB DDR4-2133, EVGA GTX 1070 8 GB Pascal `sm_61`, 2 TB spinning HDD**). Instead of letting it collect dust, I wiped it with a fresh headless **Ubuntu 24.04.5 LTS Server** (`0 MiB` GUI VRAM, ~780 MiB idle RAM), installed **NVIDIA 580-server + 100% native `llama.cpp b13597` + `llama-swap v285`** (no Docker), and benchmarked **5 late-2026 multimodal models** "as is" vs. systematically optimized — including **4K–14.7K long-context needle tests** and a **bonus tuning sweep** (`--moe-cache-cpu-share`, stacked speculative decoding, and NemoChonk MTP).
+I pulled a 2016 desktop out of storage (**Intel i5-6500 4c, 48 GB DDR4-2133, EVGA GTX 1070 8 GB Pascal `sm_61`, 2 TB spinning HDD**), wiped it with headless **Ubuntu 24.04.5 LTS Server** (`0 MiB` GUI VRAM, ~780 MiB idle RAM), installed **NVIDIA `580.196.07` + CUDA 12.8** + **100% native `llama.cpp` + `llama-swap v285`** (no Docker), and ran a disciplined **Baseline → Optimized → Custom C++/CUDA Patch → Honest Novel-Prompt** benchmark suite across **5 late-2026 multimodal models**.
 
-Then I wired it over Wi-Fi to my **Apple M4 Mac mini** running **NVIDIA NOCA (`v0.0.1`)** (OpenShell sandbox + local computer/browser/terminal controllers) so the 2016 GPU PC acts as the local AI brain for coding and desktop/browser automation.
+Then I wired it over Wi-Fi to my **Apple M4 Mac mini** running **NVIDIA NOCA (`v0.0.1`)** (OpenShell sandbox + local computer/browser/terminal controllers), plus built a **486 KB native Swift 6 Apple Neural Engine `noca/parser`** (33–123 ms/frame) so the M4 acts as the *eyes* and the 2016 GTX 1070 acts as the *brain*.
 
-### 1. Before vs. After Short-Prompt Benchmarks (All Native Vision + Tool Use)
+### 1. Honest Novel-Prompt Benchmarks (3 Distinct Never-Repeated Prompts + 8K/10K Needle)
 
-Measured from the Mac mini over LAN (`http://ubuntu-gpu.local:8080/v1`, temp `0.0`, synthetic UI PNG vision test):
+*(Quick confession upfront — because `r/LocalLLaMA` deserves honest data: on our first pass, repeating the same prompt 3× at `temp=0` inflated `Qwen4-35B-A3B` warm decode to **33–41 tok/s** by hitting the CRF-pinned subset of the 4 GB MoE cache + `ngram-cache` matching its own previous output! So we rebuilt our benchmark around **3 completely distinct coding prompts — never repeated** — plus 6K–10K needle-in-a-haystack prefill/decode.)*
 
-| Model | Arch / Size | Baseline (`--cpu-moe`) | Optimized (Final) | Gain | Warm TTFT | Vision PNG | Speculative / Cache | VRAM (of 8 GB) | GPU Power |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Qwen4-35B-A3B** (`UD-Q4_K_M`) | 35B MoE (3B act) · 32.8 GB | 20.36 tok/s | **33.34 tok/s** *(33.53 peak)* | **+64%** | 0.23s | 16.5s | 83.5–85.4% (`dflash,ngram-cache`) | 7.67 GB | 44 W |
-| **Gemma-4-26B-A4B-it** | 26B MoE (4B act) · 15.6 GB | 17.96 tok/s | **30.77 tok/s** | **+71%** | 0.34s | **28.7 tok/s** (8s) | 89.9% (`mtp` + `-ncmoe 20`) | 7.87 GB | 37 W |
-| **Inkling-2-Mini** | 26.4B Looped MoE · 16.4 GB | 8.80 tok/s | **19.49 tok/s** *(20.05 peak)* | **+121% (2.21×)** | 0.61s | 15.6 tok/s (7.6s) | `dspark` + `cpu-share 0.95` | 7.78 GB | 34 W |
-| **NemoChonk-Nano-95B-A7B** | **95B MoE** (6.7B act) · 35.7 GB | 8.84 tok/s | **14.91 tok/s** *(15.16 peak)* | **+69%** | 0.38s | 14.3 tok/s (12.5s) | `moe-cache 2400` + `cpu-share 0.95` | 7.35 GB | 34–44 W |
-| **Muse-Glimmer-1.5-30B** | 30B Dense · 14.6 GB | 2.33 tok/s | **3.17 tok/s** | **+36%** | 3.18s | 3.1 tok/s | 59.4% (`dflash` + `--fit-target 2400`) | 7.85 GB | 33 W |
+All runs below are on our native **CUDA 12.8 `61-real` + `-march=native` Skylake AVX2** build (`build-winner`, including both patches below):
 
-*(Also verified **`qwen4-35b-a3b-abliterated`** sharing the base `mmproj` + `dflash` draft: **29.52 tok/s** warm text @ 0.25s TTFT / 61.7% acceptance, **7.57 tok/s** vision PNG correctly spotting the red center rectangle.)*
+| Model (All Native Vision + Tool Use) | Deployed Flags | Novel Prompt Mean / Med | Long-Ctx Prefill (`pp`) | Long-Ctx Decode (`tg`) | Warm Delta TTFT | VRAM (of 8 GB) |
+|---|---|---:|---:|---:|---:|---:|
+| **`Gemma-4-26B-A4B-it`** *(26B MoE, 4B act)* | `-ncmoe 20 -lm none --spec-type draft-mtp` | **28.13 / 27.75 tok/s** | **327.9 tok/s** *(8.7K)* | **23.91 tok/s** | **1.77 s** | 7.87 GB |
+| **`Inkling-2-Mini`** *(26.4B Looped MoE)* | `--moe-cache-mib 3600 --moe-cache-cpu-share 0.95 -lm auto --spec-type draft-dspark` | **18.44 / 18.82 tok/s** | 148.0 tok/s *(10K)* | **20.63 tok/s** | 3.50 s | 7.78 GB |
+| **`NemoChonk-Nano-95B-A7B`** *(**95B MoE**, 6.7B act)* | `--moe-cache-mib 2400 --moe-cache-cpu-share 0.95 -lm auto` | **14.02 / 14.12 tok/s** | 134.3 tok/s *(5.7K)* | **13.44 tok/s** | 2.80 s | 7.35 GB |
+| **`Qwen4-35B-A3B`** *(35B MoE, 3B act)* | `--moe-cache-mib 4000 -lm none --spec-type draft-dflash,ngram-cache` | **13.54 / 9.35 tok/s** *(23.2 peak novel; 41.8 warm repeat)* | **285.7 tok/s** *(8K)* | **14.50 tok/s** | **1.36 s** | 7.67 GB |
+| **`Muse-Glimmer-1.5-30B`** *(30B Dense)* | `--no-mmproj-offload --fit-target 2400 --spec-type draft-dflash` | **3.17 tok/s** | 24.0 tok/s | 3.17 tok/s | 3.18 s | 7.85 GB |
 
-For context: on my **24 GB Apple M4 Mac mini** (MoEShift SSD streaming), `Qwen4-35B-A3B` gets **11.96 tok/s**. Having **48 GB of cheap DDR4-2133 RAM** + an 8 GB Pascal GPU beats the M4 Mac mini by **2.79×** because zero weights stream from disk!
+*All models pass 100% needle retrieval, native PNG vision checks, and run at only **33–44 W GPU power** (7–10 W idle).*
 
-### 2. Long-Context Benchmarks (4K / 8K / 14.7K Needle-in-a-Haystack + Warm KV Reuse)
+---
 
-Everyone asks how hybrid CPU-MoE + 8 GB VRAM holds up past short prompts, so I benchmarked synthetic Python codebases at 4K, 8K, and 13.3K–14.7K tokens (`temp 0.0`, needle in the middle + second turn checking warm KV-cache delta TTFT):
+### 2. Two Real `llama.cpp` Patches We Wrote & Verified on GTX 1070 Silicon
 
-| Model | Prompt Tokens | Prefill (`pp`) | Decode (`tg`) | Needle | Warm Delta TTFT (`cache_n`) | Delta `tg` |
-|---|---:|---:|---:|:---:|---:|---:|
-| **Qwen4-35B-A3B** (`dflash`) | 4,032 / 7,964 / 13,302 | 97 / 205 / **210 tok/s** | 6.4 / 8.0 / 7.8 tok/s | **3/3 PASS** | **2.6 / 6.6 / 3.3 s** | 7.6 / 9.2 / 8.8 tok/s |
-| **Qwen4-35B-A3B** (`dflash,ngram-cache`) | 7,966 | **224.2 tok/s** | **9.05 tok/s** | **PASS** | **3.90 s** (`7,962`) | **11.88 tok/s** |
-| **Gemma-4-26B-A4B** (`-ncmoe 20` + `mtp`) | 4,429 / 8,767 / 14,656 | **291 / 272 / 250 tok/s** | **26.9 / 26.4 / 24.5 tok/s** | **3/3 PASS** | **6.9 / 2.1 / 2.9 s** | 23.2 / 22.5 / **23.9 tok/s** |
-| **Inkling-2-Mini** (`dspark` + `cpu-share 0.95`) | 10,077 | 141.3 tok/s | **19.93 tok/s** | **PASS** | **5.74 s** (`10,073`) | **21.00 tok/s** |
-| **NemoChonk-95B** (`moe-cache 2400`) | 3,809 / 6,194 | 130 / **134 tok/s** | **13.2 / 13.3 tok/s** | **2/2 PASS** | **1.95 / 1.70 s** | **14.3 / 14.4 tok/s** |
+1. **Track 1 — Loop-Weighted MoE Cache (`src/llama-moe-cache.cpp`, 5 files, +138/-47, zero CUDA kernel ABI changes):**
+   - **Bug found in `master` (post-`#33130`):** On looped MoEs like `Inkling-2-Mini` (middle 12 layers execute 3× per token), per-layer `clock[pil]` ticks 3× faster than 1× outer layers, so `ClassLRU` decays CRF 3× faster and **evicts 3×-hot looped experts 3× faster** than single-pass layers!
+   - **Fix:** Per-`visits` frequency-class threshold tables (`LLAMA_MOE_CACHE_LOOP_PRIORITY=1`, zero kernel changes).
+   - **GTX 1070 CUDA0 results:** `test-moe-cache-ops` **26/26 PASS** (0 warnings), **+1.77 pp** GPU hit rate, **-577 MiB** PCIe upload, **+5.8% short / +6.2% 8K decode** (`20.29 → 21.55 tok/s`) on `Inkling-2-Mini`, and **0% regression (+0.2%)** on non-looped `Qwen4`.
 
-**Huge surprise:** **`Gemma-4-26B-A4B` (`-ncmoe 20` + `draft-mtp`) absolutely crushed long context on 8 GB VRAM** — holding **250 tok/s prefill** and **24.5 tok/s decode** at **14,656 tokens** (`78–81%` MTP acceptance), over **3× faster** than `Qwen4-35B-A3B`'s `7.8 tok/s` at 13.3K! Static layer pinning doesn't get thrashed by long-context prefill, whereas Qwen4's dynamic GPU LRU cache gets evicted during prefill and DFlash acceptance drops from 72% to ~33%. **`Inkling-2-Mini`** also shocked me by holding **19.9–21.0 tok/s at 10K tokens**!
+2. **Track 2 — Pascal `sm_61` Grouped `Q8_0` FlashAttention DP4A (`ggml/src/ggml-cuda/fattn-tile.cuh`, 2 files, +108/-11):**
+   - Targets grouped `Q8_0/Q8_0` `flash_attn_tile` across `D = 128 / 256 / 512` — **including `D=128, ncols=8..16`** speculative verification tiles that open draft `#34201` skips! Cuts `D=256` static shared mem `45.6 KB → 23.7 KB` and `D=512` K-barriers `15 → 1`.
+   - **GTX 1070 CUDA0 results:** `test-backend-ops -o FLASH_ATTN_EXT` **4,743/4,743 PASS** (0 warnings); microbench **1.47×–1.69× (+47% to +69%, up to 4.01 TFLOPS!)**; end-to-end **Gemma-4 8K prefill +5.1% (and +20.5% combined with `-lm none`: `271.6 → 327.9 tok/s`)**.
 
-### 3. Bonus Tuning Sweep: What Helped vs. What Didn't (Honest Results)
+---
 
-- **Stacked `--spec-type draft-dflash,ngram-cache` on Qwen4: BIG WIN.** Lifted short decode from `32.19 → 33.34 tok/s` (`33.53` peak, `85.4%` accept), bumped 8K prefill `204.7 → 224.2 tok/s`, bumped 8K decode `8.02 → 9.05 tok/s` (`11.88 tok/s` on warm multi-turn delta), and cut 8K delta TTFT `6.63s → 3.90s` for only +2 MiB VRAM. **Kept!**
-- **`--moe-cache-cpu-share 0.95` is model-dependent!**
-  - On **`Inkling-2-Mini`**: **BIG WIN** — jumped `17.95 → 19.49 tok/s` mean (**20.05 peak**, **2.28×** over baseline!) and held **19.93–21.00 tok/s at 10K**. **Kept!**
-  - On **`NemoChonk-95B`**: **Modest win** — nudged `14.50 → 14.91 tok/s` mean (**15.16 peak**) and 6.2K decode `13.25 → 13.53 tok/s`. **Kept!**
-  - On **`Qwen4-35B-A3B`**: **REGRESSION** — slowed warmup (`26.0 / 32.3 tok/s`) and tanked 8K context (`pp 204.7 → 141.3 tok/s`, `tg 8.02 → 5.00 tok/s`). **Dropped!**
-- **`NemoChonk-95B` + `draft-mtp` (`mudler/.../mtp.gguf`, 2.5 GiB): Blocked by upstream file bug.** Verified an exact bit-for-bit download against Hugging Face (`2,686,181,376` bytes, SHA-256 `5500a31c...` matching HF `x-linked-etag`), but `llama.cpp b13597` rejects it immediately (`tensor 'token_embd.weight' data is not within the file bounds, model is corrupted or incomplete`). Also confirmed `--moe-cache-mib 800` is too small for even 1 layer of a 95B MoE (`MoE cache budget is too small for 1 layers`).
+### 3. Biggest Pitfalls & Negative Findings (Save Yourself Hours!)
 
-### 4. Quick FAQ (Anticipating Questions)
+- **CRITICAL `-lm none` + `--moe-cache-cpu-share 0.95` interaction on 4-core CPUs:**
+  - On `Qwen4` (`--moe-cache-cpu-share 0`), adding `-lm none` unlocked CUDA in-graph MoE cache (`19.5 GiB CUDA_Host` pinned) and gave **+110% novel decode (`6.46 → 13.54`)**, **+98% 8K prefill (`144.4 → 285.7`)**, and **+80% 8K decode (`8.05 → 14.50`)**!
+  - **HOWEVER**, combining `-lm none` with `--moe-cache-cpu-share 0.95` on a 4-core CPU (`-t 4`) **crushed `NemoChonk-95B` by -72%** (`14.02 → 3.88 tok/s`) and **halved `Inkling-2-Mini` 10K decode** (`20.63 → 10.35 tok/s`)! **Rule:** Use `-lm none` with `--moe-cache-cpu-share 0`, keep `-lm auto` with `--moe-cache-cpu-share 0.95`.
+- **Open PR `#27721` (CUDA Graphs on `sm_61`):** 100% stable (0 crashes), **but regressed dynamic MoE-cached `Qwen4` by -9.7% short / -38.9% 8K decode** on GTX 1070 — excluded from our build (sharing full data on `#27721`).
+- **`--no-mmproj-offload` is mandatory on 8 GB VRAM:** Keeping `0.6–3.2 GB` vision projectors in system RAM is what allowed `NemoChonk-95B` (`3.2 GB` mmproj) to load in 19 s instead of OOMing.
+- **Looped-MoE speculative trap:** Adding `draft-dspark` *without* a GPU MoE cache slowed `Inkling-2-Mini` from `8.80 → 6.71 tok/s`; pairing it with `--moe-cache-mib 3600 --moe-cache-cpu-share 0.95` turned it into **18.8–20.6 tok/s (2.3×)**.
+- **NVIDIA 580 / CUDA 13.0 trap:** Driver `580.196.07` reports `CUDA Version: 13.0` in `nvidia-smi`, tricking Pascal users into downloading broken CUDA 13.5 builds — always use **CUDA 12.8** (`-DCMAKE_CUDA_ARCHITECTURES=61`) on Pascal.
 
-- **Pascal `sm_61` on CUDA 13.0?** NVIDIA's proprietary **`580.196.07` (`580-server`)** driver is the final Pascal-supported branch (reporting CUDA 13.0 compatibility) and pairs cleanly with `llama.cpp b13597`. Pinning `CUDA_CACHE_PATH=/home/ubuntu/ai/nv_cache` kills the ~15s Pascal PTX JIT recompile on every model swap.
-- **Spinning HDD load times vs. RAM-cached swaps?** Cold load from the 2 TB HDD is `105–234 s` for 16–36 GB models, **but** with 48 GB RAM Linux page-caches the GGUFs — reloading `Qwen4-35B-A3B` from RAM cache took only **7.73 seconds**!
-- **Power draw?** `7.1 W` idle (`nvidia-smi -pm 1`), **33–44 W** during active inference (60–67 °C) because hybrid CPU-MoE decode is memory-bandwidth bound rather than shader bound.
-- **How does NVIDIA NOCA work without Docker on the Ubuntu box?** OpenShell + NOCA target controllers run on the Mac mini, and `noca router` (`:8090`) forwards OpenAI-compatible requests over LAN to `http://ubuntu-gpu.local:8080/v1`. Passed NOCA's evidence-gated smoke test on the first try.
-- **Key 8 GB VRAM tricks?** Always pass `--no-mmproj-offload` (saved 0.6–3.2 GB VRAM — prevented instant OOM on NemoChonk-95B), use `--moe-cache-mib` to fill idle VRAM (and `--fit-target 2400` on dense `Muse-Glimmer-30B` so `dflash` has room to load), and use `-np 1 -fa on -ctk q8_0 -ctv q8_0`.
+---
 
-**Full reproducible configs, systemd units, NOCA setup script, benchmark scripts, and all raw JSON logs:**
-https://github.com/kaswani29/gtx1070-local-ai-noca
+### 4. Open-Source Repos (All Public, Apache-2.0, Raw JSONs & Charts Included)
+- **Full Benchmarks, 4 Charts, `llama-swap.yaml`, NOCA Setup & Raw JSONs:** https://github.com/kaswani29/gtx1070-local-ai-noca
+- **Auto-Tuner CLI for 8–16 GB GPUs (`llama-swap.yaml` exporter + CUDA 12.8 `sm_61` build script):** https://github.com/kaswani29/pascal-moe-tuner
+- **486 KB Native Swift 6 Apple M4 ANE Drop-In `noca/parser` (33–123 ms/frame):** https://github.com/kaswani29/apple-noca-parser
 
-Happy to answer questions or test other flags/models that fit in 48 GB RAM + 8 GB VRAM!
+Happy to test any other flags or models that fit in 48 GB RAM + 8 GB VRAM!
