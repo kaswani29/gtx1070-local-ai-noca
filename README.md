@@ -11,6 +11,7 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 | Repo / Upstream Link | What It Does |
 |---|---|
 | **[`kaswani29/gtx1070-local-ai-noca`](https://github.com/kaswani29/gtx1070-local-ai-noca)** | This repo — full benchmarks, honest novel-prompt suite, charts, `llama-swap.yaml`, NOCA setup & raw JSONs |
+| **[`kaswani29/pascal-turbo`](https://github.com/kaswani29/pascal-turbo)** | Native Pascal (`sm_61`) CUDA 12.8 fork of `tandem.cpp`/`llama.cpp` — `FA Q8_0 KV` (`+66–151%`), hoistable `Q4_K` (`+75.5%`), Gemma-4 `67.1 tok/s` (`+10.5%`), Qwen4 `28.6–33.5 tok/s` ([raw JSON](results/pascal_turbo_v1_gtx1070.json)) |
 | **[`kaswani29/pascal-moe-tuner`](https://github.com/kaswani29/pascal-moe-tuner)** | Zero-dep CLI auto-tuner for 8–16 GB GPUs (`--moe-cache-mib`, `cpu-share`, `-ncmoe`, `dflash`/`dspark`/`mtp` → `llama-swap.yaml`) |
 | **[`kaswani29/apple-use`](https://github.com/kaswani29/apple-use)** | 1.3 MB Swift 6 Apple Silicon Computer-Use Engine (`macOS 15–27`, AX + Vision ANE **19.3 ms**, 0.88 µs risk gate, MCP + NOCA + CLI) |
 | **[`kaswani29/apple-noca-parser`](https://github.com/kaswani29/apple-noca-parser)** | 612 KB native Swift 6 Apple M4 ANE drop-in `noca/parser` + stdio MCP + CLI (*Eyes*: 33–123 ms/frame, 0 GPU VRAM) |
