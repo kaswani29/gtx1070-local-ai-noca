@@ -1,0 +1,1784 @@
+{
+  "created_utc": "2026-12-23T23:09:01.303768+00:00",
+  "hardware": {
+    "machine": "Apple M4 Mac mini",
+    "chip": "Apple M4 (10-core CPU, 10-core GPU, 16-core ANE)",
+    "unified_memory_gb": 24,
+    "recommended_max_working_set_gib": 17.76,
+    "os": "macOS 26.5.2 (Build 25F84)",
+    "power_source": "Now drawing from 'AC Power'"
+  },
+  "software": {
+    "splash_version": "Splash 1.9.1",
+    "omlx_version": "0.8.9",
+    "mlx_version": "0.32.5",
+    "omlx_native_kernels": {
+      "attention": {
+        "available": true,
+        "import_error": null
+      },
+      "lowbit": {
+        "available": true,
+        "import_error": null
+      },
+      "oqh": {
+        "available": true,
+        "import_error": null
+      },
+      "quant_matmul": {
+        "available": true,
+        "import_error": null
+      },
+      "sparse_index": {
+        "available": true,
+        "import_error": null
+      }
+    },
+    "omlx_release_asset": "omlx-0.8.9-cp312-cp312-macosx_15_0_universal2.whl",
+    "omlx_release_sha256": "2483ead24e549df4f30262b856c5433b15f6e4a0330f8b024879a1f47aac410d",
+    "security_binding": "127.0.0.1 loopback only with ephemeral per-run random bearer API key (stopped cleanly after benchmark)"
+  },
+  "methodology": {
+    "single_stream": "3 distinct novel coding prompts from benchmark_novel_winner.py (p1_intervals, p2_sql_dau, p3_asyncio_pool), temperature=0.0, max_tokens=160.",
+    "concurrent_batch": "2-stream (p1_intervals + p2_sql_dau) and 4-stream (p1_intervals, p2_sql_dau, p3_asyncio_pool, p4_intervals_rust) fired simultaneously with unique per-request salt tags so prefix caches cannot inflate throughput.",
+    "prefix_cache_4k": "~4K-token IntervalScheduler codebase system prompt + 3 distinct novel follow-up questions (Turn 1 cold, Turn 2 & 3 warm in-memory), followed by full server stop/restart + Turn 4 novel question to verify SSD persistent KV cache restore."
+  },
+  "arms": {
+    "splash_191_inkling2_iq3xxs": {
+      "arm": "splash_191_inkling2_iq3xxs",
+      "model_id": "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS",
+      "hillclimb_wait": {
+        "waited_s": 0.0,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "status": "error",
+      "error": "Splash exited early (rc=1):\nCould not reach the Hub (HF_HUB_OFFLINE is set); installing unsloth/Inkling-2-Mini-GGUF@8078d149286e from the Hub cache.\nSelected Inkling-2-Mini-UD-IQ3_XXS.gguf from unsloth/Inkling-2-Mini-GGUF.\nInstalling unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS as Inkling-2-Mini (gguf); draft incoai/Inkling-2-Mini-DFlash2; vision disabled.\n15:09:04 Loading \u00b7 unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS\n15:09:07 Chat template \u00b7 renders later system messages in place, declares later tools in place, generation prompt 0 tokens\n15:09:08 Waiting for sufficient available memory to start; the macOS reserve remains protected...\nerror: runtime bootstrap failed [resource_assembly/model_loading]: not enough free memory to start (1285 MiB reclaimable, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory\n15:09:42 Error \u00b7 not enough free memory to start (1285 MiB reclaimable, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory\n15:09:42 Stopping \u00b7 releasing engine resources\n",
+      "startup_log_summary": {
+        "log_notes": [
+          "Could not reach the Hub (HF_HUB_OFFLINE is set); installing unsloth/Inkling-2-Mini-GGUF@8078d149286e from the Hub cache.",
+          "error: runtime bootstrap failed [resource_assembly/model_loading]: not enough free memory to start (1285 MiB reclaimable, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory",
+          "15:09:42 Error \u00b7 not enough free memory to start (1285 MiB reclaimable, 2048 MiB protected for macOS, system pressure critical): close other applications for the best performance, or pass --max-memory to limit Splash's memory"
+        ]
+      }
+    },
+    "omlx_089_splash_inkling2_iq3xxs": {
+      "arm": "omlx_089_splash_inkling2_iq3xxs",
+      "model_id": "Inkling-2-Mini-UD-IQ3_XXS",
+      "hillclimb_wait": {
+        "waited_s": 0.0,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "server_startup_s": 5.27,
+      "first_request_load_s": 25.09,
+      "single_stream_novel": {
+        "mean_tg": 13.14,
+        "median_tg": 13.12,
+        "min_tg": 12.71,
+        "max_tg": 13.59,
+        "mean_ttft_s": 3.624,
+        "prompts": [
+          {
+            "prompt_tokens": 36,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.503,
+            "decode_s": 11.7,
+            "total_s": 15.202,
+            "client_pp_tok_per_s": 10.28,
+            "client_gen_tok_per_s": 13.59,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 632,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.803,
+            "decode_s": 12.511,
+            "total_s": 16.314,
+            "client_pp_tok_per_s": 18.14,
+            "client_gen_tok_per_s": 12.71,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 652,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 60,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.566,
+            "decode_s": 12.117,
+            "total_s": 15.683,
+            "client_pp_tok_per_s": 16.82,
+            "client_gen_tok_per_s": 13.12,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 642,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 33.818,
+        "decode_wall_s": 30.04,
+        "total_out_tokens": 320,
+        "aggregate_e2e_tok_per_s": 9.46,
+        "aggregate_decode_tok_per_s": 10.65,
+        "mean_per_stream_tg": 6.39,
+        "mean_ttft_s": 7.089,
+        "max_ttft_s": 10.405,
+        "requests": [
+          {
+            "prompt_tokens": 65,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.773,
+            "decode_s": 26.531,
+            "total_s": 30.303,
+            "client_pp_tok_per_s": 17.23,
+            "client_gen_tok_per_s": 5.99,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 642,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 98,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 10.405,
+            "decode_s": 23.407,
+            "total_s": 33.812,
+            "client_pp_tok_per_s": 9.42,
+            "client_gen_tok_per_s": 6.79,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 674,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "batch_4_stream": {
+        "streams": 4,
+        "wall_s": 72.265,
+        "decode_wall_s": 68.182,
+        "total_out_tokens": 640,
+        "aggregate_e2e_tok_per_s": 8.86,
+        "aggregate_decode_tok_per_s": 9.39,
+        "mean_per_stream_tg": 2.65,
+        "mean_ttft_s": 10.572,
+        "max_ttft_s": 12.735,
+        "requests": [
+          {
+            "prompt_tokens": 65,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 4.083,
+            "decode_s": 66.525,
+            "total_s": 70.608,
+            "client_pp_tok_per_s": 15.92,
+            "client_gen_tok_per_s": 2.39,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 647,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 98,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 12.735,
+            "decode_s": 59.529,
+            "total_s": 72.264,
+            "client_pp_tok_per_s": 7.7,
+            "client_gen_tok_per_s": 2.67,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 666,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 89,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 12.735,
+            "decode_s": 56.848,
+            "total_s": 69.582,
+            "client_pp_tok_per_s": 6.99,
+            "client_gen_tok_per_s": 2.8,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 678,
+            "prompt_id": "p3_asyncio_pool"
+          },
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 12.735,
+            "decode_s": 57.869,
+            "total_s": 70.603,
+            "client_pp_tok_per_s": 5.42,
+            "client_gen_tok_per_s": 2.75,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 636,
+            "prompt_id": "p4_intervals_rust"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 1350.7,
+        "total_host_rss_gb": 1.319,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 54.4
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 1.6
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 32.5
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 1261.0
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 1.1
+          }
+        ]
+      },
+      "memory_after_prefix": {
+        "total_host_rss_mb": 1525.0,
+        "total_host_rss_gb": 1.489,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 48.1
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 1.6
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 27.7
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 1446.5
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 1.1
+          }
+        ]
+      },
+      "prefix_cache_4k": {
+        "prompt_tokens": 5128,
+        "cold_ttft_s": 19.253,
+        "warm_turn2_ttft_s": 4.325,
+        "warm_turn3_ttft_s": 5.28,
+        "warm_mean_ttft_s": 4.803,
+        "warm_speedup_x": 4.01,
+        "post_restart_ssd_ttft_s": 6.179,
+        "post_restart_ssd_speedup_x": 3.12,
+        "ssd_cache_disk_mb": 231.81,
+        "turns": [
+          {
+            "prompt_tokens": 5128,
+            "cached_tokens": 0,
+            "out_tokens": 96,
+            "ttft_s": 19.253,
+            "decode_s": 8.968,
+            "total_s": 28.221,
+            "client_pp_tok_per_s": 266.35,
+            "client_gen_tok_per_s": 10.59,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 274,
+            "turn_id": "turn1_cold",
+            "needle_found": true
+          },
+          {
+            "prompt_tokens": 5121,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 4.325,
+            "decode_s": 12.083,
+            "total_s": 16.408,
+            "client_pp_tok_per_s": 1184.0,
+            "client_gen_tok_per_s": 7.86,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 354,
+            "turn_id": "turn2_warm"
+          },
+          {
+            "prompt_tokens": 5120,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 5.28,
+            "decode_s": 11.883,
+            "total_s": 17.163,
+            "client_pp_tok_per_s": 969.62,
+            "client_gen_tok_per_s": 7.99,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 332,
+            "turn_id": "turn3_warm"
+          },
+          {
+            "prompt_tokens": 5130,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 6.179,
+            "decode_s": 19.434,
+            "total_s": 25.613,
+            "client_pp_tok_per_s": 830.16,
+            "client_gen_tok_per_s": 4.89,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 316,
+            "turn_id": "turn4_post_restart_ssd",
+            "server_restart_s": 5.47,
+            "model_reload_s": 37.72
+          }
+        ]
+      },
+      "status": "ok",
+      "splash_child_log_summary": {
+        "log_notes": [
+          "Could not reach the Hub (HF_HUB_OFFLINE is set); installing omlx/Inkling-2-Mini-UD-IQ3_XXS-cc16b249@51250e33dfd4 from the Hub cache.",
+          "Installing omlx/Inkling-2-Mini-UD-IQ3_XXS-cc16b249 as Inkling-2-Mini (gguf); draft ~/.cache/huggingface/hub/models--incoai--Inkling-2-Mini-DFlash2/snapshots/4f9088ea66c21f2b99ed657d1941c306b03e84d2; vision disabled.",
+          "15:09:54 SSD cache: up to 10.0 GiB of persistent files in ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run/omlx_ink_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5 (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.",
+          "15:09:54 Routed experts stream from their files: 896 slots for 3072 experts (29%) in 2910 MiB, a store of 4267 MiB in 8 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it starts at its floor and grows toward its cap as memory allows; while memory is short it gives chunks back down to its floor, 3372 MiB, 85% of its slots.",
+          "15:09:54 Memory runs requests at once by their context: 4 at 4K, 1 at 16K, 1 at 32K tokens, of the 4 lanes (--max-concurrent-requests); further requests wait for a lane's memory.",
+          "15:09:54 Beside one request of the whole 66385-token context, memory runs 3 requests at once: the plan's 1964 MiB for states and KV hold its KV and 3 lanes' states of 46 MiB, and further requests wait for a lane's memory; 4 at once take --expert-memory 4224M or less (its store holds 4267 MiB), or --max-context 56145 or less.",
+          "15:09:54 Persistent cache ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run/omlx_ink_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.",
+          "15:10:12 Runtime precision on GPU family 9 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations bf16 (--activations).",
+          "15:10:12 Expert store took back a chunk of 368 MiB, its slots empty; 6 of 8 chunks hold 1011 slots.",
+          "15:10:12 Memory: experts grew 368.5 MiB",
+          "15:10:12 Expert store took back a chunk of 404 MiB, its slots empty; 7 of 8 chunks hold 1126 slots.",
+          "15:10:12 Memory: experts grew 404.8 MiB",
+          "15:10:12 Expert store took back a chunk of 121 MiB, its slots empty; 8 of 8 chunks hold 1162 slots.",
+          "15:10:12 Memory: experts grew 121.0 MiB",
+          "15:10:12 Ready \u00b7 omlx/Inkling-2-Mini-UD-IQ3_XXS-cc16b249 \u00b7 context 66,385 \u00b7 text only \u00b7 http://127.0.0.1:58510",
+          "15:10:13 Started \u00b7 request 1 \u00b7 input 20 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:10:15 Done \u00b7 request 1 \u00b7 input 20 \u00b7 cached 0 \u00b7 output 8 \u00b7 TTFT 1.1s \u00b7 10.6 tok/s \u00b7 4.0 tok/cycle \u00b7 thinking open at length",
+          "15:10:15 Started \u00b7 request 2 \u00b7 input 36 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:10:30 Done \u00b7 request 2 \u00b7 input 36 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 2.7s \u00b7 12.8 tok/s \u00b7 3.5 tok/cycle \u00b7 thinking open at length",
+          "15:10:30 Started \u00b7 request 3 \u00b7 input 69 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:10:47 Done \u00b7 request 3 \u00b7 input 69 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 3.1s \u00b7 12.1 tok/s \u00b7 3.7 tok/cycle \u00b7 thinking open at length",
+          "15:10:47 Started \u00b7 request 4 \u00b7 input 60 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:11:02 Done \u00b7 request 4 \u00b7 input 60 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 2.9s \u00b7 12.4 tok/s \u00b7 3.1 tok/cycle \u00b7 thinking open at length",
+          "15:11:02 Started \u00b7 request 5 \u00b7 input 65 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:11:03 Started \u00b7 request 6 \u00b7 input 98 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent"
+        ]
+      }
+    },
+    "omlx_089_native_mlx_qwen25_coder_3b_4bit": {
+      "arm": "omlx_089_native_mlx_qwen25_coder_3b_4bit",
+      "model_id": "mlx-community--Qwen2.5-Coder-3B-Instruct-4bit",
+      "hillclimb_wait": {
+        "waited_s": 97.72,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "server_startup_s": 5.29,
+      "first_request_load_s": 3.02,
+      "single_stream_novel": {
+        "mean_tg": 30.23,
+        "median_tg": 25.03,
+        "min_tg": 20.43,
+        "max_tg": 45.23,
+        "mean_ttft_s": 0.25,
+        "prompts": [
+          {
+            "prompt_tokens": 48,
+            "cached_tokens": 0,
+            "out_tokens": 78,
+            "ttft_s": 0.265,
+            "decode_s": 3.077,
+            "total_s": 3.342,
+            "client_pp_tok_per_s": 180.88,
+            "client_gen_tok_per_s": 25.03,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 390,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 78,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.279,
+            "decode_s": 7.783,
+            "total_s": 8.062,
+            "client_pp_tok_per_s": 279.73,
+            "client_gen_tok_per_s": 20.43,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 549,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 73,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.207,
+            "decode_s": 3.516,
+            "total_s": 3.723,
+            "client_pp_tok_per_s": 352.28,
+            "client_gen_tok_per_s": 45.23,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 702,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 4.329,
+        "decode_wall_s": 3.764,
+        "total_out_tokens": 320,
+        "aggregate_e2e_tok_per_s": 73.92,
+        "aggregate_decode_tok_per_s": 85.02,
+        "mean_per_stream_tg": 42.8,
+        "mean_ttft_s": 0.599,
+        "max_ttft_s": 0.632,
+        "requests": [
+          {
+            "prompt_tokens": 83,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.565,
+            "decode_s": 3.733,
+            "total_s": 4.298,
+            "client_pp_tok_per_s": 146.89,
+            "client_gen_tok_per_s": 42.6,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 705,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 113,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.632,
+            "decode_s": 3.697,
+            "total_s": 4.328,
+            "client_pp_tok_per_s": 178.86,
+            "client_gen_tok_per_s": 43.01,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 560,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "batch_4_stream": {
+        "streams": 4,
+        "wall_s": 5.047,
+        "decode_wall_s": 4.561,
+        "total_out_tokens": 574,
+        "aggregate_e2e_tok_per_s": 113.73,
+        "aggregate_decode_tok_per_s": 125.84,
+        "mean_per_stream_tg": 37.28,
+        "mean_ttft_s": 0.777,
+        "max_ttft_s": 1.24,
+        "requests": [
+          {
+            "prompt_tokens": 84,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.486,
+            "decode_s": 4.389,
+            "total_s": 4.874,
+            "client_pp_tok_per_s": 172.92,
+            "client_gen_tok_per_s": 36.23,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 705,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 114,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.509,
+            "decode_s": 4.538,
+            "total_s": 5.047,
+            "client_pp_tok_per_s": 223.99,
+            "client_gen_tok_per_s": 35.04,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 560,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 109,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.875,
+            "decode_s": 4.172,
+            "total_s": 5.047,
+            "client_pp_tok_per_s": 124.56,
+            "client_gen_tok_per_s": 38.11,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 707,
+            "prompt_id": "p3_asyncio_pool"
+          },
+          {
+            "prompt_tokens": 87,
+            "cached_tokens": 0,
+            "out_tokens": 94,
+            "ttft_s": 1.24,
+            "decode_s": 2.339,
+            "total_s": 3.579,
+            "client_pp_tok_per_s": 70.17,
+            "client_gen_tok_per_s": 39.76,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 499,
+            "prompt_id": "p4_intervals_rust"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 2040.7,
+        "total_host_rss_gb": 1.993,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 2040.7
+          }
+        ]
+      },
+      "memory_after_prefix": {
+        "total_host_rss_mb": 1967.1,
+        "total_host_rss_gb": 1.921,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 1967.1
+          }
+        ]
+      },
+      "prefix_cache_4k": {
+        "prompt_tokens": 3824,
+        "cold_ttft_s": 7.801,
+        "warm_turn2_ttft_s": 0.912,
+        "warm_turn3_ttft_s": 0.717,
+        "warm_mean_ttft_s": 0.815,
+        "warm_speedup_x": 9.57,
+        "post_restart_ssd_ttft_s": 0.813,
+        "post_restart_ssd_speedup_x": 9.6,
+        "ssd_cache_disk_mb": 153.15,
+        "turns": [
+          {
+            "prompt_tokens": 3824,
+            "cached_tokens": 0,
+            "out_tokens": 62,
+            "ttft_s": 7.801,
+            "decode_s": 1.653,
+            "total_s": 9.454,
+            "client_pp_tok_per_s": 490.22,
+            "client_gen_tok_per_s": 36.89,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 162,
+            "turn_id": "turn1_cold",
+            "needle_found": true
+          },
+          {
+            "prompt_tokens": 3818,
+            "cached_tokens": 3584,
+            "out_tokens": 61,
+            "ttft_s": 0.912,
+            "decode_s": 1.717,
+            "total_s": 2.628,
+            "client_pp_tok_per_s": 4188.66,
+            "client_gen_tok_per_s": 34.95,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 291,
+            "turn_id": "turn2_warm"
+          },
+          {
+            "prompt_tokens": 3819,
+            "cached_tokens": 3584,
+            "out_tokens": 36,
+            "ttft_s": 0.717,
+            "decode_s": 1.015,
+            "total_s": 1.732,
+            "client_pp_tok_per_s": 5327.36,
+            "client_gen_tok_per_s": 34.49,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 133,
+            "turn_id": "turn3_warm"
+          },
+          {
+            "prompt_tokens": 3827,
+            "cached_tokens": 3584,
+            "out_tokens": 43,
+            "ttft_s": 0.813,
+            "decode_s": 1.107,
+            "total_s": 1.92,
+            "client_pp_tok_per_s": 4710.11,
+            "client_gen_tok_per_s": 37.93,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 180,
+            "turn_id": "turn4_post_restart_ssd",
+            "server_restart_s": 4.23,
+            "model_reload_s": 1.86
+          }
+        ]
+      },
+      "status": "ok"
+    },
+    "omlx_089_splash_qwen4_35b_q4_k_m": {
+      "arm": "omlx_089_splash_qwen4_35b_q4_k_m",
+      "model_id": "Qwen4-35B-A3B-UD-Q4_K_M",
+      "hillclimb_wait": {
+        "waited_s": 0.0,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "server_startup_s": 4.21,
+      "first_request_load_s": 45.55,
+      "single_stream_novel": {
+        "mean_tg": 7.65,
+        "median_tg": 7.87,
+        "min_tg": 7.01,
+        "max_tg": 8.08,
+        "mean_ttft_s": 3.089,
+        "prompts": [
+          {
+            "prompt_tokens": 41,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 2.557,
+            "decode_s": 19.684,
+            "total_s": 22.241,
+            "client_pp_tok_per_s": 16.03,
+            "client_gen_tok_per_s": 8.08,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 593,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 71,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.499,
+            "decode_s": 22.695,
+            "total_s": 26.194,
+            "client_pp_tok_per_s": 20.29,
+            "client_gen_tok_per_s": 7.01,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 729,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 66,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.211,
+            "decode_s": 20.205,
+            "total_s": 23.416,
+            "client_pp_tok_per_s": 20.56,
+            "client_gen_tok_per_s": 7.87,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 704,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 48.08,
+        "decode_wall_s": 44.677,
+        "total_out_tokens": 320,
+        "aggregate_e2e_tok_per_s": 6.66,
+        "aggregate_decode_tok_per_s": 7.16,
+        "mean_per_stream_tg": 4.5,
+        "mean_ttft_s": 7.545,
+        "max_ttft_s": 11.687,
+        "requests": [
+          {
+            "prompt_tokens": 74,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 3.403,
+            "decode_s": 34.328,
+            "total_s": 37.731,
+            "client_pp_tok_per_s": 21.75,
+            "client_gen_tok_per_s": 4.63,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 590,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 104,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 11.687,
+            "decode_s": 36.391,
+            "total_s": 48.079,
+            "client_pp_tok_per_s": 8.9,
+            "client_gen_tok_per_s": 4.37,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 740,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 1652.8,
+        "total_host_rss_gb": 1.614,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 63.8
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 1.8
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 44.2
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 1541.9
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 1.1
+          }
+        ]
+      },
+      "memory_after_prefix": {
+        "total_host_rss_mb": 1667.3,
+        "total_host_rss_gb": 1.628,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 77.8
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 1.8
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 48.0
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 1538.6
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 1.1
+          }
+        ]
+      },
+      "prefix_cache_4k": {
+        "prompt_tokens": 4075,
+        "cold_ttft_s": 9.213,
+        "warm_turn2_ttft_s": 3.752,
+        "warm_turn3_ttft_s": 3.604,
+        "warm_mean_ttft_s": 3.678,
+        "warm_speedup_x": 2.5,
+        "post_restart_ssd_ttft_s": 3.872,
+        "post_restart_ssd_speedup_x": 2.38,
+        "ssd_cache_disk_mb": 183.35,
+        "turns": [
+          {
+            "prompt_tokens": 4075,
+            "cached_tokens": 0,
+            "out_tokens": 96,
+            "ttft_s": 9.213,
+            "decode_s": 14.137,
+            "total_s": 23.35,
+            "client_pp_tok_per_s": 442.32,
+            "client_gen_tok_per_s": 6.72,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 247,
+            "turn_id": "turn1_cold",
+            "needle_found": true
+          },
+          {
+            "prompt_tokens": 4069,
+            "cached_tokens": 4000,
+            "out_tokens": 96,
+            "ttft_s": 3.752,
+            "decode_s": 12.683,
+            "total_s": 16.435,
+            "client_pp_tok_per_s": 1084.42,
+            "client_gen_tok_per_s": 7.49,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 433,
+            "turn_id": "turn2_warm"
+          },
+          {
+            "prompt_tokens": 4070,
+            "cached_tokens": 4000,
+            "out_tokens": 79,
+            "ttft_s": 3.604,
+            "decode_s": 9.34,
+            "total_s": 12.944,
+            "client_pp_tok_per_s": 1129.16,
+            "client_gen_tok_per_s": 8.35,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 251,
+            "turn_id": "turn3_warm"
+          },
+          {
+            "prompt_tokens": 4078,
+            "cached_tokens": 4000,
+            "out_tokens": 96,
+            "ttft_s": 3.872,
+            "decode_s": 13.0,
+            "total_s": 16.872,
+            "client_pp_tok_per_s": 1053.19,
+            "client_gen_tok_per_s": 7.31,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 379,
+            "turn_id": "turn4_post_restart_ssd",
+            "server_restart_s": 3.43,
+            "model_reload_s": 33.33
+          }
+        ]
+      },
+      "status": "ok",
+      "splash_child_log_summary": {
+        "log_notes": [
+          "Could not reach the Hub (HF_HUB_OFFLINE is set); installing omlx/Qwen4-35B-A3B-UD-Q4_K_M-d7594cd9@a242f67d7cc7 from the Hub cache.",
+          "Its weights take 21.5 GiB as stored (--weights original, the default) and 21.5 GiB under --weights auto, which loads its BF16 and F16 projections, experts and head as Q8_0; this Mac's GPU holds at most 16.8 GiB of a start, less than its weights take either way: a MoE model's routed experts stream from the SSD under either, and a dense model does not load.",
+          "Installing omlx/Qwen4-35B-A3B-UD-Q4_K_M-d7594cd9:split as Qwen4-35B-A3B (gguf); draft ~/.cache/huggingface/hub/models--incoai--Qwen4-35B-A3B-DFlash2/snapshots/c5a9152602aa9af9165e518f1df3aa09688217fe; vision disabled.",
+          "15:18:19 SSD cache: up to 10.0 GiB of persistent files in ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run/omlx_q4_base/ssd_cache/splash/Qwen4-35B-A3B-UD-Q4_K_M-d7594cd9/81eca5f67f8768ab4d5badb6e6f96a26 (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.",
+          "15:18:19 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 1 rows in 15 MiB, all that --ple-memory auto leaves it beside the floors and the KV kept resident; 32 readers.",
+          "15:18:19 Routed experts stream from their files: 768 slots for 10240 experts (7%) in 1476 MiB, a store of 2052 MiB in 3 chunks, all that --expert-memory auto leaves it beside the floors and the KV kept resident; it gives none back, its floor, 2052 MiB, 85% of its slots, being all of it.",
+          "15:18:19 Memory runs requests at once by their context: 2 at 4K, 1 at 16K tokens, of the 4 lanes (--max-concurrent-requests); further requests wait for a lane's memory.",
+          "15:18:19 States and KV take more of the memory with --state-format bf16 (a lane's state 101 MiB, not 161).",
+          "15:18:19 Beside one request of the whole 32753-token context, memory runs 1 request at a time: the plan's 530 MiB for states and KV hold its KV and 1 lane's state of 161 MiB, and further requests wait for a lane's memory; 2 at once take --expert-memory 1911M or less (its store holds 2052 MiB), or --max-context 16369 or less.",
+          "15:18:19 Long requests keep their KV in memory, the floors of KV on the SSD cache do not fit beside the model: 32753 tokens of context.",
+          "15:18:19 Persistent cache ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run/omlx_q4_base/ssd_cache/splash/Qwen4-35B-A3B-UD-Q4_K_M-d7594cd9/81eca5f67f8768ab4d5badb6e6f96a26: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.",
+          "15:18:37 Runtime precision on GPU family 9 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).",
+          "15:18:37 Ready \u00b7 omlx/Qwen4-35B-A3B-UD-Q4_K_M-d7594cd9:split \u00b7 context 32,753 \u00b7 text only \u00b7 http://127.0.0.1:63192",
+          "15:18:38 Started \u00b7 request 1 \u00b7 input 27 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:18:40 Done \u00b7 request 1 \u00b7 input 27 \u00b7 cached 0 \u00b7 output 8 \u00b7 TTFT 1.4s \u00b7 7.0 tok/s \u00b7 4.0 tok/cycle \u00b7 thinking open at length",
+          "15:18:40 Started \u00b7 request 2 \u00b7 input 41 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:19:02 Done \u00b7 request 2 \u00b7 input 41 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 2.5s \u00b7 8.1 tok/s \u00b7 5.0 tok/cycle \u00b7 thinking open at length",
+          "15:19:02 Started \u00b7 request 3 \u00b7 input 71 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:19:29 Done \u00b7 request 3 \u00b7 input 71 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 3.5s \u00b7 7.0 tok/s \u00b7 2.8 tok/cycle \u00b7 thinking open at length",
+          "15:19:29 Started \u00b7 request 4 \u00b7 input 66 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:19:52 Done \u00b7 request 4 \u00b7 input 66 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 3.2s \u00b7 7.9 tok/s \u00b7 3.0 tok/cycle \u00b7 thinking open at length",
+          "15:19:52 Started \u00b7 request 5 \u00b7 input 74 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:19:52 Started \u00b7 request 6 \u00b7 input 104 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent \u00b7 thinking on",
+          "15:20:30 Done \u00b7 request 5 \u00b7 input 74 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 3.4s \u00b7 4.6 tok/s \u00b7 4.1 tok/cycle \u00b7 thinking open at length",
+          "15:20:40 Done \u00b7 request 6 \u00b7 input 104 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 11.7s \u00b7 4.4 tok/s \u00b7 2.8 tok/cycle \u00b7 thinking open at length"
+        ]
+      }
+    },
+    "splash_191_inkling2_iq3xxs_ram_resident": {
+      "arm": "splash_191_inkling2_iq3xxs_ram_resident",
+      "model_id": "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS",
+      "hillclimb_wait": {
+        "waited_s": 18.31,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "server_startup_s": 52.13,
+      "first_request_load_s": 0.48,
+      "single_stream_novel": {
+        "mean_tg": 30.47,
+        "median_tg": 27.71,
+        "min_tg": 22.52,
+        "max_tg": 41.19,
+        "mean_ttft_s": 0.596,
+        "prompts": [
+          {
+            "prompt_tokens": 36,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.396,
+            "decode_s": 3.86,
+            "total_s": 4.256,
+            "client_pp_tok_per_s": 90.88,
+            "client_gen_tok_per_s": 41.19,
+            "server_pp_tok_per_s": 140.51,
+            "server_gen_tok_per_s": 39.88,
+            "draft_accept_pct": 57.9,
+            "output_chars": 632,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.664,
+            "decode_s": 5.738,
+            "total_s": 6.402,
+            "client_pp_tok_per_s": 103.88,
+            "client_gen_tok_per_s": 27.71,
+            "server_pp_tok_per_s": 142.48,
+            "server_gen_tok_per_s": 27.02,
+            "draft_accept_pct": 47.5,
+            "output_chars": 638,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 60,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.729,
+            "decode_s": 7.06,
+            "total_s": 7.79,
+            "client_pp_tok_per_s": 82.27,
+            "client_gen_tok_per_s": 22.52,
+            "server_pp_tok_per_s": 129.08,
+            "server_gen_tok_per_s": 21.85,
+            "draft_accept_pct": 44.4,
+            "output_chars": 631,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 10.915,
+        "decode_wall_s": 10.228,
+        "total_out_tokens": 320,
+        "aggregate_e2e_tok_per_s": 29.32,
+        "aggregate_decode_tok_per_s": 31.29,
+        "mean_per_stream_tg": 33.05,
+        "mean_ttft_s": 3.577,
+        "max_ttft_s": 6.483,
+        "requests": [
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 6.483,
+            "decode_s": 4.4,
+            "total_s": 10.883,
+            "client_pp_tok_per_s": 10.64,
+            "client_gen_tok_per_s": 36.14,
+            "server_pp_tok_per_s": 181.47,
+            "server_gen_tok_per_s": 35.17,
+            "draft_accept_pct": 54.5,
+            "output_chars": 647,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 102,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.671,
+            "decode_s": 5.306,
+            "total_s": 5.977,
+            "client_pp_tok_per_s": 152.04,
+            "client_gen_tok_per_s": 29.96,
+            "server_pp_tok_per_s": 203.25,
+            "server_gen_tok_per_s": 29.23,
+            "draft_accept_pct": 53.0,
+            "output_chars": 671,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "batch_4_stream": {
+        "streams": 4,
+        "wall_s": 19.082,
+        "decode_wall_s": 18.483,
+        "total_out_tokens": 640,
+        "aggregate_e2e_tok_per_s": 33.54,
+        "aggregate_decode_tok_per_s": 34.63,
+        "mean_per_stream_tg": 38.41,
+        "mean_ttft_s": 7.24,
+        "max_ttft_s": 14.646,
+        "requests": [
+          {
+            "prompt_tokens": 67,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.578,
+            "decode_s": 3.395,
+            "total_s": 3.973,
+            "client_pp_tok_per_s": 115.99,
+            "client_gen_tok_per_s": 46.83,
+            "server_pp_tok_per_s": 180.82,
+            "server_gen_tok_per_s": 45.36,
+            "draft_accept_pct": 69.7,
+            "output_chars": 579,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 100,
+            "cached_tokens": 32,
+            "out_tokens": 160,
+            "ttft_s": 14.646,
+            "decode_s": 4.418,
+            "total_s": 19.064,
+            "client_pp_tok_per_s": 6.83,
+            "client_gen_tok_per_s": 35.99,
+            "server_pp_tok_per_s": 178.23,
+            "server_gen_tok_per_s": 34.98,
+            "draft_accept_pct": 50.9,
+            "output_chars": 674,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 91,
+            "cached_tokens": 32,
+            "out_tokens": 160,
+            "ttft_s": 9.154,
+            "decode_s": 4.973,
+            "total_s": 14.127,
+            "client_pp_tok_per_s": 9.94,
+            "client_gen_tok_per_s": 31.98,
+            "server_pp_tok_per_s": 173.45,
+            "server_gen_tok_per_s": 31.25,
+            "draft_accept_pct": 44.1,
+            "output_chars": 696,
+            "prompt_id": "p3_asyncio_pool"
+          },
+          {
+            "prompt_tokens": 71,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 4.582,
+            "decode_s": 4.095,
+            "total_s": 8.677,
+            "client_pp_tok_per_s": 15.49,
+            "client_gen_tok_per_s": 38.83,
+            "server_pp_tok_per_s": 140.62,
+            "server_gen_tok_per_s": 37.68,
+            "draft_accept_pct": 53.5,
+            "output_chars": 618,
+            "prompt_id": "p4_intervals_rust"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 689.9,
+        "total_host_rss_gb": 0.674,
+        "processes": [
+          {
+            "comm": "python3",
+            "rss_mb": 25.7
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 664.2
+          }
+        ]
+      },
+      "memory_after_prefix": {
+        "total_host_rss_mb": 848.4,
+        "total_host_rss_gb": 0.829,
+        "processes": [
+          {
+            "comm": "python3",
+            "rss_mb": 25.0
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 823.4
+          }
+        ]
+      },
+      "prefix_cache_4k": {
+        "prompt_tokens": 5130,
+        "cold_ttft_s": 17.472,
+        "warm_turn2_ttft_s": 0.753,
+        "warm_turn3_ttft_s": 0.554,
+        "warm_mean_ttft_s": 0.653,
+        "warm_speedup_x": 26.76,
+        "post_restart_ssd_ttft_s": 0.676,
+        "post_restart_ssd_speedup_x": 25.85,
+        "ssd_cache_disk_mb": 262.19,
+        "turns": [
+          {
+            "prompt_tokens": 5130,
+            "cached_tokens": 0,
+            "out_tokens": 96,
+            "ttft_s": 17.472,
+            "decode_s": 2.17,
+            "total_s": 19.642,
+            "client_pp_tok_per_s": 293.61,
+            "client_gen_tok_per_s": 43.79,
+            "server_pp_tok_per_s": 297.27,
+            "server_gen_tok_per_s": 40.55,
+            "draft_accept_pct": 62.1,
+            "output_chars": 275,
+            "turn_id": "turn1_cold",
+            "needle_found": false
+          },
+          {
+            "prompt_tokens": 5123,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 0.753,
+            "decode_s": 2.663,
+            "total_s": 3.416,
+            "client_pp_tok_per_s": 6805.3,
+            "client_gen_tok_per_s": 35.67,
+            "server_pp_tok_per_s": 145.22,
+            "server_gen_tok_per_s": 34.19,
+            "draft_accept_pct": 49.7,
+            "output_chars": 355,
+            "turn_id": "turn2_warm"
+          },
+          {
+            "prompt_tokens": 5122,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 0.554,
+            "decode_s": 1.907,
+            "total_s": 2.462,
+            "client_pp_tok_per_s": 9241.4,
+            "client_gen_tok_per_s": 49.8,
+            "server_pp_tok_per_s": 153.47,
+            "server_gen_tok_per_s": 47.14,
+            "draft_accept_pct": 70.2,
+            "output_chars": 332,
+            "turn_id": "turn3_warm"
+          },
+          {
+            "prompt_tokens": 5132,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 0.676,
+            "decode_s": 2.583,
+            "total_s": 3.26,
+            "client_pp_tok_per_s": 7590.13,
+            "client_gen_tok_per_s": 36.77,
+            "server_pp_tok_per_s": 161.59,
+            "server_gen_tok_per_s": 35.45,
+            "draft_accept_pct": 49.3,
+            "output_chars": 316,
+            "turn_id": "turn4_post_restart_ssd",
+            "server_restart_s": 22.14,
+            "model_reload_s": 0.29
+          }
+        ]
+      },
+      "status": "ok",
+      "startup_log_summary": {
+        "log_notes": [
+          "Splash model unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS is already installed in ~/Library/Application Support/Splash/models/.selections/1cd41fb6e8b902b96313d723c92019e20f682cc3d31b3dc41ec768da86ffab03",
+          "15:26:02 SSD cache: up to 10.0 GiB of persistent files in ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/splash_ink_cache/9b607bd9e1983dfafed4fc5173a82af9 (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.",
+          "15:26:02 Routed experts load with their layers: memory holds their 10227 MiB (--expert-memory auto).",
+          "15:26:02 Memory runs requests at once by their context: 4 at 4K, 4 at 16K, 4 at 32K tokens, of the 4 lanes (--max-concurrent-requests).",
+          "15:26:02 Beside one request of the whole 224081-token context, memory runs 1 request at a time: the plan's 3936 MiB for states and KV hold its KV and 1 lane's state of 46 MiB, and further requests wait for a lane's memory; 2 at once take --max-context 217937 or less.",
+          "15:26:02 Persistent cache ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/splash_ink_cache/9b607bd9e1983dfafed4fc5173a82af9: took back 7 restore points over 168 KV blocks (225 MiB); left 9 copies behind.",
+          "15:26:15 Runtime precision on GPU family 9 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations bf16 (--activations).",
+          "15:26:16 Ready \u00b7 unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS \u00b7 context 224,081 \u00b7 text only \u00b7 http://127.0.0.1:18133",
+          "15:26:17 Started \u00b7 request 1 \u00b7 input 18 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:26:18 Done \u00b7 request 1 \u00b7 input 18 \u00b7 cached 0 \u00b7 output 4 \u00b7 TTFT 0.2s \u00b7 36.3 tok/s \u00b7 4.0 tok/cycle \u00b7 thinking open at length",
+          "15:26:18 Memory: in-service claim of request 2 needs 99.0 MiB, 132 pages: met past the host (0.0 MiB now, 0.0 later)",
+          "15:26:18 Memory: optional claim of request 2 needs 4.4 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)",
+          "15:26:18 Memory: in-service claim of request 2 needs 4.4 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)",
+          "15:26:18 Started \u00b7 request 2 \u00b7 input 5,132 \u00b7 cached 5,056 \u00b7 reuse ended: prompt parts from the cache at 5,056 \u00b7 effort absent",
+          "15:26:18 Memory: optional claim of request 2 needs 4.4 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)",
+          "15:26:21 Done \u00b7 request 2 \u00b7 input 5,132 \u00b7 cached 5,056 \u00b7 output 96 \u00b7 TTFT 0.6s \u00b7 35.5 tok/s \u00b7 4.0 tok/cycle \u00b7 thinking open at length"
+        ]
+      }
+    },
+    "omlx_089_splash_inkling2_iq3xxs_guard_off": {
+      "arm": "omlx_089_splash_inkling2_iq3xxs_guard_off",
+      "model_id": "Inkling-2-Mini-UD-IQ3_XXS",
+      "hillclimb_wait": {
+        "waited_s": 240.65,
+        "clean": false,
+        "still_running": 1
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "server_startup_s": 5.25,
+      "first_request_load_s": 57.88,
+      "single_stream_novel": {
+        "mean_tg": 38.11,
+        "median_tg": 39.79,
+        "min_tg": 33.54,
+        "max_tg": 41.0,
+        "mean_ttft_s": 0.537,
+        "prompts": [
+          {
+            "prompt_tokens": 36,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.576,
+            "decode_s": 3.996,
+            "total_s": 4.572,
+            "client_pp_tok_per_s": 62.52,
+            "client_gen_tok_per_s": 39.79,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 633,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.552,
+            "decode_s": 3.878,
+            "total_s": 4.43,
+            "client_pp_tok_per_s": 124.96,
+            "client_gen_tok_per_s": 41.0,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 613,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 60,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.483,
+            "decode_s": 4.741,
+            "total_s": 5.224,
+            "client_pp_tok_per_s": 124.12,
+            "client_gen_tok_per_s": 33.54,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 640,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 10.295,
+        "decode_wall_s": 9.495,
+        "total_out_tokens": 320,
+        "aggregate_e2e_tok_per_s": 31.08,
+        "aggregate_decode_tok_per_s": 33.7,
+        "mean_per_stream_tg": 35.96,
+        "mean_ttft_s": 3.24,
+        "max_ttft_s": 5.691,
+        "requests": [
+          {
+            "prompt_tokens": 68,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.789,
+            "decode_s": 4.267,
+            "total_s": 5.055,
+            "client_pp_tok_per_s": 86.24,
+            "client_gen_tok_per_s": 37.27,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 632,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 101,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 5.691,
+            "decode_s": 4.589,
+            "total_s": 10.279,
+            "client_pp_tok_per_s": 17.75,
+            "client_gen_tok_per_s": 34.65,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 719,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "batch_4_stream": {
+        "streams": 4,
+        "wall_s": 22.902,
+        "decode_wall_s": 22.17,
+        "total_out_tokens": 640,
+        "aggregate_e2e_tok_per_s": 27.95,
+        "aggregate_decode_tok_per_s": 28.87,
+        "mean_per_stream_tg": 32.14,
+        "mean_ttft_s": 8.272,
+        "max_ttft_s": 15.963,
+        "requests": [
+          {
+            "prompt_tokens": 69,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.712,
+            "decode_s": 4.662,
+            "total_s": 5.374,
+            "client_pp_tok_per_s": 96.96,
+            "client_gen_tok_per_s": 34.1,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 698,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 102,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 10.575,
+            "decode_s": 4.832,
+            "total_s": 15.407,
+            "client_pp_tok_per_s": 9.65,
+            "client_gen_tok_per_s": 32.91,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 700,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 93,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 15.963,
+            "decode_s": 6.901,
+            "total_s": 22.863,
+            "client_pp_tok_per_s": 5.83,
+            "client_gen_tok_per_s": 23.04,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 653,
+            "prompt_id": "p3_asyncio_pool"
+          },
+          {
+            "prompt_tokens": 73,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 5.837,
+            "decode_s": 4.13,
+            "total_s": 9.966,
+            "client_pp_tok_per_s": 12.51,
+            "client_gen_tok_per_s": 38.5,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 589,
+            "prompt_id": "p4_intervals_rust"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 770.9,
+        "total_host_rss_gb": 0.753,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 48.9
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 0.9
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 29.3
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 691.3
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 0.5
+          }
+        ]
+      },
+      "memory_after_prefix": {
+        "total_host_rss_mb": 958.0,
+        "total_host_rss_gb": 0.936,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 45.3
+          },
+          {
+            "comm": "sh",
+            "rss_mb": 1.5
+          },
+          {
+            "comm": "python3",
+            "rss_mb": 27.6
+          },
+          {
+            "comm": "splash",
+            "rss_mb": 883.2
+          },
+          {
+            "comm": "sleep",
+            "rss_mb": 0.5
+          }
+        ]
+      },
+      "prefix_cache_4k": {
+        "prompt_tokens": 5133,
+        "cold_ttft_s": 24.162,
+        "warm_turn2_ttft_s": 1.626,
+        "warm_turn3_ttft_s": 0.604,
+        "warm_mean_ttft_s": 1.115,
+        "warm_speedup_x": 21.67,
+        "post_restart_ssd_ttft_s": 0.65,
+        "post_restart_ssd_speedup_x": 37.17,
+        "ssd_cache_disk_mb": 276.4,
+        "turns": [
+          {
+            "prompt_tokens": 5133,
+            "cached_tokens": 0,
+            "out_tokens": 96,
+            "ttft_s": 24.162,
+            "decode_s": 4.919,
+            "total_s": 29.081,
+            "client_pp_tok_per_s": 212.44,
+            "client_gen_tok_per_s": 19.31,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 271,
+            "turn_id": "turn1_cold",
+            "needle_found": false
+          },
+          {
+            "prompt_tokens": 5126,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 1.626,
+            "decode_s": 5.885,
+            "total_s": 7.511,
+            "client_pp_tok_per_s": 3152.37,
+            "client_gen_tok_per_s": 16.14,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 354,
+            "turn_id": "turn2_warm"
+          },
+          {
+            "prompt_tokens": 5125,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 0.604,
+            "decode_s": 3.796,
+            "total_s": 4.4,
+            "client_pp_tok_per_s": 8485.85,
+            "client_gen_tok_per_s": 25.03,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 332,
+            "turn_id": "turn3_warm"
+          },
+          {
+            "prompt_tokens": 5135,
+            "cached_tokens": 5056,
+            "out_tokens": 96,
+            "ttft_s": 0.65,
+            "decode_s": 2.753,
+            "total_s": 3.404,
+            "client_pp_tok_per_s": 7896.5,
+            "client_gen_tok_per_s": 34.5,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 365,
+            "turn_id": "turn4_post_restart_ssd",
+            "server_restart_s": 3.32,
+            "model_reload_s": 17.71
+          }
+        ]
+      },
+      "status": "ok",
+      "splash_child_log_summary": {
+        "log_notes": [
+          "Splash model omlx/Inkling-2-Mini-UD-IQ3_XXS-cc16b249 is already installed in ~/Library/Application Support/Splash/models/.selections/36a089a7bed53ab68e47acfbf9207612e2859606d6bd7c2d9c03f9afdbf8c124",
+          "15:30:30 --max-memory capped: its 18.9 GiB exceed the most it can set on this Mac, 16.8 GiB, Metal's recommended working set less its margin.",
+          "15:30:38 --max-memory capped: its 18.9 GiB exceed the most it can set on this Mac, 16.8 GiB, Metal's recommended working set less its margin.",
+          "15:30:43 SSD cache: up to 10.0 GiB of persistent files in ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/omlx_ink_guardoff_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5 (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.",
+          "15:30:43 Routed experts load with their layers: memory holds their 10227 MiB (--expert-memory auto).",
+          "15:30:43 Memory runs requests at once by their context: 4 at 4K, 4 at 16K, 4 at 32K tokens, of the 4 lanes (--max-concurrent-requests).",
+          "15:30:43 Beside one request of the whole 224081-token context, memory runs 1 request at a time: the plan's 3936 MiB for states and KV hold its KV and 1 lane's state of 46 MiB, and further requests wait for a lane's memory; 2 at once take --max-context 217937 or less.",
+          "15:30:43 Persistent cache ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/omlx_ink_guardoff_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.",
+          "15:30:44 --max-memory capped: its 18.9 GiB exceed the most it can set on this Mac, 16.8 GiB, Metal's recommended working set less its margin.",
+          "15:30:49 SSD cache: up to 10.0 GiB of persistent files in ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/omlx_ink_guardoff_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5 (its quota, while its volume has room beyond the 10.0 GiB it keeps free); KV pages of 3168 KiB and states of 4 MiB, a state's write staging through 4 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.",
+          "15:30:49 Routed experts load with their layers: memory holds their 10227 MiB (--expert-memory auto).",
+          "15:30:49 Memory runs requests at once by their context: 4 at 4K, 4 at 16K, 4 at 32K tokens, of the 4 lanes (--max-concurrent-requests).",
+          "15:30:49 Beside one request of the whole 224081-token context, memory runs 1 request at a time: the plan's 3936 MiB for states and KV hold its KV and 1 lane's state of 46 MiB, and further requests wait for a lane's memory; 2 at once take --max-context 217937 or less.",
+          "15:30:49 Persistent cache ~/.gemini/antigravity/brain/44515525-081f-4426-b909-4d6c5fb0f342/scratch/bench_run_p2/omlx_ink_guardoff_base/ssd_cache/splash/Inkling-2-Mini-UD-IQ3_XXS-cc16b249/c0e02afcb295ba1d71c3e9821b3c94b5: took back 0 restore points over 0 KV blocks (0 MiB); left 0 copies behind.",
+          "15:31:26 Runtime precision on GPU family 9 with 10 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states none (--cached-states), activations bf16 (--activations).",
+          "15:31:26 Ready \u00b7 omlx/Inkling-2-Mini-UD-IQ3_XXS-cc16b249 \u00b7 context 224,081 \u00b7 text only \u00b7 http://127.0.0.1:65383",
+          "15:31:27 Started \u00b7 request 1 \u00b7 input 20 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:31:27 Done \u00b7 request 1 \u00b7 input 20 \u00b7 cached 0 \u00b7 output 8 \u00b7 TTFT 0.3s \u00b7 56.0 tok/s \u00b7 8.0 tok/cycle \u00b7 thinking open at length",
+          "15:31:27 Started \u00b7 request 2 \u00b7 input 36 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:31:27 Memory: in-service claim of request 2 needs 4.4 MiB, 1 state buffers: met past the host (0.0 MiB now, 0.0 later)",
+          "15:31:28 Memory: optional claim of request 2 needs 4.4 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)",
+          "15:31:32 Done \u00b7 request 2 \u00b7 input 36 \u00b7 cached 0 \u00b7 output 160 \u00b7 TTFT 0.3s \u00b7 38.2 tok/s \u00b7 4.7 tok/cycle \u00b7 thinking open at length",
+          "15:31:32 Memory: in-service claim of request 3 needs 4.4 MiB, a state buffer no cached state holds: met past the host (0.0 MiB now, 0.0 later)",
+          "15:31:32 Started \u00b7 request 3 \u00b7 input 69 \u00b7 cached 0 \u00b7 reuse ended: nothing matched \u00b7 effort absent",
+          "15:31:33 Memory: optional claim of request 3 needs 4.4 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)"
+        ]
+      }
+    },
+    "omlx_089_native_mlx_qwen25_coder_3b_warm_jit": {
+      "status": "ok",
+      "model_id": "mlx-community--Qwen2.5-Coder-3B-Instruct-4bit",
+      "hillclimb_wait": {
+        "waited_s": 0.0,
+        "clean": true
+      },
+      "power_source": "Now drawing from 'AC Power'",
+      "single_stream_novel": {
+        "mean_tg": 46.4,
+        "median_tg": 46.72,
+        "min_tg": 45.37,
+        "max_tg": 47.1,
+        "mean_ttft_s": 0.191,
+        "prompts": [
+          {
+            "prompt_tokens": 48,
+            "cached_tokens": 0,
+            "out_tokens": 78,
+            "ttft_s": 0.149,
+            "decode_s": 1.697,
+            "total_s": 1.846,
+            "client_pp_tok_per_s": 321.9,
+            "client_gen_tok_per_s": 45.37,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 390,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 78,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.212,
+            "decode_s": 3.376,
+            "total_s": 3.588,
+            "client_pp_tok_per_s": 367.45,
+            "client_gen_tok_per_s": 47.1,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 549,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 73,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.211,
+            "decode_s": 3.403,
+            "total_s": 3.614,
+            "client_pp_tok_per_s": 345.38,
+            "client_gen_tok_per_s": 46.72,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 702,
+            "prompt_id": "p3_asyncio_pool"
+          }
+        ]
+      },
+      "batch_2_stream": {
+        "streams": 2,
+        "wall_s": 4.996,
+        "decode_wall_s": 4.626,
+        "total_out_tokens": 231,
+        "aggregate_e2e_tok_per_s": 46.24,
+        "aggregate_decode_tok_per_s": 49.93,
+        "mean_per_stream_tg": 38.63,
+        "mean_ttft_s": 0.381,
+        "max_ttft_s": 0.394,
+        "requests": [
+          {
+            "prompt_tokens": 63,
+            "cached_tokens": 0,
+            "out_tokens": 71,
+            "ttft_s": 0.394,
+            "decode_s": 1.632,
+            "total_s": 2.026,
+            "client_pp_tok_per_s": 159.83,
+            "client_gen_tok_per_s": 42.9,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 346,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 93,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.367,
+            "decode_s": 4.626,
+            "total_s": 4.993,
+            "client_pp_tok_per_s": 253.42,
+            "client_gen_tok_per_s": 34.37,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 549,
+            "prompt_id": "p2_sql_dau"
+          }
+        ]
+      },
+      "batch_4_stream": {
+        "streams": 4,
+        "wall_s": 9.617,
+        "decode_wall_s": 8.796,
+        "total_out_tokens": 496,
+        "aggregate_e2e_tok_per_s": 51.58,
+        "aggregate_decode_tok_per_s": 56.39,
+        "mean_per_stream_tg": 19.29,
+        "mean_ttft_s": 1.141,
+        "max_ttft_s": 1.664,
+        "requests": [
+          {
+            "prompt_tokens": 63,
+            "cached_tokens": 0,
+            "out_tokens": 78,
+            "ttft_s": 0.821,
+            "decode_s": 4.351,
+            "total_s": 5.172,
+            "client_pp_tok_per_s": 76.76,
+            "client_gen_tok_per_s": 17.7,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 390,
+            "prompt_id": "p1_intervals"
+          },
+          {
+            "prompt_tokens": 93,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 0.868,
+            "decode_s": 8.452,
+            "total_s": 9.32,
+            "client_pp_tok_per_s": 107.19,
+            "client_gen_tok_per_s": 18.81,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 549,
+            "prompt_id": "p2_sql_dau"
+          },
+          {
+            "prompt_tokens": 88,
+            "cached_tokens": 0,
+            "out_tokens": 160,
+            "ttft_s": 1.664,
+            "decode_s": 7.952,
+            "total_s": 9.616,
+            "client_pp_tok_per_s": 52.89,
+            "client_gen_tok_per_s": 19.99,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 710,
+            "prompt_id": "p3_asyncio_pool"
+          },
+          {
+            "prompt_tokens": 66,
+            "cached_tokens": 0,
+            "out_tokens": 98,
+            "ttft_s": 1.213,
+            "decode_s": 4.696,
+            "total_s": 5.909,
+            "client_pp_tok_per_s": 54.41,
+            "client_gen_tok_per_s": 20.66,
+            "server_pp_tok_per_s": null,
+            "server_gen_tok_per_s": null,
+            "draft_accept_pct": null,
+            "output_chars": 505,
+            "prompt_id": "p4_intervals_rust"
+          }
+        ]
+      },
+      "memory_after_batch": {
+        "total_host_rss_mb": 2178.3,
+        "total_host_rss_gb": 2.127,
+        "processes": [
+          {
+            "comm": "omlx-server",
+            "rss_mb": 2178.3
+          }
+        ]
+      }
+    }
+  }
+}

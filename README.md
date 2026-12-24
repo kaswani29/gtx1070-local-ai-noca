@@ -30,6 +30,9 @@ Reviving an old **2016 EVGA GTX 1070 (8 GB)** + **48 GB DDR4-2133 RAM** desktop 
 ### Full Visual Showcase (Animated Walkthrough — 2.5s/slide)
 ![GTX 1070 Visual Progression Showcase](assets/gtx1070_progression.gif)
 
+### Track 4: Pascal `sm_61` `IQ2/IQ3/Q2_0` CUDA Kernel (`+95.5%` Muse-Glimmer, `+176%` `Q2_0`) & M4 Metal 4 Hill-Climb
+![Track 4 Pascal sm_61 CUDA Kernel and Apple M4 Metal 4 Hill-Climb](charts/chart9_pascal_track4_kernel_hillclimb.png)
+
 ### Wave 3: 3-Engine Pascal Showdown (`PolyStrata` `strata-poly` v0.1.66 `sm_61` — **`46.03 tok/s` on 35B Qwen4!**)
 ![3 Engines Head-to-Head on a 2016 GTX 1070](charts/chart8_four_engine_showdown.png)
 
@@ -152,6 +155,63 @@ Deployed to `/opt/llama-cpp` after passing **10,685 / 10,685 CUDA unit tests** (
 | **`Inkling-2-Mini`** (`cache 3600 cs=0.95 -lm none + dspark`) | **19.40 tok/s novel**, **21.83 tok/s @ 8K** | Eliminated `-lm none` OpenMP contention collapse; new all-time record |
 | **`NemoChonk-95B-A7B`** (`cache 2400 cs=0.0 -lm none`) | **16.40–16.42 tok/s novel**, **159.1 pp / 15.37 tg @ 6K** | **+17.8%** over prior best (`14.02 → 16.42 tok/s` all-time 95B record on GTX 1070!) |
 | **`Muse-Glimmer-1.5-30B-Uncensored`** (`RCO-7460M-IQ2_XXS_RXS`, 6.95 GiB) | **9.97–10.16 tok/s novel**, **53/53 layers 100% in 8 GB VRAM** even at **32K ctx** (`7,345 MiB`), 100% needle, 4/4 coding tests, zero refusals | **3.2× faster** than 14.6 GB Q4 (`3.17 tok/s`) with 847 MiB free VRAM at 32K context |
+
+---
+
+## Track 4: Pascal `sm_61` `IQ2/IQ3/Q2_0` CUDA Kernel Hill-Climb (`+95.5%` Muse-Glimmer, `+176%` `Q2_0`)
+
+A single-file patch to `ggml/src/ggml-cuda/mmvq.cu` (`+327/-56` lines, **0 register spills**, **`3,679/3,679` `MUL_MAT` + `1,761/1,761` `MUL_MAT_ID` = `5,440/5,440` CUDA tests PASS**) deployed to `/opt/llama-cpp` (`0 MiB` idle VRAM, backup at `/opt/llama-cpp.pre-track4.bak`). Raw capture: [`results/pascal_iq2_kernel_hillclimb_gtx1070.json`](results/pascal_iq2_kernel_hillclimb_gtx1070.json) · chart: [`charts/chart9_pascal_track4_kernel_hillclimb.png`](charts/chart9_pascal_track4_kernel_hillclimb.png).
+
+**What changed:** Profiling `Muse-Glimmer-1.5` (`7.45 GB` weights, `29.78 tok/s` RO ceiling) showed `90.5%` of decode time sat in `IQ2/IQ3` `M=1` `MUL_MAT` kernels bound by L1/TEX LUT-scatter + `rpb=1`, not ALU. Combining **shared-memory LUT staging** (`1–8 KB`), **PRMT `iq_sign_grid`**, **per-quant optimal Pascal `nwarps` (`1` warp with `__syncwarp` or `2` warps) at `rpb=4`**, **IQ4 PRMT**, and a cold `#pragma unroll 1` tail delivered massive `M=1` wins while preserving `Q4_K` codegen (`209.25 → 208.74 µs`, `56` regs, `0` spills):
+
+| Quant (`4096×14336`, `M=1`) | Baseline µs | Track 4 µs | Speedup | Effective BW (of `221.7 GB/s` RO) | Regs / Smem / Spills |
+|---|---:|---:|---:|---:|---:|
+| **`Q2_0`** | 406.08 | **147.03** | **`+176.2%`** | `112.4 GB/s` (`50.7%`) | `61` / `512 B` / `0` |
+| **`IQ2_XXS`** | 187.74 | **94.81** | **`+98.0%`** | `159.7 GB/s` (`72.0%`) | `72` / `2 KB` / `0` |
+| **`IQ3_S`** | 273.65 | **140.18** | **`+95.2%`** | `180.0 GB/s` (`81.2%`) | `93` / `2 KB` / `0` |
+| **`IQ3_XXS`** | 242.37 | **124.58** | **`+94.5%`** | **`180.4 GB/s` (`81.4%`)** | `74` / `1.5 KB` / `0` |
+| **`IQ2_XS`** | 200.64 | **105.62** | **`+90.0%`** | `160.7 GB/s` (`72.5%`) | `77` / `4 KB` / `0` |
+| **`IQ2_S`** | 209.58 | **111.19** | **`+88.5%`** | `169.2 GB/s` (`76.3%`) | `79` / `8.5 KB` / `0` |
+| **`IQ4_XS`** | 478.88 | **339.45** | **`+41.1%`** | — | `72` / `512 B` / `0` |
+| **`IQ4_NL`** | 446.70 | **322.42** | **`+38.5%`** | — | `56` / `512 B` / `0` |
+
+**End-to-End Novel-Prompt A/B (`ctl-a → cand → ctl-b`):**
+
+| Model (100% VRAM / Upstream `llama.cpp`) | Control A / B | Track 4 `cand` | Gain vs. Ctl Mean | Coding (10/10) |
+|---|---:|---:|---:|---|
+| **`Muse-Glimmer-1.5-30B-Uncensored`** (`IQ2_XXS_RXS`) | `10.11` / `9.70 tok/s` | **`19.35 tok/s`** *(`tg64`: `10.58 → 20.55`, `+94.2%`)* | **`+95.5%` (`6.1×` vs Day 1 Q4 `3.17`!)** | **PASS (`18.81 tok/s`)** |
+| **`Gemma-4-26B-A4B-Heretic`** (`IQ2_S`) | `53.44` / `56.62 tok/s` | **`59.03 tok/s`** *(peak **`61.73`**)* | **`+7.3%`** | — |
+| **`Inkling-2-Mini`** (`IQ2_S`, looped MoE) | `29.89` / `29.90 tok/s` | **`29.91 tok/s`** | `+0.1%` *(no regression)* | **PASS (`36.03 tok/s`)** |
+
+---
+
+## Apple M4 Metal 4 Clean-Room INT4 Kernel Hill-Climb
+
+Measured on Apple M4 (10-core GPU, 24 GB Unified Memory, macOS `26.5.2`, `MTLLanguageVersion4_0`, `B=8` P0-locked GPU timestamps, affine `uint4` group-64) — **`410/410` full-shape `fp64` checks PASS** (worst peak-rel err `7.23e-4`, worst L2-rel err `4.69e-4`, zero NaN/Inf) and **`15/15` interleaved `ctl-a → cand → ctl-b` transitions won** on both min and median. Measured ceilings: **`102.28 GB/s` RO read BW** and **`3.71 TFLOPS` FP16 MPS GEMM**. Raw capture: [`results/m4_metal4_kernel_hillclimb.json`](results/m4_metal4_kernel_hillclimb.json).
+
+| Workload (`5120×15360` MLP / Fused SwiGLU) | Winning Kernel | Best Latency / Rate | % of Real M4 Ceiling | vs. Naive / Prior |
+|---|---|---:|---:|---|
+| **`M=1` Decode** (Fused MLP Block) | Bit-lift `0x6400/0x5400` + deferred scale | `1.460 ms` / **`91.0 GB/s`** | **`88.9%`** of `102.3 GB/s` RO | **`1.30×` vs naive** (`1.894 → 1.460 ms`) |
+| **`M=8` Verify** (Fused Gate+Up+SwiGLU) | Metal 4 `matmul2d` `cooperative_tensor` | `0.939 ms` / **`89.5–94.6 GB/s`** | **`87.5–92.5%`** of RO BW | **`+31.5%` vs fused `simdgroup_half8x8`** (`4.32×` MLP) |
+| **`M=16` Verify** (Fused Gate+Up+SwiGLU) | Metal 4 `matmul2d` `cooperative_tensor` | `1.585 ms` / **`3.18 TFLOPS`** | **`85.6%`** of `3.71 TF` FP16 peak | **`+11.9%` vs `simdgroup_half8x8`** (`5.51×` MLP) |
+
+*Honest negative finding:* Single-projection `M=8` Metal 4 `matmul2d` (`0.624–0.656 ms`) was `12–19%` slower than lock-free `simdgroup_half8x8` (`0.506–0.575 ms`) due to tile setup overhead at small `M=8`; fusing Gate+Up+SwiGLU (or running `M=16`) amortized setup and let Metal 4 `matmul2d` win decisively.
+
+---
+
+## Apple M4 Mac mini: `oMLX 0.8.9` vs. `Splash 1.9.1`
+
+Benchmarked on the same 3 novel coding prompts (`temp=0`, `max_tokens=160`), 2- and 4-stream concurrent batches (unique salt tags), and a ~4K–5K prefix cache + full restart SSD restore test. Raw capture: [`results/m4_omlx_089_bench.json`](results/m4_omlx_089_bench.json).
+
+| Engine & Model | 1-Stream Novel `tg` | 2-Stream Decode | 4-Stream Decode | 4K–5K Prefix Cache (Cold → Warm / Post-Restart SSD) |
+|---|---:|---:|---:|---|
+| **`oMLX 0.8.9` Native MLX** (`Qwen2.5-Coder-3B-4bit`, cold JIT) | `30.23 tok/s` *(`46.40` warm)* | **`85.02 tok/s`** *(`1.83×` vs warm 1s)* | **`125.84 tok/s`** *(`2.71×` vs warm 1s)* | `7.80 s → 0.82 s` (**`9.6×` warm**) / **`0.81 s` (`9.6×` SSD)** |
+| **`Splash 1.9.1`** (`Inkling-2-Mini-UD-IQ3_XXS`, RAM-resident) | `30.47 tok/s` | `31.29 tok/s` | `34.63 tok/s` | `17.47 s → 0.65 s` (**`26.8×` warm**) / **`0.68 s` (`25.9×` SSD)** |
+| **`oMLX 0.8.9` → Splash** (`Inkling`, **default `guard balanced`**) | `13.14 tok/s` *(throttled!)* | `10.65 tok/s` | `9.39 tok/s` | `19.25 s → 4.80 s` (`4.0×` warm) / `6.18 s` (`3.1×` SSD) |
+| **`oMLX 0.8.9` → Splash** (`Inkling`, **`--memory-guard off`**) | **`38.11 tok/s`** | **`33.70 tok/s`** | `28.87 tok/s` | `24.16 s → 1.12 s` (`21.7×` warm) / **`0.65 s` (`37.2×` SSD)** |
+| **`oMLX 0.8.9` → Splash** (`Qwen4-35B-Q4_K_M`, default guard) | `7.65 tok/s` *(throttled!)* | `7.16 tok/s` | — | `9.21 s → 3.68 s` (`2.5×` warm) / `3.87 s` (`2.4×` SSD) |
+
+**Key takeaway & honest GGUF footgun:** On **native MLX**, `oMLX 0.8.9` delivers genuine continuous batching (**`1.83×` 2-stream**, **`2.71×` 4-stream**) and **`9.6×`** post-restart SSD prefix caching. On **GGUF models**, raw `Splash 1.9.1 --persistent-cache` already gives **`26×` SSD prefix caching** (`17.47 s → 0.68 s`), and **oMLX's default `--memory-guard balanced` throttles 24 GB Macs by `2.9×–3.6×`** (`13.14` vs `38.11 tok/s` on `Inkling`; `7.65` vs `27.44 tok/s` on `Qwen4-35B`) unless `--memory-guard off` is explicitly passed.
 
 ---
 
@@ -368,7 +428,7 @@ noca task start mac-agent --task-id demo-1 --approve-tools \
 - [`computer_use_test.py`](computer_use_test.py) — Lightweight read-only macOS screenshot + click-grounding test script
 - [`configs/hybrid-routing/`](configs/hybrid-routing/) — OpenCode v2 + LiteLLM cloud/local fallback routing templates & 1-command `ubuntu_gpu_status.sh` dashboard
 - [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — Multi-agent orchestration log (what worked & didn't across Neon XHigh, Codex Astra High, Neon High, and Helium High)
-- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json), [`tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json), [`polystrata_wave3_gtx1070.json`](results/polystrata_wave3_gtx1070.json))
+- [`results/`](results/) — Raw JSON benchmark captures ([`baseline_qwen4_glimmer.json`](results/baseline_qwen4_glimmer.json), [`baseline_inkling_gemma4.json`](results/baseline_inkling_gemma4.json), [`baseline_nemochonk.json`](results/baseline_nemochonk.json), [`optimized_all5.json`](results/optimized_all5.json), [`long_context.json`](results/long_context.json), [`bonus_tuning.json`](results/bonus_tuning.json), [`track4_1_2_gpu_eval.json`](results/track4_1_2_gpu_eval.json), [`novel_prompt_winner.json`](results/novel_prompt_winner.json), [`multimodal_tools_winner.json`](results/multimodal_tools_winner.json), [`hybrid_noca_e2e.json`](results/hybrid_noca_e2e.json), [`track3_and_muse8gb_eval.json`](results/track3_and_muse8gb_eval.json), [`track3d_cache_fill_eval.json`](results/track3d_cache_fill_eval.json), [`loyal_6gb_gtx1070.json`](results/loyal_6gb_gtx1070.json), [`m4_splash_moeshift_bench.json`](results/m4_splash_moeshift_bench.json), [`gsq_rco_wave1_gtx1070.json`](results/gsq_rco_wave1_gtx1070.json), [`tandem_v073_wave2_gtx1070.json`](results/tandem_v073_wave2_gtx1070.json), [`polystrata_wave3_gtx1070.json`](results/polystrata_wave3_gtx1070.json), [`pascal_iq2_kernel_hillclimb_gtx1070.json`](results/pascal_iq2_kernel_hillclimb_gtx1070.json), [`m4_metal4_kernel_hillclimb.json`](results/m4_metal4_kernel_hillclimb.json), [`m4_omlx_089_bench.json`](results/m4_omlx_089_bench.json))
 
 ---
 

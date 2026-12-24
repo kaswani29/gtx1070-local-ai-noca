@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="744" viewBox="0 0 1300 744">
+<defs>
+  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">    <stop offset="0%" stop-color="#0D1117"/><stop offset="100%" stop-color="#111827"/>  </linearGradient>
+  <linearGradient id="winGrad" x1="0" y1="0" x2="1" y2="0">    <stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/>  </linearGradient>
+  <linearGradient id="m4Grad" x1="0" y1="0" x2="1" y2="0">    <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#A78BFA"/>  </linearGradient>
+</defs>
+<rect width="1300" height="744" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5"/>
+<text x="34" y="44" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">Track 4 Pascal sm_61 CUDA Kernel &amp; Apple M4 Metal 4 Hill-Climb</text>
+<text x="34" y="68" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.4">Single-file mmvq.cu (+327/-56, 0 spills, 5,440/5,440 CUDA PASS) · Clean-room Metal 4 INT4 (410/410 fp64 PASS, 15/15 interleaved wins)</text>
+<rect x="928" y="23" width="338" height="36" rx="18" fill="#064E3B" stroke="#10B981" stroke-width="1.3"/>
+<text x="1097" y="46" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.6" font-weight="700">6.1× Muse-Glimmer · 92.5% M4 BW</text>
+<rect x="34" y="85" width="12" height="12" rx="3" fill="#10B981"/><text x="52" y="95" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="500">Track 4 Winner (GTX 1070 sm_61)</text>
+<rect x="296" y="85" width="12" height="12" rx="3" fill="#38BDF8"/><text x="314" y="95" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="500">Achieved BW (IQ2/IQ3 vs RO Ceiling)</text>
+<rect x="592" y="85" width="12" height="12" rx="3" fill="#A78BFA"/><text x="610" y="95" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="500">M4 Metal 4 INT4 (cooperative_tensor)</text>
+<rect x="888" y="85" width="12" height="12" rx="3" fill="#F59E0B"/><text x="906" y="95" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="500">Measured Hardware RO / FP16 Ceiling</text>
+<rect x="34" y="114" width="608" height="514" rx="12" fill="#161B22" stroke="#059669" stroke-width="1.2"/>
+<text x="54" y="143" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700">A. Track 4 Pascal sm_61 M=1 Microbench</text>
+<text x="54" y="161" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.9">4096×14336 kernel speedup (0 spills) &amp; effective GB/s vs real RO ceiling</text>
+<rect x="479.6" y="128" width="144.4" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+<text x="551.8" y="144" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">8/8 QUANTS FASTER</text>
+<text x="54" y="186" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">M=1 SPEEDUP vs BASELINE (baseline µs → Track 4 µs)</text>
+<line x1="136.0" y1="194" x2="136.0" y2="406" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="136.0" y="419" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">+0%</text>
+<line x1="215.0" y1="194" x2="215.0" y2="406" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="215.0" y="419" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">+50%</text>
+<line x1="294.0" y1="194" x2="294.0" y2="406" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="294.0" y="419" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">+100%</text>
+<line x1="373.0" y1="194" x2="373.0" y2="406" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="373.0" y="419" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">+150%</text>
+<text x="126" y="211.5" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">Q2_0</text>
+<rect x="136" y="197.0" width="278.4" height="19" rx="4" fill="url(#winGrad)" fill-opacity="0.95"/>
+<text x="422.4" y="211.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+176.2%</text>
+<text x="620" y="211.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">406 → 147 µs</text>
+<text x="126" y="237.5" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">IQ2_XXS</text>
+<rect x="136" y="223.0" width="154.9" height="19" rx="4" fill="#10B981" fill-opacity="0.95"/>
+<text x="298.9" y="237.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+98.0%</text>
+<text x="620" y="237.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">188 → 95 µs</text>
+<text x="126" y="263.5" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">IQ3_S</text>
+<rect x="136" y="249.0" width="150.4" height="19" rx="4" fill="#10B981" fill-opacity="0.95"/>
+<text x="294.4" y="263.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+95.2%</text>
+<text x="620" y="263.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">274 → 140 µs</text>
+<text x="126" y="289.5" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="700">IQ3_XXS</text>
+<rect x="136" y="275.0" width="149.4" height="19" rx="4" fill="#10B981" fill-opacity="0.95"/>
+<text x="293.4" y="289.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+94.5%</text>
+<text x="620" y="289.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">242 → 125 µs</text>
+<text x="126" y="315.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">IQ2_XS</text>
+<rect x="136" y="301.0" width="142.1" height="19" rx="4" fill="#10B981" fill-opacity="0.95"/>
+<text x="286.1" y="315.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+90.0%</text>
+<text x="620" y="315.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">201 → 106 µs</text>
+<text x="126" y="341.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">IQ2_S</text>
+<rect x="136" y="327.0" width="139.8" height="19" rx="4" fill="#10B981" fill-opacity="0.95"/>
+<text x="283.8" y="341.0" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+88.5%</text>
+<text x="620" y="341.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">210 → 111 µs</text>
+<text x="126" y="367.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">IQ4_XS</text>
+<rect x="136" y="353.0" width="64.9" height="19" rx="4" fill="#38BDF8" fill-opacity="0.95"/>
+<text x="208.9" y="367.0" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+41.1%</text>
+<text x="620" y="367.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">479 → 339 µs</text>
+<text x="126" y="393.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="500">IQ4_NL</text>
+<rect x="136" y="379.0" width="60.9" height="19" rx="4" fill="#38BDF8" fill-opacity="0.95"/>
+<text x="204.9" y="393.0" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">+38.5%</text>
+<text x="620" y="393.0" text-anchor="end" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.8">447 → 322 µs</text>
+<line x1="54" y1="430" x2="622" y2="430" stroke="#30363D" stroke-width="0.9"/>
+<text x="54" y="449" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="700">ACHIEVED BANDWIDTH vs MEASURED RO CEILING (GB/s)</text>
+<line x1="464.9" y1="458" x2="464.9" y2="588" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4,3"/>
+<text x="460.9" y="449" text-anchor="end" fill="#FBBF24" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700">RO: 221.7 GB/s</text>
+<text x="126" y="472.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">IQ3_XXS</text>
+<rect x="136" y="460.0" width="267.6" height="15.5" rx="3.5" fill="#34D399" fill-opacity="0.90"/>
+<text x="620" y="472.0" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="700">180.4 GB/s (81.4%)</text>
+<text x="126" y="494.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">IQ3_S</text>
+<rect x="136" y="481.5" width="267.0" height="15.5" rx="3.5" fill="#34D399" fill-opacity="0.90"/>
+<text x="620" y="493.5" text-anchor="end" fill="#F0F6FC" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="700">180.0 GB/s (81.2%)</text>
+<text x="126" y="515.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">IQ2_S</text>
+<rect x="136" y="503.0" width="251.0" height="15.5" rx="3.5" fill="#38BDF8" fill-opacity="0.90"/>
+<text x="620" y="515.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="500">169.2 GB/s (76.3%)</text>
+<text x="126" y="537.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">IQ2_XS</text>
+<rect x="136" y="524.5" width="238.4" height="15.5" rx="3.5" fill="#38BDF8" fill-opacity="0.90"/>
+<text x="620" y="536.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="500">160.7 GB/s (72.5%)</text>
+<text x="126" y="558.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">IQ2_XXS</text>
+<rect x="136" y="546.0" width="236.9" height="15.5" rx="3.5" fill="#38BDF8" fill-opacity="0.90"/>
+<text x="620" y="558.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="500">159.7 GB/s (72.0%)</text>
+<text x="126" y="580.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="600">Q2_0</text>
+<rect x="136" y="567.5" width="166.7" height="15.5" rx="3.5" fill="#64748B" fill-opacity="0.90"/>
+<text x="620" y="579.5" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.9" font-weight="500">112.4 GB/s (50.7%)</text>
+<text x="54" y="612" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9.6">Q4_K preserved (209.2 → 208.7 µs, 0 spills) · Smem LUT + PRMT sign grid + per-quant nwarps (1 or 2) @ rpb=4</text>
+<rect x="658" y="114" width="608" height="250" rx="12" fill="#161B22" stroke="#059669" stroke-width="1.2"/>
+<text x="678" y="143" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700">B. Muse-Glimmer-1.5-30B-Uncensored (GTX 1070)</text>
+<text x="678" y="161" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.9">From Day 1 Q4 (14.6 GB) to Track 4 100%-VRAM IQ2_XXS_RXS (7.16 GiB)</text>
+<rect x="1103.6" y="128" width="144.4" height="24" rx="12" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+<text x="1175.8" y="144" text-anchor="middle" fill="#6EE7B7" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+95.5% E2E (6.1×)</text>
+<line x1="836.0" y1="180" x2="836.0" y2="304" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="836.0" y="318" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">0 tok/s</text>
+<line x1="931.0" y1="180" x2="931.0" y2="304" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="931.0" y="318" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">10 tok/s</text>
+<line x1="1026.0" y1="180" x2="1026.0" y2="304" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1026.0" y="318" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">20 tok/s</text>
+<line x1="1121.0" y1="180" x2="1121.0" y2="304" stroke="#262C36" stroke-dasharray="3,4"/>
+<text x="1121.0" y="318" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">30 tok/s</text>
+<line x1="1118.9" y1="178" x2="1118.9" y2="304" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="1115.9" y="174" text-anchor="end" fill="#FBBF24" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.1" font-weight="700">RO max 29.8</text>
+<text x="826" y="201.5" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400">Day 1 Q4 + dflash</text>
+<rect x="836" y="186.0" width="30.1" height="21" rx="4" fill="#64748B" fill-opacity="0.86"/>
+<rect x="871.1" y="187.5" width="108.0" height="18" rx="3" fill="#161B22" fill-opacity="0.90"/>
+<text x="874.1" y="200.5" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="500">3.17 tok/s (1.0×)</text>
+<text x="826" y="231.5" text-anchor="end" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="400">GSQ-RCO (Track 3D)</text>
+<rect x="836" y="216.0" width="96.0" height="21" rx="4" fill="#38BDF8" fill-opacity="0.86"/>
+<rect x="937.0" y="217.5" width="150.0" height="18" rx="3" fill="#161B22" fill-opacity="0.90"/>
+<text x="940.0" y="230.5" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="500">10.11 tok/s (ctl-b 9.70)</text>
+<text x="826" y="261.5" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700">Track 4 E2E novel</text>
+<rect x="836" y="246.0" width="183.8" height="21" rx="4" fill="url(#winGrad)" fill-opacity="0.98"/>
+<rect x="1024.8" y="247.5" width="126.0" height="18" rx="3" fill="#161B22" fill-opacity="0.90"/>
+<text x="1027.8" y="260.5" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">19.35 tok/s ★ (6.1×)</text>
+<text x="826" y="291.5" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700">Track 4 tg64 bench</text>
+<rect x="836" y="276.0" width="195.2" height="21" rx="4" fill="#34D399" fill-opacity="0.98"/>
+<rect x="1036.2" y="277.5" width="144.0" height="18" rx="3" fill="#161B22" fill-opacity="0.90"/>
+<text x="1039.2" y="290.5" fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">20.55 (+94.2% vs 10.58)</text>
+<rect x="676" y="326" width="572" height="28" rx="6" fill="#1C2128" stroke="#30363D" stroke-width="0.9"/>
+<text x="686" y="344" fill="#B1BAC4" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.1"><tspan fill="#34D399" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-weight="700">10/10 code (18.81)</tspan> · Gemma-4: 53.4/56.6 → 59.03 (+7.3%, pk 61.7) · Inkling code: 36.03</text>
+<rect x="658" y="378" width="608" height="250" rx="12" fill="#161B22" stroke="#7C3AED" stroke-width="1.2"/>
+<text x="678" y="407" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700">C. Apple M4 Metal 4 INT4 Kernel Efficiency</text>
+<text x="678" y="425" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.9">% of measured M4 ceiling (102.3 GB/s RO BW · 3.71 TFLOPS FP16 MPS peak)</text>
+<rect x="1103.6" y="392" width="144.4" height="24" rx="12" fill="#2E1065" stroke="#8B5CF6" stroke-width="1"/>
+<text x="1175.8" y="408" text-anchor="middle" fill="#DDD6FE" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">410/410 fp64 PASS</text>
+<line x1="836.0" y1="446" x2="836.0" y2="564" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="836.0" y="579" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">0%</text>
+<line x1="898.5" y1="446" x2="898.5" y2="564" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="898.5" y="579" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">25%</text>
+<line x1="961.0" y1="446" x2="961.0" y2="564" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="961.0" y="579" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">50%</text>
+<line x1="1023.5" y1="446" x2="1023.5" y2="564" stroke="#262C36" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="1023.5" y="579" text-anchor="middle" fill="#8B949E" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">75%</text>
+<line x1="1086.0" y1="446" x2="1086.0" y2="564" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="3,4"/>
+<text x="1086.0" y="579" text-anchor="middle" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.6">100%</text>
+<text x="826" y="467.5" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">M=1 Decode (fused)</text>
+<rect x="836" y="454.0" width="222.2" height="20" rx="4" fill="#38BDF8" fill-opacity="0.96"/>
+<text x="844.0" y="468.0" fill="#FFFFFF" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7" font-weight="700">88.9% · 91.0 GB/s</text>
+<text x="1246" y="468.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.4">1.30× naive MLP</text>
+<text x="826" y="503.5" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">M=8 Verify (M4 SwiGLU)</text>
+<rect x="836" y="490.0" width="231.2" height="20" rx="4" fill="url(#m4Grad)" fill-opacity="0.96"/>
+<text x="844.0" y="504.0" fill="#FFFFFF" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7" font-weight="700">92.5% · 94.6 GB/s</text>
+<text x="1246" y="504.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.4">+31.5% vs simd · 4.32×</text>
+<text x="826" y="539.5" text-anchor="end" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600">M=16 Verify (M4 SwiGLU)</text>
+<rect x="836" y="526.0" width="214.0" height="20" rx="4" fill="url(#m4Grad)" fill-opacity="0.96"/>
+<text x="844.0" y="540.0" fill="#FFFFFF" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7" font-weight="700">85.6% · 3.18 TFLOPS</text>
+<text x="1246" y="540.0" text-anchor="end" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.4">5.51× naive MLP</text>
+<text x="678" y="608" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="9.6">Honest note: single-proj M=8 matmul2d trailed lock-free simd8x8 by 12–19%; fused M=8 &amp; all M=16 win.</text>
+<rect x="34" y="644" width="1232" height="76" rx="11" fill="#1C2128" stroke="#30363D" stroke-width="1.1"/>
+<rect x="48" y="658" width="294" height="48" rx="7" fill="#0D1117" stroke="#10B981" stroke-width="1"/>
+<text x="60" y="677" fill="#10B981" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">Track 4 mmvq.cu Patch</text>
+<text x="60" y="695" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7">+327/-56 · 0 spills · 5,440 CUDA PASS</text>
+<rect x="354" y="658" width="298" height="48" rx="7" fill="#0D1117" stroke="#38BDF8" stroke-width="1"/>
+<text x="366" y="677" fill="#38BDF8" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">Muse-Glimmer-30B (100% VRAM)</text>
+<text x="366" y="695" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7">10.11/9.70 → 19.35 E2E · 20.55 tg64</text>
+<rect x="664" y="658" width="292" height="48" rx="7" fill="#0D1117" stroke="#A78BFA" stroke-width="1"/>
+<text x="676" y="677" fill="#A78BFA" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">M4 Metal 4 INT4 Hill-Climb</text>
+<text x="676" y="695" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7">15/15 wins · 410/410 fp64 · 3.18 TFLOPS</text>
+<rect x="968" y="658" width="284" height="48" rx="7" fill="#0D1117" stroke="#F59E0B" stroke-width="1"/>
+<text x="980" y="677" fill="#F59E0B" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">M4 oMLX 0.8.9 vs Splash 1.9.1</text>
+<text x="980" y="695" fill="#B1BAC4" font-family="'SF Mono', ui-monospace, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="9.7">2.71× 4-str MLX · 26× Splash SSD</text>
+</svg>
